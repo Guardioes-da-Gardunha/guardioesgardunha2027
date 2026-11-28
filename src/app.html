@@ -1579,6 +1579,11 @@ function segArt(sg, bare){
 }
 /* fotografia por nome/localidade (primeira regra que bate) → ficheiros em caminhos/<nome>.jpg; depois caminhos/NN.jpg; sem nada, a ilustração */
 const SEG_FOTOS = [
+  [/gardunha vertical/, ['gardunha-vertical']],
+  [/loop.*souto da casa|souto da casa.*loop/, ['souto-da-casa-loop']],
+  [/loop.*alpedrinha|alpedrinha.*loop/, ['alpedrinha-loop']],
+  [/loop.*castelo novo|castelo novo.*loop/, ['castelo-novo-loop']],
+  [/loop dos castelos|castelos/, ['castelo-novo', 'castelo-novo-2']],
   [/vale d.?urso|vale do urso/, ['vale-dourso']],
   [/castanheir/, ['pr-castanheiros']],
   [/paradanta/, ['castelo-velho']],
@@ -1606,7 +1611,7 @@ const SEG_FOTOS = [
   [/cumeeira|cumeada/, ['penha']]
 ];
 /* escolhas manuais por número do caminho (têm prioridade sobre o nome) */
-const SEG_FOTO_N = {4:'souto-da-casa-praia', 7:'alcongosta-floresta', 9:'alcongosta-antenas', 19:'castelo-novo-antenas', 21:'fully-gardunha', 29:'castelo-novo', 33:'miradouro-castelo-novo', 40:'carvalhal-placa'};
+const SEG_FOTO_N = {2:'caminho-02', 11:'super-rampa', 17:'vigia-corrida', 22:'miradouro-fundao', 25:'alto-sao-goncalo', 4:'souto-da-casa-praia', 7:'alcongosta-floresta', 9:'alcongosta-antenas', 19:'castelo-novo-antenas', 21:'fully-gardunha', 29:'castelo-velho-vila', 33:'miradouro-castelo-novo', 40:'carvalhal-placa'};
 const segFotos = sg => {
   if (SEG_FOTO_N[sg.n]) return [SEG_FOTO_N[sg.n], pad2(sg.n)];
   const t = (sg.nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ' ').replace(/\s+/g, ' ');
