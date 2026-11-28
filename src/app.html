@@ -1611,7 +1611,7 @@ const SEG_FOTOS = [
   [/cumeeira|cumeada/, ['penha']]
 ];
 /* escolhas manuais por número do caminho (têm prioridade sobre o nome) */
-const SEG_FOTO_N = {41:'c41', 42:'c42', 43:'c43', 44:'c44', 45:'c45', 46:'c46', 47:'c47', 48:'c48', 49:'c49', 50:'c50', 2:'caminho-02', 11:'super-rampa', 17:'vigia-corrida', 22:'miradouro-fundao', 25:'alto-sao-goncalo', 4:'souto-da-casa-praia', 7:'alcongosta-floresta', 9:'alcongosta-antenas', 19:'castelo-novo-antenas', 21:'fully-gardunha', 29:'castelo-velho-vila', 33:'miradouro-castelo-novo', 40:'carvalhal-placa'};
+const SEG_FOTO_N = {2:'caminho-02', 4:'souto-da-casa-praia', 7:'alcongosta-floresta', 9:'alcongosta-antenas', 10:'f10', 11:'f11', 13:'f17', 15:'f15', 17:'f17', 19:'castelo-novo-antenas', 21:'f21', 22:'miradouro-fundao', 25:'alto-sao-goncalo', 26:'f26', 29:'castelo-velho-vila', 33:'miradouro-castelo-novo', 34:'f34', 40:'carvalhal-placa', 41:'c41', 42:'c42', 43:'c43', 44:'c44', 45:'c45', 46:'c46', 47:'c47', 48:'c48', 49:'c49', 50:'c50'};
 const segFotos = sg => {
   if (SEG_FOTO_N[sg.n]) return [SEG_FOTO_N[sg.n], pad2(sg.n)];
   const t = (sg.nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ' ').replace(/\s+/g, ' ');
