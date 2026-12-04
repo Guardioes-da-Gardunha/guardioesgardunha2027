@@ -156,7 +156,7 @@
 | Sentinela | Mais caminhos concluídos; desempata quem chegou primeiro a esse número |
 | Lanterna Vermelha | Mais check-ins entre quem nunca esteve num pódio no fecho |
 | A Revelação do Ano | Maior subida na Geral entre 1 de junho e o fecho de contas |
-| Campeão / Campeã de escalão (M e F) | Mais pontos na Geral dentro de cada escalão (Artigo 2.6), desde que haja pelo menos 3 atletas classificados nesse escalão e género |
+| Campeão / Campeã de escalão (M e F) | Mais pontos na Geral dentro de cada escalão (Artigo 2.6) |
 | Campeão da Bifana | Mais presenças em Dias de Ataque; desempata a votação na Noite |
 | Fair Play | Votação secreta dos atletas na Noite dos Guardiões |
 
