@@ -36,6 +36,15 @@ Repositório → **Settings → Pages → Build and deployment → Source: Deplo
 ### 3. Entrar como organização
 No site, rodapé → **Acesso da organização** → escreve a frase. Aparecem os separadores *Inscrições* e *Organização*.
 
+### 4. Avisos no telemóvel (opcional)
+Os atletas ligam os avisos em **A minha área → Avisos no telemóvel**. Recebem um aviso quando lhes roubam um bordão, quando perdem a liderança do mês num caminho, no dia 1 de cada mês se ficaram no pódio do mês anterior, e quando a organização envia um aviso (**Organização → Avisos**).
+
+1. Supabase → **Edge Functions → Deploy a new function → Via Editor**. Nome: `avisos`. Cola o conteúdo de `supabase/functions/avisos/index.ts` e carrega em **Deploy**. Não é preciso configurar segredos: as chaves dos avisos são criadas sozinhas na primeira vez.
+2. Supabase → **SQL Editor** → cola `supabase/avisos.sql` → **Run**. Liga as extensões `pg_net` e `pg_cron` e cria a tabela das subscrições, o gatilho que deteta bordões roubados e o envio do pódio no dia 1 às 9h.
+3. Testa: abre o site no telemóvel, entra na tua área e carrega em **Ligar avisos**. Deve chegar logo um aviso de teste.
+
+No iPhone (iOS 16.4 ou mais recente) os avisos só funcionam com a app adicionada ao ecrã principal (Safari → Partilhar → Adicionar ao ecrã principal) e aberta a partir desse ícone. Durante a Quinzena Cega não sai nenhum aviso de roubo.
+
 ## Como funciona
 - **Inscrição**: qualquer pessoa preenche o formulário; recebe um **código pessoal** (`GRD-XXXXX-XXXXX`). A organização aprova em *Inscrições*.
 - **Código**: associa o telemóvel ao atleta. Noutro aparelho, o atleta usa *Já me inscrevi: tenho um código*. Se o perder, a organização gera um novo (*Inscrições → atletas → Novo código*).
