@@ -302,7 +302,7 @@ function bestPerAthlete(efforts, segN, mod) {
    treinoPts, treinoMax, steal, podiumBy ('genero'|'todos'), mod ('b'|'c'|'all') */
 /* Pontuação 2027 (Art. 5):
    pódio mensal por caminho e género 8/5/3 · check-in 1 por tentativa, até 3 por caminho em cada mês ·
-   completismo metade 16 / todos 32 · roubos acumuláveis: líder do mês +3, Guardião da época +5,
+   completismo metade 25 / todos 75 · roubos acumuláveis: líder do mês +3, Guardião da época +5,
    primeiro Guardião de cada caminho conta para o prémio Primeiro Guardião (sem pontos) · Dias de Ataque 8 por presença, até 40.
    month: 'all' (época) ou 'AAAA-MM' — os pontos contam no mês em que foram ganhos. */
 function monthKey(st) { const d = new Date(st * 1000); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
@@ -344,7 +344,7 @@ function computePoints(efforts, segs, athletes, cfg, mod, month) {
     const ath = byId[r.id] || {};
     r.bonus = 0; r.treinos = ath.treinos || 0; r.trn = 0; r.extra = 0;
     if (!M) {
-      if (allAt && r.done >= allAt) r.bonus = cfg.allBonus != null ? cfg.allBonus : 32; else if (cfg.halfAt && r.done >= cfg.halfAt) r.bonus = cfg.halfBonus != null ? cfg.halfBonus : 16;
+      if (allAt && r.done >= allAt) r.bonus = cfg.allBonus != null ? cfg.allBonus : 75; else if (cfg.halfAt && r.done >= cfg.halfAt) r.bonus = cfg.halfBonus != null ? cfg.halfBonus : 25;
       r.trn = Math.min(r.treinos * (cfg.treinoPts != null ? cfg.treinoPts : 8), cfg.treinoMax != null ? cfg.treinoMax : 40);
       r.extra = ath.extra || 0;
     }
