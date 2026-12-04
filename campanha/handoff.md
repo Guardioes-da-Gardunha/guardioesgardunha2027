@@ -46,3 +46,7 @@ Nota: carrossel_reel1.py escreve em ../carrossel_reel1 e posts_lenda.py em ../po
 - Handle do Instagram/Facebook, preço e confirmação da data 16 dez.
 - Dados dos 50 caminhos e fotos para os posts V2.
 - Link público da app: https://guardioes-da-gardunha.github.io/guardioesgardunha2027/
+
+## Onde estão as imagens e o vídeo
+O projeto só aceita texto, por isso as imagens e o Reel 1 estão no repositório GitHub Guardioes-da-Gardunha/guardioesgardunha2027, pasta `campanha/imagens/` (carrossel-01 a 07, 5 posts, capa do Facebook, 3 capas do Instagram, foto de perfil, Reel 1 em mp4). Qualquer chat acede com add_repo e clona.
+Link: https://github.com/Guardioes-da-Gardunha/guardioesgardunha2027/tree/main/campanha/imagens
