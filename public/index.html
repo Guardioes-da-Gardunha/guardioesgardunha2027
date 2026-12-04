@@ -2110,6 +2110,67 @@ function notifText(n){
   const parts = []; if (n.r.length) parts.push('reagiu com ' + n.r.map(i => EMO[i][0] + ' «' + EMO[i][1] + '»').join(' ')); if (n.d) parts.push(n.r.length ? 'e vai buscar o teu bordão' : 'vai buscar o teu bordão');
   return [h('strong',{}, nm), ' ' + parts.join(' ') + ' em ', h('span',{class:'nt-c'}, cam), '.'];
 }
+/* avisos no telemóvel (Web Push): bordão roubado, liderança do mês, pódio do mês, organização */
+const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_APP = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function b64u(s){ const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+async function pushCheck(){
+  if (!PUSH_OK || location.protocol !== 'https:'){ S.push = 'na'; return doRender(); }
+  try { const r = await navigator.serviceWorker.getRegistration(), sub = r && await r.pushManager.getSubscription();
+    S.push = Notification.permission === 'denied' ? 'denied' : sub && await S.user.pushIsOn(sub.endpoint) ? 'on' : 'off'; }
+  catch(e){ S.push = 'off'; }
+  doRender();
+}
+async function pushOn(){
+  S.pushBusy = true; doRender();
+  try {
+    if (await Notification.requestPermission() !== 'granted'){ S.push = 'denied'; return; }
+    const {key} = await S.user.avisos({type:'key'});
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(key)});
+    await S.user.pushSave(sub); S.push = 'on'; toast('Avisos ligados.');
+    S.user.avisos({type:'test'}).catch(() => {});
+  } catch(e){ console.error(e); toast('Não foi possível ligar os avisos.'); }
+  finally { S.pushBusy = false; doRender(); }
+}
+async function pushOff(){
+  S.pushBusy = true; doRender();
+  try { const r = await navigator.serviceWorker.getRegistration(), sub = r && await r.pushManager.getSubscription();
+    if (sub){ await S.user.pushDel(sub.endpoint).catch(() => {}); await sub.unsubscribe(); }
+    S.push = 'off'; toast('Avisos desligados.'); }
+  catch(e){ console.error(e); toast('Não foi possível desligar os avisos.'); }
+  finally { S.pushBusy = false; doRender(); }
+}
+function pushCard(){
+  if (S.push == null){ S.push = '?'; pushCheck(); }
+  const st = S.push, busy = !!S.pushBusy;
+  const box = h('section',{class:'card stack', style:'gap:10px'});
+  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;gap:10px'},
+    h('div',{class:'row', style:'gap:10px'}, h('span',{class:'qa-i'}, navIcon(ICON_BELL)), h('div',{class:'stack', style:'gap:0'}, h('h3',{style:'margin:0'}, 'Avisos no telemóvel'), h('span',{class:'small muted'}, st === 'on' ? 'Ligados neste aparelho' : 'Sabe logo quando te roubam o bordão'))),
+    st === 'on' ? h('button',{class:'b o s', disabled:busy, onclick:pushOff}, 'Desligar') : st === 'off' ? h('button',{class:'b t s', disabled:busy, onclick:pushOn}, busy ? 'A ligar…' : 'Ligar avisos') : null));
+  if (st === 'off' || st === 'on') box.append(h('ul',{class:'small muted', style:'margin:0;padding-left:18px'}, ...['Quando te roubam um bordão', 'Quando perdes a liderança do mês num caminho', 'Quando fecha o mês e ficas no pódio', 'Avisos da organização'].map(t => h('li',{}, t))));
+  else if (st === 'denied') box.append(h('p',{class:'small muted', style:'margin:0'}, 'Os avisos estão bloqueados neste aparelho. Para os ligar, permite as notificações deste site nas definições do navegador e volta aqui.'));
+  else if (st === 'na') box.append(h('p',{class:'small muted', style:'margin:0'}, IS_IOS && !IS_APP
+    ? 'No iPhone, os avisos só funcionam com a app no ecrã principal: no Safari toca em Partilhar → Adicionar ao ecrã principal, abre a app a partir desse ícone, entra com o teu nome e PIN e volta aqui.'
+    : 'Este navegador não recebe avisos. Experimenta o Chrome no Android ou a app no ecrã principal do iPhone.'));
+  return box;
+}
+function avisosCard(){
+  const t = h('input',{type:'text', maxlength:80, placeholder:'Título (ex.: Dia de Ataque no sábado)'}), b = h('textarea',{rows:3, maxlength:240, placeholder:'Texto do aviso'});
+  return h('section',{class:'card stack', style:'gap:12px'}, h('h3',{style:'margin:0'}, 'Enviar aviso a todos'),
+    h('p',{class:'small muted', style:'margin:0;max-width:60ch'}, 'Chega ao telemóvel de todos os atletas que ligaram os avisos na sua área. Os avisos de bordão roubado, liderança do mês e pódio são automáticos.'),
+    field('Título', t), field('Texto', b),
+    h('button',{class:'b t', style:'justify-self:start', onclick:async e=>{
+      const title = t.value.trim(), body = b.value.trim(); if (!title || !body) return toast('Falta o título ou o texto.');
+      if (!confirm('Enviar este aviso a todos os atletas?')) return;
+      e.target.disabled = true;
+      try { const r = await S.user.avisos({type:'broadcast', title, body}); toast('Aviso enviado para ' + (r.enviados || 0) + ' aparelho' + (r.enviados === 1 ? '' : 's') + '.'); t.value = ''; b.value = ''; }
+      catch(x){ console.error(x); toast('Não foi possível enviar: ' + (x.message || x)); }
+      finally { e.target.disabled = false; }
+    }}, 'Enviar aviso'));
+}
 function notifCard(){
   const L = myNotifs(), seen = S.nSnap != null ? S.nSnap : (myRx().seen || 0), N = S.nN || 8, unread = L.filter(n => n.at > seen).length;
   const box = h('section',{class:'card stack', id:'notifs', style:'gap:10px'});
@@ -2207,7 +2268,7 @@ function viewEu(){
   out.push(h('section',{class:'eu-hero'}, avatar(a, 'lg'), h('div',{class:'stack', style:'gap:6px;min-width:0'}, h('span',{class:'nc-k'}, title), h('h2',{}, 'Olá, ' + String(a.nome||'').split(' ')[0]),
     h('span',{class:'muted'}, [a.loc, a.esc ? escName(a.esc, a.g) : '', 'Época 2027'].filter(Boolean).join(' · '), ' · ', h('button',{class:'linkb', style:'padding:0', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair'), ' · ', h('button',{class:'linkb', style:'padding:0', 'aria-expanded':String(!!S.open.pinEdit), onclick:()=>{ S.open.pinEdit = !S.open.pinEdit; doRender(); }}, 'Alterar PIN')))));
   if (S.open.pinEdit) out.push(pinCard(aid));
-  out.push(notifCard());
+  out.push(notifCard(), pushCard());
   const done = Math.min(st.r.done || 0, N), bar = h('div',{class:'bar'}, h('i',{style:`width:${N ? done / N * 100 : 0}%`}));
   out.push(h('div',{class:'tiles'}, tile('Pontos', blind ? '—' : String(st.r.total||0), 'na época'), tile('Posição', blind || !st.pos ? '—' : st.pos + '.º', blind ? 'Quinzena Cega' : st.pos ? 'de ' + st.of + (F ? ' guardiãs' : ' guardiões') + (st.posEsc ? ' · ' + st.posEsc + '.º em ' + escName(a.esc, a.g) : '') : 'ainda sem pontos'),
     tile('Bordões', blind ? '—' : String(st.r.wins||0), 'caminhos que guardas'), tile('Caminhos', done + '/' + N, nextMilestone(done, N), bar)));
@@ -2413,8 +2474,8 @@ function viewIns(){
 }
 function viewAdm(){
   const out = [h('h2',{},'Organização'), h('p',{class:'muted', style:'margin:0;max-width:70ch'}, 'Só quem pode editar esta página vê este separador. As alterações ficam visíveis para todos de imediato.')];
-  const [nav, cur] = subNav('adm', [['chk','Verificações', orgChecks().filter(x => x.lvl !== 'info').length], ['cfg','Configuração'], ['seg','Caminhos'], ['rev','Revisão'], ['dat','Dados']]);
-  out.push(cur === 'chk' ? null : alertBar(), nav, {chk:checksCard, cfg:cfgCard, seg:segAdminCard, gtt:gttAdminCard, rev:reviewCard, dat:dataCard}[cur]());
+  const [nav, cur] = subNav('adm', [['chk','Verificações', orgChecks().filter(x => x.lvl !== 'info').length], ['cfg','Configuração'], ['seg','Caminhos'], ['rev','Revisão'], ['avs','Avisos'], ['dat','Dados']]);
+  out.push(cur === 'chk' ? null : alertBar(), nav, {chk:checksCard, cfg:cfgCard, seg:segAdminCard, gtt:gttAdminCard, rev:reviewCard, avs:avisosCard, dat:dataCard}[cur]());
   return out;
 }
 function field(label, input, hint){ return h('label',{class:'stack', style:'gap:4px'}, h('span',{class:'lbl'}, label), input, hint ? h('span',{class:'small muted'}, hint) : null); }
