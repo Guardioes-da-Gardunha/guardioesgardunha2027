@@ -207,6 +207,17 @@
     setPin: async function (pin) { await user.ensure(); return rpc('set_pin', { p_pin: pin }); },
     pinLogin: async function (aid, pin) { await user.ensure(); var m = await rpc('pin_login', { p_aid: aid, p_pin: pin }); if (!m) return false; resetCache(); await loadWho(); return true; },
     adminSetPin: function (member, pin) { return rpc('admin_set_pin', { p_member: member, p_pin: pin }); },
+    /* avisos no telemóvel (Web Push) */
+    pushSave: async function (sub) { await user.ensure(); var j = sub.toJSON(); return rpc('push_subscribe', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }); },
+    pushDel: function (endpoint) { return rpc('push_unsubscribe', { p_endpoint: endpoint }); },
+    pushIsOn: function (endpoint) { return rpc('push_is_on', { p_endpoint: endpoint }); },
+    avisos: async function (body) {
+      var s = await session(true);
+      var r = await fetchT(BASE + '/functions/v1/avisos', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+      var j = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw err('avisos_' + r.status, j.error || ('Erro ' + r.status), j);
+      return j;
+    },
     signOut: async function () { saveSess(null); lsDel('g27-who'); who = { member: null, admin: false }; resetCache(); }
   };
 
