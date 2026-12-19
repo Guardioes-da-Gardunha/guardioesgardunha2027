@@ -213,7 +213,7 @@
     pushIsOn: function (endpoint) { return rpc('push_is_on', { p_endpoint: endpoint }); },
     avisos: async function (body) {
       var s = await session(true);
-      var r = await fetchT(BASE + '/functions/v1/avisos', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+      var r = await fetchT(BASE + '/functions/v1/dynamic-endpoint', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok) throw err('avisos_' + r.status, j.error || ('Erro ' + r.status), j);
       return j;
