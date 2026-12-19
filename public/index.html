@@ -201,6 +201,23 @@ main.in-r{animation:inR .22s ease} main.in-l{animation:inL .22s ease}
 .tmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .tmap .halo{fill:none;stroke:#fff;stroke-opacity:.85;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
 .tmap .line{fill:none;stroke:var(--terra);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.tmap.big{height:min(62vh,520px);min-height:360px}
+@media (min-width:761px){ .tmap.big{height:560px} }
+.tmap .line.on{stroke-width:7}
+.tmap .line.st-holder{stroke:var(--warn);stroke-width:6}
+.tmap .line.st-perto,.tmap .line.st-done,.tmap .line.st-com{stroke:var(--ok)}
+.tmap .line.st-longe{stroke:#7FA3A8}
+.tmap .line.st-todo{stroke:#8E978F}
+.tmap .line.st-sem{stroke:var(--bad);stroke-dasharray:2 9}
+.tmap .bd{stroke:#fff;stroke-width:2;fill:var(--terra)}
+.tmap .bd.st-holder{fill:var(--warn)} .tmap .bd.st-perto,.tmap .bd.st-done,.tmap .bd.st-com{fill:var(--ok)} .tmap .bd.st-longe{fill:#7FA3A8} .tmap .bd.st-todo{fill:#8E978F} .tmap .bd.st-sem{fill:var(--bad)}
+.tmap .bd.on{stroke:#111;stroke-width:3}
+.tmap .bt{font:700 11px var(--mono);fill:#121511;pointer-events:none}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted)} .mleg i{display:inline-block;width:12px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.msheet{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.msheet .mk{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-transform:uppercase}
+.msheet .mbadge{display:inline-block;justify-self:start;font-size:.82rem;font-weight:700;padding:3px 10px;border-radius:8px;background:var(--surface2);color:var(--ink)}
+.msheet .mbadge.holder{background:var(--warn);color:#412402} .msheet .mbadge.perto,.msheet .mbadge.done,.msheet .mbadge.com{background:var(--ok);color:#173404} .msheet .mbadge.longe{background:#7FA3A8;color:#0C2F33} .msheet .mbadge.sem{background:var(--bad);color:#4A1B0C}
 .tm-ctl{position:absolute;right:8px;top:8px;display:grid;gap:6px;z-index:2}
 .tm-ctl button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-size:1.25rem;line-height:1;cursor:pointer}
 .tm-lay{position:absolute;left:8px;top:8px;z-index:2;background:var(--surface)}
@@ -1130,9 +1147,11 @@ const TILES = {
   sat:{n:'Satélite', max:19, attr:'Imagens © Esri, Maxar, Earthstar Geographics', url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`}
 };
 function wpx(lat, lon, z){ const sc = 256 * Math.pow(2, z), si = Math.sin(lat * Math.PI / 180); return [(lon + 180) / 360 * sc, (0.5 - Math.log((1 + si) / (1 - si)) / (4 * Math.PI)) * sc]; }
-function tileMap(sg){
-  const f = sg.trace, P = []; for (let i = 0; i + 1 < f.length; i += 2) P.push([f[i], f[i+1]]);
-  const box = h('div',{class:'tmap noswipe', role:'img', 'aria-label':'Mapa do caminho ' + sg.nome}), lyr = h('div',{class:'lyr'}); box.append(lyr);
+function tileMap(sg, ov){ // ov (opcional) = {items:[{sg, st}], sel:()=>n, onPick:n=>...}: mapa geral com todos os caminhos
+  const ptsOf = x => { const f = x.trace, A = []; for (let i = 0; i + 1 < f.length; i += 2) A.push([f[i], f[i+1]]); return A; };
+  const IT = ov ? ov.items.map(x => ({n:x.sg.n, st:x.st, P:ptsOf(x.sg)})) : null;
+  const P = ov ? [].concat(...IT.map(x => x.P)) : ptsOf(sg); let scr = [];
+  const box = h('div',{class:'tmap noswipe' + (ov ? ' big' : ''), role:'img', 'aria-label':ov ? 'Mapa de todos os caminhos' : 'Mapa do caminho ' + sg.nome}), lyr = h('div',{class:'lyr'}); box.append(lyr);
   const attr = h('div',{class:'tm-attr'}); const st = {z:13, cx:0, cy:0, W:0, H:0}; const tiles = new Map(); let svg = null, raf = 0;
   if (!TILES[S.mapLayer]) S.mapLayer = 'osm';
   const MINZ = 3, maxZ = () => TILES[S.mapLayer].max;
@@ -1165,29 +1184,44 @@ function tileMap(sg){
     // mantém por baixo os mosaicos de outro nível até os novos chegarem; remove os que já não se veem
     tiles.forEach((im, key) => { if (keep.has(key)) { im.style.zIndex = 1; return; } const zz = +key.split('/')[0]; if (zz === zt || Math.abs(zz - zt) > 1){ im.remove(); tiles.delete(key); } else { const [, X, Y] = key.split('/').map(Number), kk = Math.pow(2, st.z - zz), s2 = 256 * kk; im.style.zIndex = 0; im.style.transform = `translate(${(X * s2 - ox).toFixed(1)}px,${(Y * s2 - oy).toFixed(1)}px) scale(${kk})`; } });
     const ns = sv('svg',{viewBox:`0 0 ${st.W} ${st.H}`});
-    const sc = Math.pow(2, st.z), pts = P.map(([la, lo]) => { const [x, y] = wpx(la, lo, 0); return (x * sc - ox).toFixed(1) + ',' + (y * sc - oy).toFixed(1); }).join(' ');
+    const sc = Math.pow(2, st.z);
+    if (ov){
+      scr = IT.map(it => ({n:it.n, st:it.st, Q:it.P.map(([la, lo]) => { const [x, y] = wpx(la, lo, 0); return [x * sc - ox, y * sc - oy]; })}));
+      const cur = ov.sel(), ord = scr.filter(o => o.n !== cur).concat(scr.filter(o => o.n === cur));
+      for (const o of ord){ const pp = o.Q.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' '), on = o.n === cur ? ' on' : '';
+        ns.append(sv('polyline',{points:pp, class:'halo'}), sv('polyline',{points:pp, class:'line st-' + o.st + on})); }
+      for (const o of ord){ const q = o.Q[0], on = o.n === cur ? ' on' : '';
+        const tx = sv('text',{x:q[0].toFixed(1), y:(q[1] + 4).toFixed(1), 'text-anchor':'middle', class:'bt'}); tx.textContent = pad2(o.n);
+        ns.append(sv('circle',{cx:q[0].toFixed(1), cy:q[1].toFixed(1), r:11, class:'bd st-' + o.st + on}), tx); }
+    } else {
+    const pts = P.map(([la, lo]) => { const [x, y] = wpx(la, lo, 0); return (x * sc - ox).toFixed(1) + ',' + (y * sc - oy).toFixed(1); }).join(' ');
     ns.append(sv('polyline',{points:pts, class:'halo'}), sv('polyline',{points:pts, class:'line'}));
     const [sx, sy] = wpx(P[0][0], P[0][1], 0), [ex, ey] = wpx(P[P.length-1][0], P[P.length-1][1], 0);
     ns.append(flagIcon(+(sx * sc - ox).toFixed(1), +(sy * sc - oy).toFixed(1), false), flagIcon(+(ex * sc - ox).toFixed(1), +(ey * sc - oy).toFixed(1), true));
+    }
     if (svg) svg.replaceWith(ns); else lyr.append(ns); svg = ns; attr.textContent = L.attr;
   }
   // gestos: 1 dedo arrasta, 2 dedos fazem pinça (zoom contínuo), roda do rato, duplo toque
-  const pts = new Map(); let pinch = null, lastTap = 0;
+  const pts = new Map(); let pinch = null, lastTap = 0, down = null;
   const rel = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  box.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; box.setPointerCapture(e.pointerId); pts.set(e.pointerId, rel(e)); box.classList.add('drag');
+  box.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; box.setPointerCapture(e.pointerId); pts.set(e.pointerId, rel(e)); box.classList.add('drag'); down = pts.size === 1 ? {p:rel(e), t:Date.now()} : null;
     if (pts.size === 2){ const [a, b] = [...pts.values()]; pinch = {d:Math.hypot(a[0]-b[0], a[1]-b[1]), m:[(a[0]+b[0])/2, (a[1]+b[1])/2]}; }
     else if (e.pointerType !== 'mouse'){ const now = Date.now(); if (now - lastTap < 300){ const [x, y] = rel(e); let n = 0; const go = () => { zoomAt(x, y, Math.pow(2, 1/8)); if (++n < 8) requestAnimationFrame(go); }; go(); } lastTap = now; } });
   box.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId), cur = rel(e); pts.set(e.pointerId, cur);
     if (pts.size >= 2 && pinch){ const [a, b] = [...pts.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]), m = [(a[0]+b[0])/2, (a[1]+b[1])/2];
       st.cx -= m[0] - pinch.m[0]; st.cy -= m[1] - pinch.m[1]; if (pinch.d > 0) zoomAt(m[0], m[1], d / pinch.d); pinch = {d, m}; req(); }
     else if (pts.size === 1){ st.cx -= cur[0] - prev[0]; st.cy -= cur[1] - prev[1]; req(); } });
-  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) box.classList.remove('drag'); };
+  const pickAt = (x, y) => { let best = null, bd = 18; for (const o of scr) for (let i = 0; i + 1 < o.Q.length; i++){ const [ax, ay] = o.Q[i], [bx, by] = o.Q[i+1], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)) : 0, d = Math.hypot(x - (ax + t * dx), y - (ay + t * dy)); if (d < bd){ bd = d; best = o.n; } }
+    const o0 = scr.find(o => Math.hypot(x - o.Q[0][0], y - o.Q[0][1]) < 16); if (o0) best = o0.n; return best; };
+  const up = e => { const was = pts.size; pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) box.classList.remove('drag');
+    if (ov && e.type === 'pointerup' && was === 1 && down){ const [x, y] = rel(e); if (Date.now() - down.t < 450 && Math.hypot(x - down.p[0], y - down.p[1]) < 8){ const n = pickAt(x, y); if (n != null){ ov.onPick(n); req(); } } }
+    down = null; };
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
   box.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = rel(e); zoomAt(x, y, Math.pow(2, -e.deltaY / (e.deltaMode ? 3 : 300))); }, {passive:false});
   box.addEventListener('dblclick', e => { if (e.target.closest('button')) return; const [x, y] = rel(e); zoomAt(x, y, 2); });
   requestAnimationFrame(() => { if (!box.isConnected) return; fit(); draw(); });
   window.addEventListener('resize', () => { if (!box.isConnected) return; const W = box.clientWidth, H = box.clientHeight; if (W && (W !== st.W || H !== st.H)){ st.W = W; st.H = H; req(); } });
-  return h('div',{class:'tmapw'}, box, h('div',{class:'small muted'}, 'Arrasta para mover · afasta dois dedos (ou a roda do rato) para aproximar · toca duas vezes para ampliar.'));
+  return h('div',{class:'tmapw'}, box, h('div',{class:'small muted'}, ov ? 'Toca num caminho para ver a ficha. Arrasta para mover · afasta dois dedos para aproximar.' : 'Arrasta para mover · afasta dois dedos (ou a roda do rato) para aproximar · toca duas vezes para ampliar.'));
 }
 
 function regDoc(){
@@ -1638,6 +1672,45 @@ function viewSeg(){
   const nAct = f => f.perfil.length + f.loc.length + f.dif.length + (dChanged(f) ? 1 : 0) + (hChanged(f) ? 1 : 0);
   const sortL = (L, ord) => { const [ok, od] = String(ord).split('-'), key = ok === 'dist' ? 'dist' : ok === 'nivel' ? 'nivel' : 'desn', dir = od === 'a' ? 1 : -1; return L.sort((a, b) => dir * ((a[key] || 0) - (b[key] || 0)) || a.n - b.n); };
   const list = h('div',{class:'mosaic', role:'list'}), count = h('span',{class:'small muted'}), tagsEl = h('div',{class:'ftags'});
+  const vMapa = S.segView === 'mapa';
+  const aidM = myAid(), athM = aidM && athById(aidM), gM = athM ? gOf(athM) : null, blindM = cfg().hide && !S.admin, orgM = !!S.admin && S.mapOrg;
+  // estado de cada caminho para quem está a ver (a Quinzena Cega esconde tempos, também aqui)
+  const estado = x => {
+    if (orgM){ const L = C.bestPerAthlete(effList(), x.n, 'all'); return {k:L.length ? 'com' : 'sem', L}; }
+    if (!athM) return {k:'neutro'};
+    const ss = segStand(x.n, aidM, gM);
+    if (!ss.me) return {k:'todo', ss};
+    if (blindM) return {k:'done', ss};
+    if (ss.i === 0) return {k:'holder', ss};
+    const gap = ss.me.t - ss.lead.t; return {k:gap / ss.lead.t < 0.05 ? 'perto' : 'longe', ss, gap};
+  };
+  const mapaView = () => {
+    const all = sortL(S.segs.filter(x => pass(x, F)), F.ord), L = all.filter(hasTrace), sem = all.length - L.length;
+    if (!L.length) return [h('div',{class:'card empty'}, 'Nenhum caminho com traçado publicado para estes filtros.')];
+    if (!L.some(x => x.n === S.mapSel)) S.mapSel = L[0].n;
+    const est = {}; L.forEach(x => est[x.n] = estado(x));
+    const sheet = h('div',{class:'msheet', 'aria-live':'polite'});
+    const upd = () => {
+      const x = segByN(S.mapSel), e = est[x.n] || estado(x), kids = [];
+      let badge = null, linha = null;
+      if (e.k === 'holder'){ badge = ['holder', 'Tens o bordão']; linha = 'O teu tempo: ' + C.fmtTime(e.ss.me.t); }
+      else if (e.k === 'perto' || e.k === 'longe'){ badge = [e.k, 'A ' + gapTxt(e.gap) + ' do bordão']; linha = 'Tu: ' + C.fmtTime(e.ss.me.t) + ' · ' + athName(athById(e.ss.lead.a)).split(' ')[0] + ': ' + C.fmtTime(e.ss.lead.t); }
+      else if (e.k === 'done'){ badge = ['done', 'Feito']; linha = 'Os tempos aparecem quando acabar a Quinzena Cega.'; }
+      else if (e.k === 'todo'){ badge = ['todo', 'Por fazer']; linha = blindM ? null : e.ss.lead ? 'Bordão: ' + athName(athById(e.ss.lead.a)).split(' ')[0] + ' · ' + C.fmtTime(e.ss.lead.t) : 'Ainda sem Guardião: o primeiro tempo leva o bordão.'; }
+      else if (e.k === 'com'){ badge = ['com', 'Com Guardião']; linha = e.L.length + ' atleta(s) com tempo · mais rápido: ' + athName(athById(e.L[0].a)) + ' · ' + C.fmtTime(e.L[0].t); }
+      else if (e.k === 'sem'){ badge = ['sem', 'Sem Guardião']; linha = 'Ainda ninguém fez este caminho.'; }
+      kids.push(h('span',{class:'mk'}, [pad2(x.n), x.localidade, x.tipo].filter(Boolean).join(' · ')), h('strong',{style:'font-size:1.15rem'}, x.nome), h('span',{class:'small num muted'}, km(x.dist) + ' · ' + (x.tipo === 'Descida' ? '−' : '+') + Math.round(x.desn || 0) + ' m'));
+      if (badge) kids.push(h('span',{class:'mbadge ' + badge[0]}, badge[1]));
+      if (linha) kids.push(h('span',{class:'small muted'}, linha));
+      kids.push(h('div',{class:'row'}, h('button',{class:'b t', onclick:()=>{ S.segSel = x.n; S.segOpen = true; doRender(); window.scrollTo(0, 0); }}, 'Abrir caminho')));
+      sheet.replaceChildren(...kids);
+    };
+    const leg = orgM ? [['var(--ok)', 'Com Guardião'], ['var(--bad)', 'Sem Guardião']]
+      : !athM ? [] : blindM ? [['var(--ok)', 'Feito'], ['#8E978F', 'Por fazer']] : [['var(--warn)', 'Tens o bordão'], ['var(--ok)', 'A menos de 5%'], ['#7FA3A8', 'Mais longe'], ['#8E978F', 'Por fazer']];
+    const m = tileMap(null, {items:L.map(x => ({sg:x, st:est[x.n].k})), sel:()=>S.mapSel, onPick:n=>{ S.mapSel = n; upd(); }});
+    upd();
+    return [leg.length ? h('div',{class:'mleg'}, ...leg.map(([c, t]) => h('span',{}, h('i',{style:'background:' + c}), t))) : null, m, sheet, sem ? h('span',{class:'small muted'}, sem + ' caminho(s) sem traçado publicado não aparecem no mapa.') : null].filter(Boolean);
+  };
     const rows = () => {
     const L = sortL(S.segs.filter(x => pass(x, F)), F.ord);
     count.textContent = L.length === S.segs.length ? S.segs.length + ' caminhos' : L.length + ' de ' + S.segs.length + ' caminhos';
@@ -1651,6 +1724,7 @@ function viewSeg(){
     if (F.ord !== 'desn-d' || n) tg.push(['Limpar tudo', () => { const q = F.q; Object.assign(F, defF(), {q}); }, true]);
     tagsEl.replaceChildren(...tg.map(([t, fn, clr]) => h('button',{class:'ftag' + (clr ? ' clr' : ''), 'aria-label':(clr ? '' : 'Remover filtro ') + t, onclick:()=>{ fn(); rows(); pills(); showPanel(); }}, t, clr ? null : h('i',{'aria-hidden':'true'}, '✕'))));
     tagsEl.hidden = !tg.length;
+    if (vMapa){ list.className = 'stack'; list.removeAttribute('role'); list.replaceChildren(...mapaView()); return; }
     list.replaceChildren(...(L.length ? L.map(x => h('button',{class:'mt', role:'listitem', 'aria-label':'Abrir o caminho ' + x.nome, onclick:()=>{ S.segSel = x.n; S.segOpen = true; doRender(); window.scrollTo(0, 0); }},
         h('span',{class:'mt-ph'}, segPic(x), h('span',{class:'mt-top'}, h('span',{class:'mt-chip ' + x.tipo}, x.tipo))),
         h('span',{class:'mt-bot'}, h('span',{class:'mt-k'}, pad2(x.n) + (x.localidade ? ' · ' + x.localidade : '')), h('strong',{class:'mt-nm'}, x.nome),
@@ -1698,7 +1772,11 @@ function viewSeg(){
   const q = h('input',{type:'search', value:F.q, placeholder:'Procurar por nome ou localidade', 'aria-label':'Procurar caminho', autocomplete:'off', oninput:e=>{ F.q = e.target.value; rows(); }});
   const bar = h('div',{class:'stack', style:'gap:12px'}, q, pillsEl, panel, tagsEl, count);
   rows(); pills();
-  return [h('h2',{},'Caminhos'), bar, list];
+  const vt = h('div',{class:'row', style:'justify-content:space-between;align-items:center;gap:8px'},
+    h('div',{class:'seg', role:'group', 'aria-label':'Vista'}, h('button',{'aria-pressed':String(!vMapa), onclick:()=>{ S.segView = 'lista'; doRender(); }}, 'Lista'), h('button',{'aria-pressed':String(vMapa), onclick:()=>{ S.segView = 'mapa'; doRender(); }}, 'Mapa')),
+    vMapa && S.admin ? h('div',{class:'seg', role:'group', 'aria-label':'Ver como'}, h('button',{'aria-pressed':String(!orgM), onclick:()=>{ S.mapOrg = false; doRender(); }}, 'Participante'), h('button',{'aria-pressed':String(orgM), onclick:()=>{ S.mapOrg = true; doRender(); }}, 'Organização')) : null);
+  if (vMapa){ const fd = h('details',{class:'mfilt'}, h('summary',{style:'cursor:pointer;font-weight:700;padding:8px 0'}, 'Filtros e pesquisa'), bar); return [h('h2',{},'Caminhos'), vt, list, fd]; }
+  return [h('h2',{},'Caminhos'), vt, bar, list];
 }
 function segDetail(sg){
   const out = [];
