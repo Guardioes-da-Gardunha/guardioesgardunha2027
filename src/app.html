@@ -254,7 +254,7 @@ select option,select optgroup{background:var(--surface);color:var(--ink)}
 /* atividades: feed vertical + reações */
 .feed{display:grid;gap:16px;max-width:560px;width:100%;margin-inline:auto}
 .feed~*{max-width:560px;margin-inline:auto;width:100%}
-.fc{display:grid;gap:0;border:1px solid var(--line);border-radius:18px;background:var(--glass);overflow:hidden;min-width:0}
+.fc{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:var(--glass);overflow:hidden;min-width:0}
 .fc.mine{border-color:var(--accent-line)}
 .fc-h{display:flex;align-items:center;gap:10px;padding:12px 14px}
 .fc-hero{display:grid;gap:0;background:linear-gradient(135deg,var(--surface2),var(--surface) 72%);border-block:1px solid var(--line)}
@@ -319,6 +319,22 @@ select option,select optgroup{background:var(--surface);color:var(--ink)}
 .bell svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} .bell:hover{border-color:var(--terra)}
 .bell-n{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--terra);color:var(--on-terra);font:800 .7rem/19px var(--mono);text-align:center;border:2px solid var(--bg)}
 .bell-n.inl{position:static;margin-left:auto;border:0}
+textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:8px 12px;width:100%;resize:vertical;min-height:64px}
+.cm{display:grid;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.cm-i{display:flex;gap:10px;align-items:flex-start}
+.cm-b{min-width:0;flex:1;display:grid;gap:2px}
+.cm-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cm-t{overflow-wrap:anywhere;line-height:1.4}
+.cm-a{display:flex;gap:16px}.cm-a .linkb{padding:2px 0;font-size:.8rem}
+.cm-more{justify-self:start;padding:2px 0}
+.cm-f,.cm-edit{display:flex;gap:8px;align-items:center}.cm-f input,.cm-edit input{flex:1;width:0;min-width:0}
+.thread{display:grid;gap:8px}
+.msg{max-width:92%;display:grid;gap:3px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);justify-self:start}
+.msg.msg-mine{justify-self:end;background:var(--surface)}
+.msg.new{border-color:var(--terra);background:var(--terra-soft)}
+.msg-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.msg-t{font-weight:700}.msg-b{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.4}
+.msg-f{display:grid;gap:8px;justify-items:start}.msg-f textarea{width:100%}
 .nlist{display:grid;gap:8px}
 .nitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
 .nitem:hover{border-color:var(--accent-line)} .nitem.new{border-color:var(--terra);background:var(--terra-soft)}
@@ -468,7 +484,7 @@ div.step{cursor:default} div.step:hover{border-color:var(--line);background:var(
 'use strict';
 const DEF = {open:true, periodOn:false, from:'2027-01-01', to:'2027-12-15', hide:false, R:25, podium:[8,5,3], checkin:1, checkinMax:3, halfAt:0, halfBonus:25, allAt:0, allBonus:75, treinoPts:8, treinoMax:40, stealMonth:3, stealSeason:5, stealLegend:8, podiumBy:'genero', mod:'c', maxRun:6.5};
 const S = {db:null, user:null, dl:null, uid:null, admin:false, ready:false,
-  segs:[], ath:[], claims:{}, rx:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
+  segs:[], ath:[], claims:{}, rx:{}, cm:{}, ib:{}, rp:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
   tab:'lenda', month:'all', segSel:1, fG:'M', fV:false, fMod:null, clsCat:'geral', clsG:'M', open:{},
   pending:[], target:'self', busy:false, cut:null, profiles:{}, regs:{}, myReg:null, priv:{}, rf:{nome:'', g:'', nasc:'', contacto:'', loc:'', pin:'', pin2:'', ok:false}, na:{nome:'', g:'M', nasc:''}};
 const TABS = [['lenda','A Lenda'],['reg','Inscrição'],['como','Como funciona'],['sub','Carregar atividade'],['seg','Caminhos'],['atv','Atividades'],['cls','Classificação'],['ins','Inscrições'],['adm','Organização']];
@@ -655,7 +671,7 @@ function render(){ if (rq) return; rq = true; requestAnimationFrame(()=>{ rq = f
   doRender(); }); }
 document.addEventListener('focusout', ()=>{ if (deferred){ deferred = false; setTimeout(render, 50); } });
 function doRender(){
-  histTrack(); navSave();
+  histTrack(); navSave(); try { updBadge(); } catch(e){ console.warn('badge', e); }
   const tabs = document.getElementById('tabs'); tabs.replaceChildren(...TABS.filter(t => PUB.includes(t[0]) || (ADMIN_TABS.includes(t[0]) && S.admin)).map(([k,l]) => h('button',{role:'tab', class:PUB.includes(k) ? 'pub' : 'adm', 'aria-selected':String(S.tab===k), onclick:()=>goTab(k)}, l)));
   const bn = document.getElementById('bnav'); if (bn) bn.replaceChildren(...PUB.map(k => h('button',{'aria-current': S.tab===k ? 'page' : 'false', onclick:()=>goTab(k)}, navIcon(NAVI[k][1]), h('span',{}, NAVI[k][0]))));
   const me = document.getElementById('me'); const aid = myAid(), ma = aid && athById(aid);
@@ -1752,6 +1768,9 @@ function myNotifs(){
   const out = [];
   for (const [uid, doc] of Object.entries(S.rx)){ if (uid === S.uid) continue;
     for (const [k, r] of Object.entries(doc.t || {})){ if (r.a !== aid || !(rIdx(r).length || r.d)) continue; out.push({k, uid, who:byUid[uid] || null, r:rIdx(r), d:!!r.d, at:r.at || 0, s:r.s || []}); } }
+  for (const [uid, doc] of Object.entries(S.cm)){ if (uid === S.uid) continue;
+    for (const [k, e] of Object.entries(doc.c || {})){ if (e.a !== aid) continue;
+      for (const c of e.l || []) out.push({k, uid, who:byUid[uid] || null, r:[], d:false, c:c.t, at:c.at || 0, s:e.s || []}); } }
   return out.sort((p, q) => q.at - p.at);
 }
 const unreadN = () => { const seen = myRx().seen || 0; return myNotifs().filter(n => n.at > seen).length; };
@@ -1762,24 +1781,73 @@ async function markSeen(){
   try { await S.db.doc('reacts/' + S.uid).set(doc); } catch(e){ console.error(e); }
 }
 function openNotifs(){
-  S.nSnap = myRx().seen || 0; S.open.notifs = true; markSeen(); goTab('eu');
-  setTimeout(() => { const el = document.getElementById('notifs'); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+  const id = !unreadN() && msgUnread() ? 'msgs' : 'notifs';
+  S.nSnap = myRx().seen || 0; S.mSnap = Math.max(myRp().seen || 0, msgSince()); S.open.notifs = true; markSeen(); markMsgSeen(); goTab('eu');
+  setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
 }
 function bellBtn(cls){
-  const n = unreadN();
+  const n = unreadN() + msgUnread();
   return h('button',{class:'bell' + (cls ? ' ' + cls : ''), 'aria-label': n ? n + (n === 1 ? ' notificação nova' : ' notificações novas') : 'Notificações', onclick:openNotifs}, navIcon(ICON_BELL), n ? h('span',{class:'bell-n num'}, n > 9 ? '9+' : String(n)) : null);
 }
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 function notifText(n){
   const nm = n.who ? athName(n.who) : 'Alguém', cam = n.s.length ? n.s.map(x => { const sg = segByN(x); return sg ? pad2(x) + ' · ' + sg.nome : 'caminho ' + pad2(x); }).join(', ') : 'uma atividade tua';
+  if (n.c != null) return [h('strong',{}, nm), ' comentou «' + (n.c.length > 90 ? n.c.slice(0, 89) + '…' : n.c) + '» em ', h('span',{class:'nt-c'}, cam), '.'];
   const parts = []; if (n.r.length) parts.push('reagiu com ' + n.r.map(i => EMO[i][0] + ' «' + EMO[i][1] + '»').join(' ')); if (n.d) parts.push(n.r.length ? 'e vai buscar o teu bordão' : 'vai buscar o teu bordão');
   return [h('strong',{}, nm), ' ' + parts.join(' ') + ' em ', h('span',{class:'nt-c'}, cam), '.'];
+}
+/* avisos no telemóvel (Web Push): bordão roubado, liderança do mês, pódio do mês, organização */
+const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_APP = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function b64u(s){ const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+async function pushCheck(){
+  if (!PUSH_OK || location.protocol !== 'https:'){ S.push = 'na'; return doRender(); }
+  try { const r = await navigator.serviceWorker.getRegistration(), sub = r && await r.pushManager.getSubscription();
+    S.push = Notification.permission === 'denied' ? 'denied' : sub && await S.user.pushIsOn(sub.endpoint) ? 'on' : 'off'; }
+  catch(e){ S.push = 'off'; }
+  doRender();
+}
+async function pushOn(){
+  S.pushBusy = true; doRender();
+  try {
+    if (await Notification.requestPermission() !== 'granted'){ S.push = 'denied'; return; }
+    const {key} = await S.user.avisos({type:'key'});
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(key)});
+    await S.user.pushSave(sub); S.push = 'on'; toast('Avisos ligados.');
+    S.user.avisos({type:'test'}).catch(() => {});
+  } catch(e){ console.error(e); toast('Não foi possível ligar os avisos.'); }
+  finally { S.pushBusy = false; doRender(); }
+}
+async function pushOff(){
+  S.pushBusy = true; doRender();
+  try { const r = await navigator.serviceWorker.getRegistration(), sub = r && await r.pushManager.getSubscription();
+    if (sub){ await S.user.pushDel(sub.endpoint).catch(() => {}); await sub.unsubscribe(); }
+    S.push = 'off'; toast('Avisos desligados.'); }
+  catch(e){ console.error(e); toast('Não foi possível desligar os avisos.'); }
+  finally { S.pushBusy = false; doRender(); }
+}
+function pushCard(){
+  if (S.push == null){ S.push = '?'; pushCheck(); }
+  const st = S.push, busy = !!S.pushBusy;
+  const box = h('section',{class:'card stack', style:'gap:10px'});
+  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;gap:10px'},
+    h('div',{class:'row', style:'gap:10px'}, h('span',{class:'qa-i'}, navIcon(ICON_BELL)), h('div',{class:'stack', style:'gap:0'}, h('h3',{style:'margin:0'}, 'Avisos no telemóvel'), h('span',{class:'small muted'}, st === 'on' ? 'Ligados neste aparelho' : 'Sabe logo quando te roubam o bordão'))),
+    st === 'on' ? h('button',{class:'b o s', disabled:busy, onclick:pushOff}, 'Desligar') : st === 'off' ? h('button',{class:'b t s', disabled:busy, onclick:pushOn}, busy ? 'A ligar…' : 'Ligar avisos') : null));
+  if (st === 'off' || st === 'on') box.append(h('ul',{class:'small muted', style:'margin:0;padding-left:18px'}, ...['Quando te roubam um bordão', 'Quando perdes a liderança do mês num caminho', 'Quando fecha o mês e ficas no pódio', 'Mensagens da organização', 'Comentários nas tuas atividades'].map(t => h('li',{}, t))));
+  else if (st === 'denied') box.append(h('p',{class:'small muted', style:'margin:0'}, 'Os avisos estão bloqueados neste aparelho. Para os ligar, permite as notificações deste site nas definições do navegador e volta aqui.'));
+  else if (st === 'na') box.append(h('p',{class:'small muted', style:'margin:0'}, IS_IOS && !IS_APP
+    ? 'No iPhone, os avisos só funcionam com a app no ecrã principal: no Safari toca em Partilhar → Adicionar ao ecrã principal, abre a app a partir desse ícone, entra com o teu nome e PIN e volta aqui.'
+    : 'Este navegador não recebe avisos. Experimenta o Chrome no Android ou a app no ecrã principal do iPhone.'));
+  return box;
 }
 function notifCard(){
   const L = myNotifs(), seen = S.nSnap != null ? S.nSnap : (myRx().seen || 0), N = S.nN || 8, unread = L.filter(n => n.at > seen).length;
   const box = h('section',{class:'card stack', id:'notifs', style:'gap:10px'});
-  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center'}, h('div',{class:'row', style:'gap:10px'}, h('span',{class:'qa-i'}, navIcon(ICON_BELL)), h('div',{class:'stack', style:'gap:0'}, h('h3',{style:'margin:0'}, 'Notificações'), h('span',{class:'small muted'}, L.length ? plural(L.length, 'reação', 'reações') + ' às tuas atividades' : 'Reações às tuas atividades'))), unread ? h('span',{class:'tag ok'}, unread + (unread === 1 ? ' nova' : ' novas')) : null));
-  if (!L.length){ box.append(h('p',{class:'muted', style:'margin:0'}, 'Ainda sem notificações. Quando alguém reagir ou aceitar o desafio nas tuas atividades, aparece aqui.')); return box; }
+  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center'}, h('div',{class:'row', style:'gap:10px'}, h('span',{class:'qa-i'}, navIcon(ICON_BELL)), h('div',{class:'stack', style:'gap:0'}, h('h3',{style:'margin:0'}, 'Notificações'), h('span',{class:'small muted'}, L.length ? plural(L.length, 'notificação', 'notificações') + ' nas tuas atividades' : 'Reações e comentários nas tuas atividades'))), unread ? h('span',{class:'tag ok'}, unread + (unread === 1 ? ' nova' : ' novas')) : null));
+  if (!L.length){ box.append(h('p',{class:'muted', style:'margin:0'}, 'Ainda sem notificações. Quando alguém reagir, comentar ou aceitar o desafio nas tuas atividades, aparece aqui.')); return box; }
   box.append(h('div',{class:'nlist'}, ...L.slice(0, N).map(n => h('button',{class:'nitem' + (n.at > seen ? ' new' : ''), onclick:()=>{ const s0 = n.s[0]; if (s0){ S.segSel = s0; S.segOpen = true; S.segKeep = true; goTab('seg'); } }}, n.who ? avatar(n.who, 'sm') : avatar(null, 'sm'), h('span',{class:'nt'}, h('span',{class:'nt-t'}, ...notifText(n)), h('small',{class:'small muted'}, agoTxt(n.at))), n.at > seen ? h('i',{class:'ndot', 'aria-label':'nova'}) : null))));
   if (L.length > N) box.append(h('button',{class:'b o s', style:'justify-self:start', onclick:()=>{ S.nN = N + 8; doRender(); }}, 'Ver mais (' + (L.length - N) + ')'));
   return box;
@@ -1793,9 +1861,192 @@ function thumbsBar(g, mineG, me){
   return h('div',{class:'fc-act'}, h('div',{class:'fc-th'}, h('div',{class:'thumbs', role:'group', 'aria-label':'Reações'}, ...btns), lab),
     h('button',{class:'fc-go' + (r.d ? ' on' : ''), 'aria-pressed':String(!!r.d), onclick:()=>setRx(g, {d: r.d ? 0 : 1})}, navIcon(r.d ? 'M5 12l5 5L20 7' : ICON_FLAG), h('span',{}, r.d ? 'Desafio lançado!' : 'Prepara-te! Vou buscar esse bordão!')));
 }
+/* ===== comentários nas atividades =====
+   coleção "comments", um documento por pessoa (id = o seu membro) → {c:{<atividade>:{a, s, l:[{id,t,at,ed?}]}}}
+   a = atleta dono da atividade · s = caminhos · l = comentários que ESSA pessoa escreveu (só ela os edita e apaga; a organização também apaga) */
+const CM_MAX = 280, CM_KEEP = 300;
+const cmNid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function uidAth(){ const m = {}; for (const a of S.ath){ const u = ownerOf(a.id); if (u) m[u] = a; } return m; }
+function cmOf(key, byUid){
+  const out = [];
+  for (const [uid, doc] of Object.entries(S.cm)){ const e = (doc.c || {})[key]; if (!e) continue; for (const c of e.l || []) out.push(Object.assign({uid, who:byUid[uid] || null}, c)); }
+  return out.sort((p, q) => p.at - q.at || (p.id < q.id ? -1 : 1));
+}
+/* aplica uma alteração ao documento de comentários de `uid` (o meu, ou o de outro se for a organização a apagar) */
+async function mutCm(uid, fn){
+  if (!S.db || !S.uid) return false;
+  const cur = S.cm[uid] || {c:{}}, c = JSON.parse(JSON.stringify(cur.c || {}));
+  fn(c);
+  for (const k of Object.keys(c)) if (!(c[k].l || []).length) delete c[k];
+  const all = []; for (const [k, e] of Object.entries(c)) for (const x of e.l) all.push([k, x]);
+  if (all.length > CM_KEEP){ all.sort((p, q) => q[1].at - p[1].at).slice(CM_KEEP).forEach(([k, x]) => { c[k].l = c[k].l.filter(y => y !== x); }); for (const k of Object.keys(c)) if (!c[k].l.length) delete c[k]; }
+  const doc = Object.assign({}, cur, {c});
+  const before = S.cm; S.cm = Object.assign({}, S.cm, {[uid]: doc}); doRender();
+  try { await S.db.doc('comments/' + uid).set(doc); return true; }
+  catch(e){ S.cm = before; doRender(); toast(errMsg(e, 'Não foi possível guardar o comentário.')); return false; }
+}
+async function addCm(g, text){
+  const aid = myAid(); if (!aid){ toast('Entra com o nome e o PIN para comentares.'); goTab('eu'); return false; }
+  text = String(text || '').trim().slice(0, CM_MAX); if (!text) return false;
+  const ok = await mutCm(S.uid, c => { const e = c[g.rk] || (c[g.rk] = {a:g.a.id, s:g.items.map(i => i.d.s), l:[]}); e.l.push({id:cmNid(), t:text, at:Math.floor(Date.now() / 1000)}); });
+  if (ok && g.a.id !== aid && S.user && S.user.avisos) S.user.avisos({type:'comment', key:g.rk}).catch(e => console.warn('aviso', e));
+  return ok;
+}
+const editCm = (key, id, text) => { text = String(text || '').trim().slice(0, CM_MAX); if (!text) return Promise.resolve(false); return mutCm(S.uid, c => { const x = ((c[key] || {}).l || []).find(y => y.id === id); if (x && x.t !== text){ x.t = text; x.ed = Math.floor(Date.now() / 1000); } }); };
+const delCm = (uid, key, id) => mutCm(uid, c => { if (c[key]) c[key].l = c[key].l.filter(y => y.id !== id); });
+function commentsBox(g, me){
+  const byUid = uidAth(), L = cmOf(g.rk, byUid), open = !!(S.cmOpen || {})[g.rk], SHOW = 2;
+  if (!L.length && !me && !S.admin) return null;
+  const box = h('div',{class:'cm'});
+  const shown = open ? L : L.slice(-SHOW);
+  if (L.length > SHOW) box.append(h('button',{class:'linkb cm-more', onclick:()=>{ S.cmOpen = Object.assign({}, S.cmOpen, {[g.rk]: !open}); doRender(); }}, open ? 'Mostrar menos' : 'Ver todos os ' + L.length + ' comentários'));
+  for (const c of shown){
+    const mine = c.uid === S.uid, editing = mine && S.cmEdit === c.id;
+    const nm = c.who ? athName(c.who) : 'Atleta';
+    const meta = h('span',{class:'small muted'}, agoTxt(c.at) + (c.ed ? ' · editado' : ''));
+    let body;
+    if (editing){
+      const inp = h('input',{type:'text', value:c.t, maxlength:CM_MAX, 'aria-label':'Editar comentário', enterkeyhint:'done'});
+      const save = async () => { const ok = await editCm(g.rk, c.id, inp.value); if (ok !== false){ S.cmEdit = null; doRender(); } };
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); save(); } if (e.key === 'Escape'){ S.cmEdit = null; doRender(); } });
+      body = h('div',{class:'cm-edit'}, inp, h('button',{class:'b t s', onclick:save}, 'Guardar'), h('button',{class:'b o s', onclick:()=>{ S.cmEdit = null; doRender(); }}, 'Cancelar'));
+      setTimeout(() => inp.focus(), 30);
+    } else {
+      const acts = [];
+      if (mine) acts.push(h('button',{class:'linkb', onclick:()=>{ S.cmEdit = c.id; doRender(); }}, 'Editar'));
+      if (mine || S.admin) acts.push(h('button',{class:'linkb', onclick:()=>{ if (confirm('Apagar este comentário?')) delCm(c.uid, g.rk, c.id); }}, 'Apagar'));
+      body = h('div',{class:'cm-t'}, c.t);
+      if (acts.length) body = h('div',{class:'stack', style:'gap:0'}, body, h('div',{class:'cm-a'}, ...acts));
+    }
+    box.append(h('div',{class:'cm-i' + (mine ? ' mine' : '')}, avatar(c.who, 'sm'), h('div',{class:'cm-b'}, h('div',{class:'cm-h'}, h('strong',{}, c.uid === S.uid ? 'Tu' : nm), meta), body)));
+  }
+  if (me){
+    const inp = h('input',{type:'text', maxlength:CM_MAX, placeholder:'Escreve um comentário…', 'aria-label':'Escrever um comentário', enterkeyhint:'send', autocomplete:'off'});
+    const go = h('button',{class:'b t s', type:'submit'}, 'Enviar');
+    const f = h('form',{class:'cm-f', onsubmit:async e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; go.disabled = true; inp.value = ''; const ok = await addCm(g, v); if (!ok){ const el = document.querySelector('[data-cm="' + CSS.escape(g.rk) + '"]'); if (el) el.value = v; } }}, inp, go);
+    inp.setAttribute('data-cm', g.rk); box.append(f);
+  } else if (!S.admin) box.append(h('button',{class:'linkb', onclick:()=>goTab('eu')}, 'Entra na tua área para comentares.'));
+  return box;
+}
+/* ===== mensagens da organização =====
+   "inbox" (só a organização escreve): inbox/<membro> = {m:[{id,t,b,at}], rs} e inbox/all = avisos para todos · "replies" (só o atleta escreve): replies/<membro> = {m:[{id,b,at}], seen} */
+const MSG_MAX = 600;
+const myRp = () => (S.uid && S.rp[S.uid]) || {m:[], seen:0};
+function myThread(){
+  if (!S.uid) return [];
+  const out = [];
+  for (const m of ((S.ib[S.uid] || {}).m || [])) out.push({k:'o', id:m.id, t:m.t, b:m.b, at:m.at});
+  for (const m of ((S.ib.all || {}).m || [])) out.push({k:'o', all:true, id:m.id, t:m.t, b:m.b, at:m.at});
+  for (const m of (myRp().m || [])) out.push({k:'me', id:m.id, b:m.b, at:m.at});
+  return out.sort((p, q) => p.at - q.at);
+}
+/* só conta mensagens posteriores à inscrição do atleta (para não herdar avisos antigos) */
+const msgSince = () => Math.floor(((S.claims[S.uid] || {}).at || 0) / 1000);
+const msgUnreadL = () => { if (!myAid()) return []; const from = Math.max(myRp().seen || 0, msgSince()); return myThread().filter(m => m.k === 'o' && m.at > from); };
+const msgUnread = () => msgUnreadL().length;
+async function markMsgSeen(){
+  if (!S.uid || !S.db || !myAid()) return; const L = myThread().filter(m => m.k === 'o'), top = L.length ? L[L.length - 1].at : 0, cur = myRp();
+  if ((cur.seen || 0) >= top) return;
+  const doc = Object.assign({}, cur, {m:cur.m || [], seen:top}); S.rp = Object.assign({}, S.rp, {[S.uid]: doc});
+  try { await S.db.doc('replies/' + S.uid).set(doc); } catch(e){ console.error(e); }
+}
+async function sendReply(text){
+  const aid = myAid(); text = String(text || '').trim().slice(0, MSG_MAX); if (!aid || !text || !S.db) return false;
+  const cur = myRp(), top = myThread().filter(m => m.k === 'o').slice(-1)[0], at = Math.floor(Date.now() / 1000);
+  const doc = Object.assign({}, cur, {m:[...(cur.m || []), {id:cmNid(), b:text, at}].slice(-100), seen:Math.max(cur.seen || 0, top ? top.at : 0)});
+  const before = S.rp; S.rp = Object.assign({}, S.rp, {[S.uid]: doc}); doRender();
+  try { await S.db.doc('replies/' + S.uid).set(doc); } catch(e){ S.rp = before; doRender(); toast(errMsg(e, 'Não foi possível enviar a mensagem.')); return false; }
+  if (S.user && S.user.avisos) S.user.avisos({type:'reply'}).catch(e => console.warn('aviso', e));
+  return true;
+}
+function bubble(m, label, mine){
+  return h('div',{class:'msg ' + (mine ? 'msg-mine' : 'msg-org') + (m.new ? ' new' : '')}, h('div',{class:'msg-h'}, h('strong',{}, label), m.all ? h('span',{class:'tag'}, 'Para todos') : null, h('span',{class:'small muted'}, agoTxt(m.at))),
+    m.t && m.t !== 'Organização' ? h('div',{class:'msg-t'}, m.t) : null, h('div',{class:'msg-b'}, m.b));
+}
+function msgCard(){
+  if (!myAid()) return null;
+  const T = myThread(), seen = S.mSnap != null ? S.mSnap : Math.max(myRp().seen || 0, msgSince()), N = S.msgN || 5, un = msgUnread();
+  if (S.mSnap == null) S.mSnap = seen;
+  if (un && S.tab === 'eu' && !document.hidden){ clearTimeout(S.mTimer); S.mTimer = setTimeout(markMsgSeen, 2500); }
+  const box = h('section',{class:'card stack', id:'msgs', style:'gap:10px'});
+  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;flex-wrap:nowrap'}, h('div',{class:'row', style:'gap:10px;flex-wrap:nowrap'}, h('span',{class:'qa-i'}, navIcon(ICON_BELL)),
+    h('div',{class:'stack', style:'gap:0'}, h('h3',{style:'margin:0'}, 'Mensagens da organização'), h('span',{class:'small muted'}, T.length ? 'Podes responder' : 'Fala com a organização'))), un ? h('span',{class:'bell-n inl num'}, String(un)) : null));
+  if (!T.length) box.append(h('p',{class:'muted', style:'margin:0'}, 'Ainda não há mensagens. A organização escreve-te aqui e tu podes responder.'));
+  else {
+    if (T.length > N) box.append(h('button',{class:'b o s', style:'justify-self:start', onclick:()=>{ S.msgN = N + 10; doRender(); }}, 'Ver anteriores (' + (T.length - N) + ')'));
+    box.append(h('div',{class:'thread'}, ...T.slice(-N).map(m => bubble(Object.assign({}, m, {new:m.k === 'o' && m.at > seen}), m.k === 'o' ? 'Organização' : 'Tu', m.k === 'me'))));
+  }
+  const ta = h('textarea',{rows:2, maxlength:MSG_MAX, placeholder:'Escreve à organização…', 'aria-label':'Mensagem para a organização'});
+  const go = h('button',{class:'b t', onclick:async()=>{ const v = ta.value.trim(); if (!v) return; go.disabled = true; const ok = await sendReply(v); go.disabled = false; if (ok) ta.value = ''; }}, 'Enviar');
+  box.append(h('div',{class:'msg-f'}, ta, go));
+  return box;
+}
+/* organização: quantas conversas têm uma resposta que ainda não li */
+const orgSeenAt = u => ((S.priv.msgread || {})[u]) || 0;
+const lastRp = uid => ((S.rp[uid] || {}).m || []).slice(-1)[0];
+const orgUnreadL = () => Object.keys(S.rp).filter(u => { const l = lastRp(u); return l && l.at > orgSeenAt(u); });
+const orgUnread = () => S.admin ? orgUnreadL().length : 0;
+/* distintivo no ícone da app (Android/Chrome e iPhone com a app no ecrã principal) */
+function updBadge(){
+  if (!('setAppBadge' in navigator)) return;
+  const n = (myAid() ? unreadN() + msgUnread() : 0) + orgUnread();
+  if (S.bn === n) return; S.bn = n;
+  try { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); } catch(e){}
+}
+
+/* ===== organização: enviar mensagens (a todos ou a um atleta) e conversas ===== */
+async function markOrgSeen(u){
+  const l = lastRp(u); if (!l || !S.db || !S.admin || l.at <= orgSeenAt(u)) return;
+  const cur = S.priv.msgread || {}, doc = Object.assign({}, cur, {[u]:l.at}); S.priv = Object.assign({}, S.priv, {msgread:doc});
+  try { await S.db.doc('private/msgread').set(doc); } catch(e){ console.error(e); }
+}
+async function sendDirect(to, title, body){
+  const r = await S.user.avisos({type:'direct', to, title, body});
+  if (window.G27 && G27._pollOnce) G27._pollOnce();
+  return r;
+}
+function avisosCard(){
+  const byUid = uidAth(), withApp = S.ath.filter(a => ownerOf(a.id)), sem = S.ath.length - withApp.length;
+  const sel = h('select',{'aria-label':'Destinatário'}, h('option',{value:'all'}, 'Todos os atletas'), ...withApp.map(a => h('option',{value:ownerOf(a.id)}, athName(a))));
+  if (S.msgTo) sel.value = S.msgTo;
+  sel.addEventListener('change', () => { S.msgTo = sel.value; });
+  const t = h('input',{type:'text', maxlength:80, placeholder:'Título (ex.: Dia de Ataque no sábado)'}), b = h('textarea',{rows:3, maxlength:MSG_MAX, placeholder:'Texto da mensagem'});
+  const compose = h('section',{class:'card stack', style:'gap:12px'}, h('h3',{style:'margin:0'}, 'Enviar mensagem'),
+    h('p',{class:'small muted', style:'margin:0;max-width:62ch'}, 'Fica na área de cada atleta (que pode responder) e chega ao telemóvel de quem ligou os avisos.' + (sem ? ' ' + plural(sem, 'atleta ainda não entrou', 'atletas ainda não entraram') + ' na área e por isso não aparece' + (sem === 1 ? '' : 'm') + ' na lista.' : '')),
+    field('Para', sel), field('Título (opcional)', t), field('Mensagem', b),
+    h('button',{class:'b t', style:'justify-self:start', onclick:async e=>{
+      const to = sel.value, title = t.value.trim(), body = b.value.trim(); if (!body) return toast('Falta escrever a mensagem.');
+      if (to === 'all' && !confirm('Enviar esta mensagem a todos os atletas?')) return;
+      e.target.disabled = true;
+      try { const r = await sendDirect(to, title, body); toast('Mensagem enviada' + (r.enviados ? ' a ' + plural(r.enviados, 'aparelho', 'aparelhos') : '. Ninguém tem avisos no telemóvel, mas já está na área do atleta') + '.'); t.value = ''; b.value = ''; }
+      catch(x){ console.error(x); toast('Não foi possível enviar: ' + (x.message || x)); }
+      finally { e.target.disabled = false; }
+    }}, 'Enviar'));
+  const uids = new Set([...Object.keys(S.rp), ...Object.keys(S.ib).filter(k => k !== 'all' && ((S.ib[k] || {}).m || []).length)]);
+  const rows = [...uids].map(u => {
+    const all = [...(((S.ib[u] || {}).m) || []).map(x => Object.assign({k:'o'}, x)), ...(((S.rp[u] || {}).m) || []).map(x => Object.assign({k:'me'}, x))].sort((p, q) => p.at - q.at);
+    return {u, who:byUid[u] || null, all, last:all[all.length - 1], unread:orgUnreadL().includes(u)}; }).filter(x => x.last).sort((p, q) => q.last.at - p.last.at);
+  const conv = h('section',{class:'card stack', style:'gap:10px'}, h('div',{class:'row', style:'justify-content:space-between;align-items:center'}, h('h3',{style:'margin:0'}, 'Conversas'), orgUnread() ? h('span',{class:'bell-n inl num'}, String(orgUnread())) : null));
+  if (!rows.length) conv.append(h('p',{class:'muted', style:'margin:0'}, 'Ainda não há conversas. Quando um atleta responder a uma mensagem tua, aparece aqui.'));
+  for (const r of rows){
+    const open = S.thr === r.u, nm = r.who ? athName(r.who) : 'Atleta';
+    conv.append(h('button',{class:'nitem' + (r.unread ? ' new' : ''), 'aria-expanded':String(open), onclick:()=>{ S.thr = open ? null : r.u; S.msgTo = r.u; doRender(); }}, avatar(r.who, 'sm'),
+      h('span',{class:'nt'}, h('span',{class:'nt-t'}, h('strong',{}, nm), ' · ' + (r.last.k === 'o' ? 'Tu: ' : '') + (r.last.b || '').slice(0, 70)), h('small',{class:'small muted'}, agoTxt(r.last.at))), r.unread ? h('i',{class:'ndot', 'aria-label':'resposta nova'}) : null));
+    if (open){
+      setTimeout(() => markOrgSeen(r.u), 1200);
+      const ta = h('textarea',{rows:2, maxlength:MSG_MAX, placeholder:'Responder a ' + String(nm).split(' ')[0] + '…'});
+      const go = h('button',{class:'b t', onclick:async()=>{ const v = ta.value.trim(); if (!v) return; go.disabled = true;
+        try { await sendDirect(r.u, '', v); ta.value = ''; } catch(x){ console.error(x); toast('Não foi possível enviar: ' + (x.message || x)); } finally { go.disabled = false; } }}, 'Enviar');
+      conv.append(h('div',{class:'thread'}, ...r.all.slice(-12).map(m => bubble(m, m.k === 'o' ? 'Organização' : nm, m.k === 'o'))), h('div',{class:'msg-f'}, ta, go));
+    }
+  }
+  const sent = ((S.ib.all || {}).m || []).slice(-5).reverse();
+  const hist = sent.length ? h('details',{class:'card'}, h('summary',{}, 'Enviadas a todos (' + sent.length + ' mais recentes)'), h('div',{class:'thread', style:'margin-top:10px'}, ...sent.map(m => bubble(Object.assign({}, m, {all:true}), 'Organização', true)))) : null;
+  return h('div',{class:'stack', style:'gap:14px'}, compose, conv, hist);
+}
 function viewAtv(){
   const blind = cfg().hide && !S.admin, me = myAid(), out = [];
-  out.push(h('h2',{}, 'Atividades'), h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'As últimas atividades carregadas. Reage a cada atividade com 🥴 👍 💪 e avisa que vais buscar o bordão.'));
+  out.push(h('h2',{}, 'Atividades'), h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'As últimas atividades carregadas. Reage a cada atividade com 🥴 👍 💪, comenta e avisa que vais buscar o bordão.'));
   if (!S.segs.length) return out.concat(h('div',{class:'card empty'}, 'Ainda não há caminhos publicados.'));
   const L = effList(), valid = y => !y.rj && !y.out && (!y.fl || y.ap), bySeg = {};
   for (const d of L) (bySeg[d.s] = bySeg[d.s] || []).push(d);
@@ -1826,7 +2077,7 @@ function viewAtv(){
           h('span',{class:'fc-cap'}, h('span',{class:'fc-k'}, h('b',{class:'fc-num num'}, pad2(d.s)), (sg && sg.localidade) || ''))),
         h('div',{class:'fc-m'}, h('strong',{class:'fc-time num'}, C.fmtTime(x.t)), h('span',{class:'small muted num'}, [sg ? km(sg.dist) : '', sg ? kmh(sg.dist, x.t) : '', fmtDT(x.st)].filter(Boolean).join(' · '))),
         r && !blind ? h('div',{class:'fc-tags'}, h('span',{class:'atv-pos', title:'Posição entre ' + (gOf(a) === 'F' ? 'as guardiãs' : 'os guardiões') + ' na altura'}, r.pos + '.º de ' + r.n), ...tags) : (tags.length ? h('div',{class:'fc-tags'}, ...tags) : null))); }
-    card.append(hero, blind ? null : thumbsBar(g, mineG, me)); feed.append(card); }
+    card.append(...[hero, blind ? null : thumbsBar(g, mineG, me), commentsBox(g, me)].filter(Boolean)); feed.append(card); }
   out.push(feed);
   if (GA.length > N) out.push(h('button',{class:'b o fc-more', onclick:()=>{ S.atvN = N + ATV_PAGE; doRender(); }}, 'Carregar mais · faltam ' + (GA.length - N)));
   else if (GA.length > ATV_PAGE) out.push(h('p',{class:'small muted', style:'text-align:center;margin:0'}, 'Chegaste à primeira atividade.'), h('button',{class:'linkb', style:'justify-self:center', onclick:()=>{ S.atvN = ATV_PAGE; doRender(); window.scrollTo({top:0, behavior:'smooth'}); }}, 'Voltar às últimas ' + ATV_PAGE));
@@ -1872,7 +2123,7 @@ function viewEu(){
   out.push(h('section',{class:'eu-hero'}, avatar(a, 'lg'), h('div',{class:'stack', style:'gap:6px;min-width:0'}, h('span',{class:'nc-k'}, title), h('h2',{}, 'Olá, ' + String(a.nome||'').split(' ')[0]),
     h('span',{class:'muted'}, [a.loc, a.esc ? escName(a.esc, a.g) : '', 'Época 2027'].filter(Boolean).join(' · '), ' · ', h('button',{class:'linkb', style:'padding:0', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair'), ' · ', h('button',{class:'linkb', style:'padding:0', 'aria-expanded':String(!!S.open.pinEdit), onclick:()=>{ S.open.pinEdit = !S.open.pinEdit; doRender(); }}, 'Alterar PIN')))));
   if (S.open.pinEdit) out.push(pinCard(aid));
-  out.push(notifCard());
+  out.push(msgCard(), notifCard(), pushCard());
   const done = Math.min(st.r.done || 0, N), bar = h('div',{class:'bar'}, h('i',{style:`width:${N ? done / N * 100 : 0}%`}));
   out.push(h('div',{class:'tiles'}, tile('Pontos', blind ? '—' : String(st.r.total||0), 'na época'), tile('Posição', blind || !st.pos ? '—' : st.pos + '.º', blind ? 'Quinzena Cega' : st.pos ? 'de ' + st.of + (F ? ' guardiãs' : ' guardiões') + (st.posEsc ? ' · ' + st.posEsc + '.º em ' + escName(a.esc, a.g) : '') : 'ainda sem pontos'),
     tile('Bordões', blind ? '—' : String(st.r.wins||0), 'caminhos que guardas'), tile('Caminhos', done + '/' + N, nextMilestone(done, N), bar)));
@@ -2078,8 +2329,8 @@ function viewIns(){
 }
 function viewAdm(){
   const out = [h('h2',{},'Organização'), h('p',{class:'muted', style:'margin:0;max-width:70ch'}, 'Só quem pode editar esta página vê este separador. As alterações ficam visíveis para todos de imediato.')];
-  const [nav, cur] = subNav('adm', [['chk','Verificações', orgChecks().filter(x => x.lvl !== 'info').length], ['cfg','Configuração'], ['seg','Caminhos'], ['rev','Revisão'], ['dat','Dados']]);
-  out.push(cur === 'chk' ? null : alertBar(), nav, {chk:checksCard, cfg:cfgCard, seg:segAdminCard, gtt:gttAdminCard, rev:reviewCard, dat:dataCard}[cur]());
+  const [nav, cur] = subNav('adm', [['chk','Verificações', orgChecks().filter(x => x.lvl !== 'info').length], ['cfg','Configuração'], ['seg','Caminhos'], ['rev','Revisão'], ['avs','Mensagens', orgUnread()], ['dat','Dados']]);
+  out.push(cur === 'chk' ? null : alertBar(), nav, {chk:checksCard, cfg:cfgCard, seg:segAdminCard, gtt:gttAdminCard, rev:reviewCard, avs:avisosCard, dat:dataCard}[cur]());
   return out;
 }
 function field(label, input, hint){ return h('label',{class:'stack', style:'gap:4px'}, h('span',{class:'lbl'}, label), input, hint ? h('span',{class:'small muted'}, hint) : null); }
@@ -2407,6 +2658,9 @@ doRender(); navRestoreY();
   db.collection('athletes').onSnapshot(s => { S.ath = s.docs.map(d => Object.assign({id:d.id}, d.data())).sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt')); render(); }, onErr);
   db.collection('claims').onSnapshot(s => { S.claims = {}; s.docs.forEach(d => S.claims[d.id] = d.data()); render(); }, onErr);
   db.collection('efforts').onSnapshot(s => { S.eff = {}; s.docs.forEach(d => S.eff[d.id] = d.data()); render(); }, onErr);
+  db.collection('comments').onSnapshot(s => { S.cm = {}; s.docs.forEach(d => S.cm[d.id] = d.data()); render(); }, e => { console.warn('comments', e); });
+  db.collection('inbox').onSnapshot(s => { S.ib = {}; s.docs.forEach(d => S.ib[d.id] = d.data()); render(); }, e => { console.warn('inbox', e); });
+  db.collection('replies').onSnapshot(s => { S.rp = {}; s.docs.forEach(d => S.rp[d.id] = d.data()); render(); }, e => { console.warn('replies', e); });
   db.collection('reacts').onSnapshot(s => { S.rx = {}; s.docs.forEach(d => S.rx[d.id] = d.data()); render(); }, e => { console.warn('reacts', e); });
   db.collection('manual').onSnapshot(s => { S.man = {}; s.docs.forEach(d => S.man[d.id] = d.data()); render(); }, onErr);
   db.doc('config/main').onSnapshot(d => { S.cfg = d.exists ? d.data() : {}; render(); }, onErr);
