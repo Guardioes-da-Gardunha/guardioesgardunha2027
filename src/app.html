@@ -346,6 +346,9 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 .av.sm{width:30px;height:30px;font-size:.8rem;border-width:1px} .av.lg{width:76px;height:76px;font-size:1.9rem;border-width:2px}
 .av.ghost{background:var(--surface2);border-color:var(--line2);color:var(--muted)} .av svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .subnav,.utabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg);scrollbar-width:none} .subnav button,.utabs button{flex:0 0 auto;font:600 .92rem/1 var(--body);border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);padding:14px 12px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;white-space:nowrap} .subnav button.on,.utabs button.on{color:var(--ink);border-bottom-color:var(--terra)} .subnav .n,.utabs .n{font-size:.75rem;background:var(--terra-txt,#c96);color:#141614;border-radius:99px;padding:2px 7px}
+.chips2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none} .chips2 button{flex:none;border:1px solid var(--line2);border-radius:99px;background:var(--surface);color:var(--muted);font:600 .88rem/1 var(--body);padding:12px 16px;cursor:pointer} .chips2 button[aria-pressed="true"]{background:var(--terra);color:var(--on-terra);border-color:var(--terra)}
+.cxr{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer} .cxr .b{flex:1;min-width:0} .cxr .p{color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cxr.u .n,.cxr.u .p{font-weight:800;color:var(--ink)} .cxr .dt{font-size:.78rem;color:var(--muted);text-align:right;display:grid;gap:4px;justify-items:end}
+.cx-av{width:44px;height:44px;border-radius:50%;background:var(--terra);color:var(--on-terra);display:grid;place-items:center;font-weight:800;flex:none}
 .gear{margin-left:auto;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer} .gear.on{border-color:var(--terra);color:var(--terra-txt)} .gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hbtns{display:flex;gap:6px} .hbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:400 1.6rem/1 var(--body);cursor:pointer} .hbtn:disabled{opacity:.3;cursor:default} .side .hbtns{padding:0 14px 8px}
 .todo{color:var(--warn);font-style:normal} .chk{display:grid;gap:8px;margin:0;padding:0;list-style:none} .chk li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)} .chk .dot{flex:0 0 auto;width:10px;height:10px;border-radius:99px;margin-top:6px;background:var(--warn)} .chk .bad .dot{background:var(--bad)} .chk .info .dot{background:var(--track)} .chk .t{flex:1;min-width:0}
@@ -1788,7 +1791,7 @@ async function markSeen(){
 }
 function openNotifs(){
   const id = !unreadN() && msgUnread() ? 'msgs' : 'notifs';
-  S.nSnap = myRx().seen || 0; S.mSnap = Math.max(myRp().seen || 0, msgSince()); S.open.notifs = true; SEC.eu = 'not'; markSeen(); markMsgSeen(); goTab('eu');
+  S.nSnap = myRx().seen || 0; S.mSnap = Math.max(myRp().seen || 0, msgSince()); S.open.notifs = true; const onlyMsgs = !unreadN() && msgUnread(); SEC.eu = onlyMsgs ? 'cx' : 'not'; if (onlyMsgs) S.open.cxorg = true; markSeen(); markMsgSeen(); goTab('eu');
   setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
 }
 function bellBtn(cls){
@@ -1969,23 +1972,31 @@ function bubble(m, label, mine){
   return h('div',{class:'msg ' + (mine ? 'msg-mine' : 'msg-org') + (m.new ? ' new' : '')}, h('div',{class:'msg-h'}, h('strong',{}, label), m.all ? h('span',{class:'tag'}, 'Para todos') : null, h('span',{class:'small muted'}, agoTxt(m.at))),
     m.t && m.t !== 'Organização' ? h('div',{class:'msg-t'}, m.t) : null, h('div',{class:'msg-b'}, m.b));
 }
-function msgCard(){
-  if (!myAid()) return null;
-  const T = myThread(), seen = S.mSnap != null ? S.mSnap : Math.max(myRp().seen || 0, msgSince()), N = S.msgN || 5, un = msgUnread();
+function inboxView(){
+  if (!myAid()) return [];
+  const T = myThread(), seen = S.mSnap != null ? S.mSnap : Math.max(myRp().seen || 0, msgSince()), N = S.msgN || 5, un = msgUnread(), F = S.cxF || 'all', open = !!S.open.cxorg;
   if (S.mSnap == null) S.mSnap = seen;
-  if (un && S.tab === 'eu' && !document.hidden){ clearTimeout(S.mTimer); S.mTimer = setTimeout(markMsgSeen, 2500); }
-  const box = h('section',{class:'card stack', id:'msgs', style:'gap:10px'});
-  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;flex-wrap:nowrap'}, h('div',{class:'row', style:'gap:10px;flex-wrap:nowrap'}, h('span',{class:'qa-i'}, navIcon(ICON_BELL)),
-    h('div',{class:'stack', style:'gap:0'}, h('h3',{style:'margin:0'}, 'Mensagens da organização'), h('span',{class:'small muted'}, T.length ? 'Podes responder' : 'Fala com a organização'))), un ? h('span',{class:'bell-n inl num'}, String(un)) : null));
-  if (!T.length) box.append(h('p',{class:'muted', style:'margin:0'}, 'Ainda não há mensagens. A organização escreve-te aqui e tu podes responder.'));
-  else {
-    if (T.length > N) box.append(h('button',{class:'b o s', style:'justify-self:start', onclick:()=>{ S.msgN = N + 10; doRender(); }}, 'Ver anteriores (' + (T.length - N) + ')'));
-    box.append(h('div',{class:'thread'}, ...T.slice(-N).map(m => bubble(Object.assign({}, m, {new:m.k === 'o' && m.at > seen}), m.k === 'o' ? 'Organização' : 'Tu', m.k === 'me'))));
+  if (open && un && S.tab === 'eu' && !document.hidden){ clearTimeout(S.mTimer); S.mTimer = setTimeout(markMsgSeen, 2500); }
+  const out = [h('div',{class:'chips2', role:'group', 'aria-label':'Filtrar mensagens'}, [['all','Todas'],['org','Organização'],['nl','Não lidas']].map(([k, l]) => h('button',{'aria-pressed':String(F === k), onclick:()=>{ S.cxF = k; doRender(); }}, l)))];
+  if (F === 'nl' && !un){ out.push(h('div',{class:'card empty'}, 'Não tens mensagens por ler.')); return out; }
+  const lm = T[T.length - 1], prev = lm ? (lm.k === 'me' ? 'Tu: ' : '') + String(lm.b || '').replace(/\s+/g, ' ') : 'Fala com a organização',
+    box = h('section',{class:'card stack', id:'msgs', style:'gap:12px'});
+  box.append(h('button',{class:'cxr' + (un ? ' u' : ''), 'aria-expanded':String(open), onclick:()=>{ S.open.cxorg = !open; doRender(); }},
+    h('span',{class:'cx-av', 'aria-hidden':'true'}, 'G'),
+    h('span',{class:'b'}, h('span',{class:'n'}, h('strong',{}, 'Organização'), ' ', h('span',{class:'tag'}, 'Organização')), h('div',{class:'p'}, prev)),
+    h('span',{class:'dt'}, lm ? agoTxt(lm.at) : '', un ? h('span',{class:'bell-n inl num'}, String(un)) : null, h('span',{'aria-hidden':'true'}, open ? '▲' : '▼'))));
+  if (open){
+    if (!T.length) box.append(h('p',{class:'muted', style:'margin:0'}, 'Ainda não há mensagens. A organização escreve-te aqui e tu podes responder.'));
+    else {
+      if (T.length > N) box.append(h('button',{class:'b o s', style:'justify-self:start', onclick:()=>{ S.msgN = N + 10; doRender(); }}, 'Ver anteriores (' + (T.length - N) + ')'));
+      box.append(h('div',{class:'thread'}, ...T.slice(-N).map(m => bubble(Object.assign({}, m, {new:m.k === 'o' && m.at > seen}), m.k === 'o' ? 'Organização' : 'Tu', m.k === 'me'))));
+    }
+    const ta = h('textarea',{id:'cx-ta', rows:2, maxlength:MSG_MAX, placeholder:'Escreve à organização…', 'aria-label':'Mensagem para a organização'});
+    const go = h('button',{class:'b t', onclick:async()=>{ const v = ta.value.trim(); if (!v) return; go.disabled = true; const ok = await sendReply(v); go.disabled = false; if (ok) ta.value = ''; }}, 'Enviar');
+    box.append(h('div',{class:'msg-f'}, ta, go));
   }
-  const ta = h('textarea',{rows:2, maxlength:MSG_MAX, placeholder:'Escreve à organização…', 'aria-label':'Mensagem para a organização'});
-  const go = h('button',{class:'b t', onclick:async()=>{ const v = ta.value.trim(); if (!v) return; go.disabled = true; const ok = await sendReply(v); go.disabled = false; if (ok) ta.value = ''; }}, 'Enviar');
-  box.append(h('div',{class:'msg-f'}, ta, go));
-  return box;
+  out.push(box, h('button',{class:'b o', onclick:()=>{ S.open.cxorg = true; S.cxF = 'all'; doRender(); setTimeout(() => { const el = document.getElementById('cx-ta'); if (el){ el.scrollIntoView({block:'center'}); el.focus(); } }, 80); }}, '＋ Nova mensagem'));
+  return out;
 }
 /* organização: quantas conversas têm uma resposta que ainda não li */
 const orgSeenAt = u => ((S.priv.msgread || {})[u]) || 0;
@@ -2126,9 +2137,9 @@ function viewEu(){
   }
   const a = athById(aid), st = myStats(aid), blind = cfg().hide && !S.admin, N = S.segs.length, F = st.g === 'F';
   const title = !blind && st.r.wins ? (F ? 'Guardiã' : 'Guardião') + ' de ' + st.r.wins + ' caminho' + (st.r.wins === 1 ? '' : 's') : F ? 'Aspirante a Guardiã' : 'Aspirante a Guardião';
-  const EU_TABS = [['res','Resumo'],['not','Notificações'],['tem','Tempos'],['evo','Evolução'],['his','Histórico']];
+  const EU_TABS = [['res','Resumo'],['not','Notificações'],['cx','Caixa de entrada'],['tem','Tempos'],['evo','Evolução'],['his','Histórico']];
   const cur = SEC.eu === 'def' || EU_TABS.some(t => t[0] === SEC.eu) ? SEC.eu : 'res', setEu = k => { SEC.eu = k; doRender(); window.scrollTo(0, 0); };
-  const signOut = async () => { await S.user.signOut(); location.reload(); }, nUn = unreadN() + msgUnread();
+  const signOut = async () => { await S.user.signOut(); location.reload(); }, nN = unreadN(), nM = msgUnread();
   out.push(h('section',{class:'eu-hero'}, avatar(a, 'lg'), h('div',{class:'stack', style:'gap:6px;min-width:0;flex:1'}, h('span',{class:'nc-k'}, title), h('h2',{}, 'Olá, ' + String(a.nome||'').split(' ')[0]),
     h('span',{class:'muted'}, [a.loc, a.esc ? escName(a.esc, a.g) : '', 'Época 2027'].filter(Boolean).join(' · '))),
     h('button',{class:'gear' + (cur === 'def' ? ' on' : ''), 'aria-label':'Definições', 'aria-pressed':String(cur === 'def'), onclick:()=>setEu(cur === 'def' ? 'res' : 'def')}, navIcon(ICON_GEAR))));
@@ -2136,14 +2147,15 @@ function viewEu(){
     out.push(h('div',{}, h('button',{class:'b o s', onclick:()=>setEu('res')}, '← A minha área')), h('h3',{}, 'Definições'), pinCard(aid, true), pushCard(),
       h('div',{class:'row', style:'justify-content:center;padding:8px 0 4px'}, h('button',{class:'b o', onclick:signOut}, 'Sair desta conta'), h('span',{class:'small muted'}, 'Para voltar a entrar precisas do nome e do PIN.')));
   } else {
-    out.push(h('div',{class:'utabs', role:'tablist'}, EU_TABS.map(([k, l]) => h('button',{role:'tab', class:k === cur ? 'on' : '', 'aria-selected':String(k === cur), onclick:()=>setEu(k)}, l, k === 'not' && nUn ? h('span',{class:'n'}, String(nUn)) : null))));
+    out.push(h('div',{class:'utabs', role:'tablist'}, EU_TABS.map(([k, l]) => h('button',{role:'tab', class:k === cur ? 'on' : '', 'aria-selected':String(k === cur), onclick:()=>setEu(k)}, l, (k === 'not' ? nN : k === 'cx' ? nM : 0) ? h('span',{class:'n'}, String(k === 'not' ? nN : nM)) : null))));
     if (cur === 'res'){
       const done = Math.min(st.r.done || 0, N), bar = h('div',{class:'bar'}, h('i',{style:`width:${N ? done / N * 100 : 0}%`}));
       out.push(h('div',{class:'tiles'}, tile('Pontos', blind ? '—' : String(st.r.total||0), 'na época'), tile('Posição', blind || !st.pos ? '—' : st.pos + '.º', blind ? 'Quinzena Cega' : st.pos ? 'de ' + st.of + (F ? ' guardiãs' : ' guardiões') + (st.posEsc ? ' · ' + st.posEsc + '.º em ' + escName(a.esc, a.g) : '') : 'ainda sem pontos'),
         tile('Bordões', blind ? '—' : String(st.r.wins||0), 'caminhos que guardas'), tile('Caminhos', done + '/' + N, nextMilestone(done, N), bar)));
       out.push(...resultCards(aid, st, blind), quickActions());
     }
-    else if (cur === 'not') out.push(msgCard(), notifCard(), pushCard());
+    else if (cur === 'not') out.push(notifCard(), pushCard());
+    else if (cur === 'cx') out.push(...inboxView());
     else if (cur === 'tem') out.push(myTimes({kind:'u', uid:S.uid, aid}));
     else if (cur === 'evo') out.push(evolution(aid, st, blind));
     else if (cur === 'his') out.push(uploadHistory(aid));
