@@ -360,6 +360,7 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 .subnav,.utabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg);scrollbar-width:none} .subnav button,.utabs button{flex:0 0 auto;font:600 .92rem/1 var(--body);border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);padding:14px 12px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;white-space:nowrap} .subnav button.on,.utabs button.on{color:var(--ink);border-bottom-color:var(--terra)} .subnav .n,.utabs .n{font-size:.75rem;background:var(--terra-txt,#c96);color:#141614;border-radius:99px;padding:2px 7px}
 .chips2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none} .chips2 button{flex:none;border:1px solid var(--line2);border-radius:99px;background:var(--surface);color:var(--muted);font:600 .88rem/1 var(--body);padding:12px 16px;cursor:pointer} .chips2 button[aria-pressed="true"]{background:var(--terra);color:var(--on-terra);border-color:var(--terra)}
 .cxr{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer} .cxr .b{flex:1;min-width:0} .cxr .p{color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cxr.u .n,.cxr.u .p{font-weight:800;color:var(--ink)} .cxr .dt{font-size:.78rem;color:var(--muted);text-align:right;display:grid;gap:4px;justify-items:end}
+.cx-av.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line2)}
 .cx-av{width:44px;height:44px;border-radius:50%;background:var(--terra);color:var(--on-terra);display:grid;place-items:center;font-weight:800;flex:none}
 .gear{margin-left:auto;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer} .gear.on{border-color:var(--terra);color:var(--terra-txt)} .gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hbtns{display:flex;gap:6px} .hbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:400 1.6rem/1 var(--body);cursor:pointer} .hbtn:disabled{opacity:.3;cursor:default} .side .hbtns{padding:0 14px 8px}
@@ -900,10 +901,10 @@ return { nivelSub, ESCALOES, idadeEpoca, escalaoOf, escLabel, escOptLabel, trace
 <script>
 (function(){
 'use strict';
-const APP_V = '261223.1325';
+const APP_V = '261223.1330';
 const DEF = {open:true, periodOn:false, from:'2027-01-01', to:'2027-12-15', hide:false, R:25, podium:[8,5,3], checkin:1, checkinMax:3, halfAt:0, halfBonus:25, allAt:0, allBonus:75, treinoPts:8, treinoMax:40, stealMonth:3, stealSeason:5, stealLegend:8, podiumBy:'genero', mod:'c', maxRun:6.5};
 const S = {db:null, user:null, dl:null, uid:null, admin:false, ready:false,
-  segs:[], ath:[], claims:{}, rx:{}, cm:{}, ib:{}, rp:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
+  segs:[], ath:[], claims:{}, rx:{}, cm:{}, ib:{}, rp:{}, dm:{}, dmseen:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
   tab:'lenda', month:'all', segSel:1, fG:'M', fV:false, fMod:null, clsCat:'geral', clsG:'M', open:{},
   pending:[], target:'self', busy:false, cut:null, profiles:{}, regs:{}, myReg:null, priv:{}, rf:{nome:'', g:'', nasc:'', contacto:'', loc:'', pin:'', pin2:'', ok:false}, na:{nome:'', g:'M', nasc:''}};
 const TABS = [['lenda','A Lenda'],['reg','Inscrição'],['como','Como funciona'],['sub','Carregar atividade'],['seg','Caminhos'],['atv','Atividades'],['cls','Classificação'],['ins','Inscrições'],['adm','Organização']];
@@ -2204,11 +2205,11 @@ async function markSeen(){
 }
 function openNotifs(){
   const id = !unreadN() && msgUnread() ? 'msgs' : 'notifs';
-  S.nSnap = myRx().seen || 0; S.mSnap = Math.max(myRp().seen || 0, msgSince()); S.open.notifs = true; const onlyMsgs = !unreadN() && msgUnread(); SEC.eu = onlyMsgs ? 'cx' : 'not'; if (onlyMsgs) S.open.cxorg = true; markSeen(); markMsgSeen(); goTab('eu');
+  S.nSnap = myRx().seen || 0; S.mSnap = Math.max(myRp().seen || 0, msgSince()); S.open.notifs = true; const onlyMsgs = !unreadN() && (msgUnread() || dmUnread()); SEC.eu = onlyMsgs ? 'cx' : 'not'; if (onlyMsgs) S.open.cxorg = true; markSeen(); markMsgSeen(); goTab('eu');
   setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
 }
 function bellBtn(cls){
-  const n = unreadN() + msgUnread();
+  const n = unreadN() + msgUnread() + dmUnread();
   return h('button',{class:'bell' + (cls ? ' ' + cls : ''), 'aria-label': n ? n + (n === 1 ? ' notificação nova' : ' notificações novas') : 'Notificações', onclick:openNotifs}, navIcon(ICON_BELL), n ? h('span',{class:'bell-n num'}, n > 9 ? '9+' : String(n)) : null);
 }
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
@@ -2385,30 +2386,76 @@ function bubble(m, label, mine){
   return h('div',{class:'msg ' + (mine ? 'msg-mine' : 'msg-org') + (m.new ? ' new' : '')}, h('div',{class:'msg-h'}, h('strong',{}, label), m.all ? h('span',{class:'tag'}, 'Para todos') : null, h('span',{class:'small muted'}, agoTxt(m.at))),
     m.t && m.t !== 'Organização' ? h('div',{class:'msg-t'}, m.t) : null, h('div',{class:'msg-b'}, m.b));
 }
+/* ===== mensagens entre atletas: dm/<de>_<para> = {m:[{id,b,at}]} (só quem escreve grava; só os dois leem; a organização não lê) · dmseen/<membro> = {<outro>:até quando li} ===== */
+const dmPeers = () => S.ath.filter(a => !a.ex).map(a => ({a, uid:ownerOf(a.id)})).filter(x => x.uid && x.uid !== S.uid);
+const peerOf = uid => S.ath.find(a => ownerOf(a.id) === uid) || null;
+const dmMsgs = p => [...((S.dm[S.uid + '_' + p] || {}).m || []).map(m => ({k:'me', id:m.id, b:m.b, at:m.at})), ...((S.dm[p + '_' + S.uid] || {}).m || []).map(m => ({k:'o', id:m.id, b:m.b, at:m.at}))].sort((x, y) => x.at - y.at);
+const dmSeen = p => ((S.dmseen[S.uid] || {})[p]) || 0;
+const dmPeerIds = () => { const set = new Set(); if (!S.uid) return []; for (const k of Object.keys(S.dm)){ const [f, t] = k.split('_'); if (f === S.uid) set.add(t); else if (t === S.uid) set.add(f); } return [...set]; };
+const dmUnreadP = p => dmMsgs(p).filter(m => m.k === 'o' && m.at > dmSeen(p)).length;
+const dmUnread = () => myAid() ? dmPeerIds().reduce((n, p) => n + dmUnreadP(p), 0) : 0;
+async function markDmSeen(p){
+  const L = dmMsgs(p).filter(m => m.k === 'o'), top = L.length ? L[L.length - 1].at : 0; if (!S.uid || !S.db || dmSeen(p) >= top) return;
+  const doc = Object.assign({}, S.dmseen[S.uid] || {}, {[p]:top}); S.dmseen = Object.assign({}, S.dmseen, {[S.uid]:doc});
+  try { await S.db.doc('dmseen/' + S.uid).set(doc); } catch(e){ console.error(e); }
+}
+async function sendDm(p, text){
+  text = String(text || '').trim().slice(0, MSG_MAX); if (!S.uid || !text || !S.db) return false;
+  const id = S.uid + '_' + p, cur = S.dm[id] || {m:[]}, at = Math.floor(Date.now() / 1000), before = S.dm;
+  const doc = Object.assign({}, cur, {m:[...(cur.m || []), {id:cmNid(), b:text, at}].slice(-200)}); S.dm = Object.assign({}, S.dm, {[id]:doc}); doRender();
+  try { await S.db.doc('dm/' + id).set(doc); } catch(e){ S.dm = before; doRender(); toast(errMsg(e, 'Não foi possível enviar a mensagem.')); return false; }
+  if (S.user && S.user.avisos) S.user.avisos({type:'dm', to:p}).catch(e => console.warn('aviso', e));
+  return true;
+}
+function markOpenSeen(){
+  if (S.open.cxorg) markMsgSeen();
+  for (const p of dmPeerIds()) if (S.open['cx:' + p]) markDmSeen(p);
+}
+function cxThreads(){
+  const T = myThread(), lm = T[T.length - 1], out = [{key:'org', org:true, name:'Organização', msgs:T, unread:msgUnread(), at:lm ? lm.at : 0, send:sendReply, open:!!S.open.cxorg}];
+  const ids = new Set(dmPeerIds()); if (S.cxPeer) ids.add(S.cxPeer);
+  for (const p of ids){ const a = peerOf(p), L = dmMsgs(p); out.push({key:p, uid:p, a, name:a ? athName(a) : 'Atleta', msgs:L, unread:dmUnreadP(p), at:L.length ? L[L.length - 1].at : Math.floor(Date.now() / 1000), send:t => sendDm(p, t), open:!!S.open['cx:' + p]}); }
+  return out.sort((x, y) => y.at - x.at);
+}
+function cxCompose(){
+  const pick = (uid) => { S.cxNew = false; S.cxQ = ''; S.cxF = 'all'; if (uid === 'org') S.open.cxorg = true; else { S.cxPeer = uid; S.open['cx:' + uid] = true; } doRender();
+    setTimeout(() => { const el = document.getElementById('cx-ta-' + uid); if (el){ el.scrollIntoView({block:'center'}); el.focus(); } }, 80); };
+  const list = h('div',{class:'stack', style:'gap:6px'}), q = h('input',{type:'search', placeholder:'Procurar atleta', 'aria-label':'Procurar atleta', value:S.cxQ || ''});
+  const fill = () => { const t = String(q.value || '').toLowerCase(); S.cxQ = q.value; const R = dmPeers().filter(x => athName(x.a).toLowerCase().includes(t)).slice(0, 8);
+    list.replaceChildren(...(R.length ? R.map(x => h('button',{class:'cxr', onclick:()=>pick(x.uid)}, h('span',{class:'cx-av alt', 'aria-hidden':'true'}, initials(x.a)), h('span',{class:'b'}, h('span',{class:'n'}, athName(x.a)), h('div',{class:'p'}, [x.a.loc, x.a.esc ? escName(x.a.esc, x.a.g) : ''].filter(Boolean).join(' · '))))) : [h('p',{class:'small muted', style:'margin:0'}, 'Nenhum atleta com conta encontrado.')])); };
+  q.addEventListener('input', fill); fill();
+  return h('section',{class:'card stack', id:'cx-new', style:'gap:12px'}, h('div',{class:'row', style:'justify-content:space-between'}, h('h3',{style:'margin:0'}, 'Nova mensagem'), h('button',{class:'b o s', onclick:()=>{ S.cxNew = false; doRender(); }}, 'Cancelar')),
+    h('span',{class:'lbl'}, 'Para'), h('button',{class:'cxr', onclick:()=>pick('org')}, h('span',{class:'cx-av', 'aria-hidden':'true'}, 'G'), h('span',{class:'b'}, h('span',{class:'n'}, 'Organização'))), q, list);
+}
 function inboxView(){
   if (!myAid()) return [];
-  const T = myThread(), seen = S.mSnap != null ? S.mSnap : Math.max(myRp().seen || 0, msgSince()), N = S.msgN || 5, un = msgUnread(), F = S.cxF || 'all', open = !!S.open.cxorg;
+  const seen = S.mSnap != null ? S.mSnap : Math.max(myRp().seen || 0, msgSince()), N = S.msgN || 5, F = S.cxF || 'all', TH = cxThreads();
   if (S.mSnap == null) S.mSnap = seen;
-  if (open && un && S.tab === 'eu' && !document.hidden){ clearTimeout(S.mTimer); S.mTimer = setTimeout(markMsgSeen, 2500); }
-  const out = [h('div',{class:'chips2', role:'group', 'aria-label':'Filtrar mensagens'}, [['all','Todas'],['org','Organização'],['nl','Não lidas']].map(([k, l]) => h('button',{'aria-pressed':String(F === k), onclick:()=>{ S.cxF = k; doRender(); }}, l)))];
-  if (F === 'nl' && !un){ out.push(h('div',{class:'card empty'}, 'Não tens mensagens por ler.')); return out; }
-  const lm = T[T.length - 1], prev = lm ? (lm.k === 'me' ? 'Tu: ' : '') + String(lm.b || '').replace(/\s+/g, ' ') : 'Fala com a organização',
-    box = h('section',{class:'card stack', id:'msgs', style:'gap:12px'});
-  box.append(h('button',{class:'cxr' + (un ? ' u' : ''), 'aria-expanded':String(open), onclick:()=>{ S.open.cxorg = !open; doRender(); }},
-    h('span',{class:'cx-av', 'aria-hidden':'true'}, 'G'),
-    h('span',{class:'b'}, h('span',{class:'n'}, h('strong',{}, 'Organização'), ' ', h('span',{class:'tag'}, 'Organização')), h('div',{class:'p'}, prev)),
-    h('span',{class:'dt'}, lm ? agoTxt(lm.at) : '', un ? h('span',{class:'bell-n inl num'}, String(un)) : null, h('span',{'aria-hidden':'true'}, open ? '▲' : '▼'))));
-  if (open){
-    if (!T.length) box.append(h('p',{class:'muted', style:'margin:0'}, 'Ainda não há mensagens. A organização escreve-te aqui e tu podes responder.'));
-    else {
-      if (T.length > N) box.append(h('button',{class:'b o s', style:'justify-self:start', onclick:()=>{ S.msgN = N + 10; doRender(); }}, 'Ver anteriores (' + (T.length - N) + ')'));
-      box.append(h('div',{class:'thread'}, ...T.slice(-N).map(m => bubble(Object.assign({}, m, {new:m.k === 'o' && m.at > seen}), m.k === 'o' ? 'Organização' : 'Tu', m.k === 'me'))));
+  if (TH.some(t => t.open && t.unread) && S.tab === 'eu' && !document.hidden){ clearTimeout(S.mTimer); S.mTimer = setTimeout(markOpenSeen, 2500); }
+  const out = [h('div',{class:'chips2', role:'group', 'aria-label':'Filtrar mensagens'}, [['all','Todas'],['org','Organização'],['atl','Atletas'],['nl','Não lidas']].map(([k, l]) => h('button',{'aria-pressed':String(F === k), onclick:()=>{ S.cxF = k; doRender(); }}, l)))];
+  if (S.cxNew) out.push(cxCompose());
+  const show = TH.filter(t => F === 'all' || (F === 'org' && t.org) || (F === 'atl' && !t.org) || (F === 'nl' && t.unread));
+  if (!show.length) out.push(h('div',{class:'card empty'}, F === 'nl' ? 'Não tens mensagens por ler.' : 'Ainda não há conversas com atletas. Carrega em Nova mensagem para escreveres a alguém.'));
+  for (const t of show){
+    const lm = t.msgs[t.msgs.length - 1], prev = lm ? (lm.k === 'me' ? 'Tu: ' : '') + String(lm.b || '').replace(/\s+/g, ' ') : (t.org ? 'Fala com a organização' : 'Escreve a primeira mensagem'), key = t.org ? 'cxorg' : 'cx:' + t.uid;
+    const box = h('section',{class:'card stack', id:t.org ? 'msgs' : null, style:'gap:12px'});
+    box.append(h('button',{class:'cxr' + (t.unread ? ' u' : ''), 'aria-expanded':String(t.open), onclick:()=>{ S.open[key] = !t.open; doRender(); }},
+      h('span',{class:'cx-av' + (t.org ? '' : ' alt'), 'aria-hidden':'true'}, t.org ? 'G' : (t.a ? initials(t.a) : '?')),
+      h('span',{class:'b'}, h('span',{class:'n'}, h('strong',{}, t.name), ' ', h('span',{class:'tag' + (t.org ? '' : ' ok')}, t.org ? 'Organização' : 'Atleta')), h('div',{class:'p'}, prev)),
+      h('span',{class:'dt'}, lm ? agoTxt(lm.at) : '', t.unread ? h('span',{class:'bell-n inl num'}, String(t.unread)) : null, h('span',{'aria-hidden':'true'}, t.open ? '▲' : '▼'))));
+    if (t.open){
+      if (!t.msgs.length) box.append(h('p',{class:'muted', style:'margin:0'}, t.org ? 'Ainda não há mensagens. A organização escreve-te aqui e tu podes responder.' : 'Ainda não há mensagens com ' + t.name + '.'));
+      else {
+        if (t.msgs.length > N) box.append(h('button',{class:'b o s', style:'justify-self:start', onclick:()=>{ S.msgN = N + 10; doRender(); }}, 'Ver anteriores (' + (t.msgs.length - N) + ')'));
+        box.append(h('div',{class:'thread'}, ...t.msgs.slice(-N).map(m => bubble(Object.assign({}, m, {new:t.org && m.k === 'o' && m.at > seen}), m.k === 'o' ? (t.org ? 'Organização' : String(t.name).split(' ')[0]) : 'Tu', m.k === 'me'))));
+      }
+      const ta = h('textarea',{id:'cx-ta-' + (t.org ? 'org' : t.uid), rows:2, maxlength:MSG_MAX, placeholder:t.org ? 'Escreve à organização…' : 'Escreve a ' + String(t.name).split(' ')[0] + '…', 'aria-label':'Mensagem para ' + t.name});
+      const go = h('button',{class:'b t', onclick:async()=>{ const v = ta.value.trim(); if (!v) return; go.disabled = true; const ok = await t.send(v); go.disabled = false; if (ok) ta.value = ''; }}, 'Enviar');
+      box.append(h('div',{class:'msg-f'}, ta, go));
     }
-    const ta = h('textarea',{id:'cx-ta', rows:2, maxlength:MSG_MAX, placeholder:'Escreve à organização…', 'aria-label':'Mensagem para a organização'});
-    const go = h('button',{class:'b t', onclick:async()=>{ const v = ta.value.trim(); if (!v) return; go.disabled = true; const ok = await sendReply(v); go.disabled = false; if (ok) ta.value = ''; }}, 'Enviar');
-    box.append(h('div',{class:'msg-f'}, ta, go));
+    out.push(box);
   }
-  out.push(box, h('button',{class:'b o', onclick:()=>{ S.open.cxorg = true; S.cxF = 'all'; doRender(); setTimeout(() => { const el = document.getElementById('cx-ta'); if (el){ el.scrollIntoView({block:'center'}); el.focus(); } }, 80); }}, '＋ Nova mensagem'));
+  out.push(h('button',{class:'b o', onclick:()=>{ S.cxNew = true; doRender(); setTimeout(() => { const el = document.getElementById('cx-new'); if (el) el.scrollIntoView({block:'start'}); }, 60); }}, '＋ Nova mensagem'));
   return out;
 }
 /* organização: quantas conversas têm uma resposta que ainda não li */
@@ -2419,7 +2466,7 @@ const orgUnread = () => S.admin ? orgUnreadL().length : 0;
 /* distintivo no ícone da app (Android/Chrome e iPhone com a app no ecrã principal) */
 function updBadge(){
   if (!('setAppBadge' in navigator)) return;
-  const n = (myAid() ? unreadN() + msgUnread() : 0) + orgUnread();
+  const n = (myAid() ? unreadN() + msgUnread() + dmUnread() : 0) + orgUnread();
   if (S.bn === n) return; S.bn = n;
   try { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); } catch(e){}
 }
@@ -2552,7 +2599,7 @@ function viewEu(){
   const title = !blind && st.r.wins ? (F ? 'Guardiã' : 'Guardião') + ' de ' + st.r.wins + ' caminho' + (st.r.wins === 1 ? '' : 's') : F ? 'Aspirante a Guardiã' : 'Aspirante a Guardião';
   const EU_TABS = [['res','Resumo'],['not','Notificações'],['cx','Caixa de entrada'],['tem','Tempos'],['evo','Evolução'],['his','Histórico']];
   const cur = SEC.eu === 'def' || EU_TABS.some(t => t[0] === SEC.eu) ? SEC.eu : 'res', setEu = k => { SEC.eu = k; doRender(); window.scrollTo(0, 0); };
-  const signOut = async () => { await S.user.signOut(); location.reload(); }, nN = unreadN(), nM = msgUnread();
+  const signOut = async () => { await S.user.signOut(); location.reload(); }, nN = unreadN(), nM = msgUnread() + dmUnread();
   out.push(h('section',{class:'eu-hero'}, avatar(a, 'lg'), h('div',{class:'stack', style:'gap:6px;min-width:0;flex:1'}, h('span',{class:'nc-k'}, title), h('h2',{}, 'Olá, ' + String(a.nome||'').split(' ')[0]),
     h('span',{class:'muted'}, [a.loc, a.esc ? escName(a.esc, a.g) : '', 'Época 2027'].filter(Boolean).join(' · '))),
     h('button',{class:'gear' + (cur === 'def' ? ' on' : ''), 'aria-label':'Definições', 'aria-pressed':String(cur === 'def'), onclick:()=>setEu(cur === 'def' ? 'res' : 'def')}, navIcon(ICON_GEAR))));
@@ -3110,6 +3157,8 @@ doRender(); navRestoreY();
   db.collection('comments').onSnapshot(s => { S.cm = {}; s.docs.forEach(d => S.cm[d.id] = d.data()); render(); }, e => { console.warn('comments', e); });
   db.collection('inbox').onSnapshot(s => { S.ib = {}; s.docs.forEach(d => S.ib[d.id] = d.data()); render(); }, e => { console.warn('inbox', e); });
   db.collection('replies').onSnapshot(s => { S.rp = {}; s.docs.forEach(d => S.rp[d.id] = d.data()); render(); }, e => { console.warn('replies', e); });
+  db.collection('dm').onSnapshot(s => { S.dm = {}; s.docs.forEach(d => S.dm[d.id] = d.data()); render(); }, e => { console.warn('dm', e); });
+  db.collection('dmseen').onSnapshot(s => { S.dmseen = {}; s.docs.forEach(d => S.dmseen[d.id] = d.data()); render(); }, e => { console.warn('dmseen', e); });
   db.collection('reacts').onSnapshot(s => { S.rx = {}; s.docs.forEach(d => S.rx[d.id] = d.data()); render(); }, e => { console.warn('reacts', e); });
   db.collection('manual').onSnapshot(s => { S.man = {}; s.docs.forEach(d => S.man[d.id] = d.data()); render(); }, onErr);
   db.doc('config/main').onSnapshot(d => { S.cfg = d.exists ? d.data() : {}; render(); }, onErr);

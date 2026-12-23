@@ -241,6 +241,15 @@ async function reply(member: string) {
   const adm = (await adminMembers()).filter(x => x !== member);
   return { enviados: await send(adm, { title: `${nome} respondeu`, body: clip(last.b, 160), tag: 'resp-' + member }) };
 }
+async function dm(member: string, to: string) {
+  if (!to || to === member) return { skipped: 'sem destinatário' };
+  const d = await getDoc('dm', `${member}_${to}`); const last = d && (d.m || []).slice(-1)[0];
+  if (!last || nowS() - last.at > 180) return { skipped: 'sem mensagem nova' };
+  if (!(await cooldown('dm-' + member + '-' + to, 8))) return { skipped: 'aguarda' };
+  const ca = await rest('GET', `docs?select=id,data&col=eq.claims&deleted=eq.false&id=eq.${member}`);
+  const aid = ca[0] && ca[0].data.aid; const a = aid && await getDoc('athletes', aid);
+  return { enviados: await send([to], { title: `${a ? a.nome : 'Um atleta'} escreveu-te`, body: clip(last.b, 160), tag: 'dm-' + member }) };
+}
 async function comment(member: string, key: string) {
   const d = await getDoc('comments', member); const e = d && d.c && d.c[key]; const last = e && (e.l || []).slice(-1)[0];
   if (!last || nowS() - last.at > 180 || !e.a) return { skipped: 'sem comentário novo' };
@@ -275,6 +284,10 @@ Deno.serve(async (req: Request) => {
       const w = await userRpc('whoami', auth);
       if (!w || !w.member) throw new Error('sem sessão');
       out = b.type === 'reply' ? await reply(w.member) : await comment(w.member, String(b.key || ''));
+    } else if (b.type === 'dm') {
+      const w = await userRpc('whoami', auth);
+      if (!w || !w.member) throw new Error('sem sessão');
+      out = await dm(w.member, String(b.to || ''));
     } else if (b.type === 'test') {
       const w = await userRpc('whoami', auth);
       if (!w || !w.member) throw new Error('sem sessão');
