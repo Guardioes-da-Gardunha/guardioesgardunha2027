@@ -7,6 +7,10 @@
 --                                                  A organização NÃO lê estas conversas.
 --   dmseen  id = membro → {<outro membro>: até quando li}         só o próprio lê e grava.
 
+-- O id de uma conversa junta dois identificadores (36+1+36 = 73): sobe o limite de 64 para 80.
+alter table public.docs drop constraint if exists docs_id_len;
+alter table public.docs add constraint docs_id_len check (char_length(id) between 1 and 80);
+
 alter table public.docs drop constraint if exists docs_col_ok;
 alter table public.docs add constraint docs_col_ok
   check (col in ('segments','athletes','config','review','manual','claims','efforts','regs','private','reacts','comments','inbox','replies','dm','dmseen'));
