@@ -61,7 +61,7 @@ create or replace function public._avisos_call(p_body jsonb) returns void
 language plpgsql security definer set search_path = public as $$
 begin
   perform net.http_post(
-    url     := 'https://ghqmlghqpzhjhrqckrdz.supabase.co/functions/v1/dynamic-endpoint',
+    url     := 'https://ghqmlghqpzhjhrqckrdz.supabase.co/functions/v1/avisos',
     headers := jsonb_build_object('Content-Type', 'application/json',
                  'Authorization', 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdocW1sZ2hxcHpoamhycWNrcmR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2NDk3NzAsImV4cCI6MjEwNzIyNTc3MH0.F-Mq8ocQGSoOgFtCaDw3Ih-Iu8gqDv034Eynmv4OZUU'),
     body    := p_body);
