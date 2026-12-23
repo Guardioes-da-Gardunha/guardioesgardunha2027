@@ -18,7 +18,7 @@ const URL_ = Deno.env.get('SUPABASE_URL')!;
 const SRV = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const ANON = Deno.env.get('SUPABASE_ANON_KEY')!;
 const SITE = 'https://guardioes-da-gardunha.github.io/guardioesgardunha2027/';
-const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-user-token', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
 // ───────── base de dados (REST, com a chave de serviço) ─────────
@@ -256,7 +256,9 @@ Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   try {
     const b = await req.json().catch(() => ({}));
-    const auth = req.headers.get('Authorization') || '';
+    // a sessão do utilizador vem em x-user-token (assim o Authorization pode ser a chave anónima e passar sempre a verificação do Supabase)
+    const ut = req.headers.get('x-user-token');
+    const auth = ut ? 'Bearer ' + ut : (req.headers.get('Authorization') || '');
     let out: unknown;
     if (b.type === 'key') out = { key: (await keys()).pub };
     else if (b.type === 'scan') out = await scan();
