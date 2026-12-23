@@ -291,7 +291,7 @@ Deno.serve(async (req: Request) => {
     } else if (b.type === 'test') {
       const w = await userRpc('whoami', auth);
       if (!w || !w.member) throw new Error('sem sessão');
-      out = { enviados: await send([w.member], { title: 'Guardiões da Gardunha', body: 'Os avisos estão ligados. Quando te roubarem o bordão, ficas a saber.', tag: 'teste' }) };
+      out = { enviados: await send([w.member], { title: 'Guardiões da Gardunha', body: 'As notificações estão ligadas. Quando te roubarem o bordão, ficas a saber.', tag: 'teste' }) };
     } else throw new Error('pedido desconhecido');
     return new Response(JSON.stringify(out), { headers: { ...CORS, 'Content-Type': 'application/json' } });
   } catch (e) {
