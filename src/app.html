@@ -2352,15 +2352,9 @@ function defAdminCard(){
   return box;
 }
 function viewAdm(){
-<<<<<<< HEAD
-  const out = [h('h2',{},'Organização'), h('p',{class:'muted', style:'margin:0;max-width:70ch'}, 'Só quem pode editar esta página vê este separador. As alterações ficam visíveis para todos de imediato.')];
+  const out = [h('h2',{},'Organização ', h('small',{class:'muted', style:'font-size:.5em;font-weight:600;letter-spacing:0'}, '(v.' + APP_V + ')')), h('p',{class:'muted', style:'margin:0;max-width:70ch'}, 'Só quem pode editar esta página vê este separador. As alterações ficam visíveis para todos de imediato.')];
   const [nav, cur] = subNav('adm', [['chk','Verificações', orgChecks().filter(x => x.lvl !== 'info').length], ['cfg','Configuração'], ['seg','Caminhos'], ['rev','Revisão'], ['avs','Mensagens', orgUnread()], ['dat','Dados'], ['def','Definições']]);
   out.push(cur === 'chk' ? null : alertBar(), nav, {chk:checksCard, cfg:cfgCard, seg:segAdminCard, gtt:gttAdminCard, rev:reviewCard, avs:avisosCard, dat:dataCard, def:defAdminCard}[cur]());
-=======
-  const out = [h('h2',{},'Organização ', h('small',{class:'muted', style:'font-size:.5em;font-weight:600;letter-spacing:0'}, '(v.' + APP_V + ')')), h('p',{class:'muted', style:'margin:0;max-width:70ch'}, 'Só quem pode editar esta página vê este separador. As alterações ficam visíveis para todos de imediato.')];
-  const [nav, cur] = subNav('adm', [['chk','Verificações', orgChecks().filter(x => x.lvl !== 'info').length], ['cfg','Configuração'], ['seg','Caminhos'], ['rev','Revisão'], ['avs','Mensagens', orgUnread()], ['dat','Dados']]);
-  out.push(cur === 'chk' ? null : alertBar(), nav, {chk:checksCard, cfg:cfgCard, seg:segAdminCard, gtt:gttAdminCard, rev:reviewCard, avs:avisosCard, dat:dataCard}[cur]());
->>>>>>> d0f4fe4 (Organização: mostrar a versão da app (v.AAMMDD.HHMM, hora do build))
   return out;
 }
 function field(label, input, hint){ return h('label',{class:'stack', style:'gap:4px'}, h('span',{class:'lbl'}, label), input, hint ? h('span',{class:'small muted'}, hint) : null); }
