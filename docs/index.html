@@ -358,6 +358,11 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 .av.sm{width:30px;height:30px;font-size:.8rem;border-width:1px} .av.lg{width:76px;height:76px;font-size:1.9rem;border-width:2px}
 .av.ghost{background:var(--surface2);border-color:var(--line2);color:var(--muted)} .av svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .subnav,.utabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg);scrollbar-width:none} .subnav button,.utabs button{flex:0 0 auto;font:600 .92rem/1 var(--body);border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);padding:14px 12px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;white-space:nowrap} .subnav button.on,.utabs button.on{color:var(--ink);border-bottom-color:var(--terra)} .subnav .n,.utabs .n{font-size:.75rem;background:var(--terra-txt,#c96);color:#141614;border-radius:99px;padding:2px 7px}
+.bk{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.35)} .bpn{position:fixed;z-index:81;background:var(--surface);border:1px solid var(--line2);border-radius:14px;box-shadow:0 14px 32px rgba(0,0,0,.55);max-height:min(72vh,560px);display:flex;flex-direction:column;overflow:hidden}
+.btabs{display:flex;border-bottom:1px solid var(--line)} .btabs button{flex:1;min-height:46px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:600 .86rem var(--body);cursor:pointer} .btabs button[aria-selected="true"]{color:var(--ink);border-color:var(--terra)}
+.blist{overflow-y:auto;flex:1} .bi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:12px;cursor:pointer;min-height:56px} .bi.u{background:var(--terra-soft)} .bi:hover{background:var(--surface2)}
+.bi .b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .bi .t{color:var(--muted);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical} .bi .t.n{color:var(--ink)} .bi time{font-size:.74rem;color:var(--muted);white-space:nowrap;margin-left:auto}
+.bft{display:flex;justify-content:space-between;border-top:1px solid var(--line)} .bft button{background:none;border:0;color:var(--terra-txt);font:700 .85rem var(--body);padding:14px 12px;cursor:pointer;min-height:46px}
 .chips2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none} .chips2 button{flex:none;border:1px solid var(--line2);border-radius:99px;background:var(--surface);color:var(--muted);font:600 .88rem/1 var(--body);padding:12px 16px;cursor:pointer} .chips2 button[aria-pressed="true"]{background:var(--terra);color:var(--on-terra);border-color:var(--terra)}
 .cxr{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer} .cxr .b{flex:1;min-width:0} .cxr .p{color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cxr.u .n,.cxr.u .p{font-weight:800;color:var(--ink)} .cxr .dt{font-size:.78rem;color:var(--muted);text-align:right;display:grid;gap:4px;justify-items:end}
 .cx-av.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line2)}
@@ -901,7 +906,7 @@ return { nivelSub, ESCALOES, idadeEpoca, escalaoOf, escLabel, escOptLabel, trace
 <script>
 (function(){
 'use strict';
-const APP_V = '261223.1355';
+const APP_V = '261223.1527';
 const DEF = {open:true, periodOn:false, from:'2027-01-01', to:'2027-12-15', hide:false, R:25, podium:[8,5,3], checkin:1, checkinMax:3, halfAt:0, halfBonus:25, allAt:0, allBonus:75, treinoPts:8, treinoMax:40, stealMonth:3, stealSeason:5, stealLegend:8, podiumBy:'genero', mod:'c', maxRun:6.5};
 const S = {db:null, user:null, dl:null, uid:null, admin:false, ready:false,
   segs:[], ath:[], claims:{}, rx:{}, cm:{}, ib:{}, rp:{}, dm:{}, dmseen:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
@@ -1103,6 +1108,7 @@ function doRender(){
   if (!S.db){ main.replaceChildren(h('div',{class:'card notice'}, h('strong',{},'Não foi possível ligar à base de dados. '), 'Verifica a ligação à internet e recarrega a página.')); return; }
   const v = S.tab === 'eu' ? viewEu() : S.tab === 'como' ? viewComo() : S.tab === 'lenda' ? viewLenda() : S.tab === 'seg' ? viewSeg() : S.tab === 'atv' ? viewAtv() : S.tab === 'cls' ? viewCls() : S.tab === 'adm' && S.admin ? viewAdm() : S.tab === 'ins' && S.admin ? viewIns() : S.tab === 'reg' ? viewReg() : S.tab === 'sub' ? viewSub() : viewLenda();
   main.replaceChildren(...[].concat(v));
+  if (S.bellOpen) bellRender();
 }
 
 
@@ -1116,7 +1122,7 @@ function sideNav(){
     h('div',{class:'side-brand'}, shield ? shield.cloneNode(true) : null, h('div',{}, h('small',{}, 'Época 2027'), h('strong',{}, 'Guardiões da Gardunha'))),
     histBtns(),
     h('button',{class:'side-me' + (S.tab === 'eu' ? ' on' : ''), onclick:()=>goTab('eu')}, avatar(a), h('span',{class:'side-me-t'}, h('strong',{}, a ? athName(a) : 'Visitante'), h('small',{}, a ? (a.loc || 'A minha área') : 'Entrar · A minha área'))),
-    h('nav',{class:'side-nav', 'aria-label':'Secções'}, item('eu', 'A minha área', ICON_EU), ...(aid ? [(()=>{ const n = unreadN(); return h('button',{class:'sn', onclick:openNotifs}, navIcon(ICON_BELL), h('span',{}, 'Notificações'), n ? h('span',{class:'bell-n inl num'}, n > 9 ? '9+' : String(n)) : null); })()] : []), h('span',{class:'side-sep'}), ...PUB.map(k => item(k, lbl(k), NAVI[k][1])),
+    h('nav',{class:'side-nav', 'aria-label':'Secções'}, item('eu', 'A minha área', ICON_EU), ...(aid ? [(()=>{ const n = unreadN() + msgUnread() + dmUnread(); return h('button',{class:'sn', onclick:e => toggleBell(e.currentTarget)}, navIcon(ICON_BELL), h('span',{}, 'Notificações'), n ? h('span',{class:'bell-n inl num'}, n > 9 ? '9+' : String(n)) : null); })()] : []), h('span',{class:'side-sep'}), ...PUB.map(k => item(k, lbl(k), NAVI[k][1])),
       ...(S.admin ? [h('span',{class:'side-sep lbl'}, 'Organização'), ...ADMIN_TABS.map(k => item(k, lbl(k), ADMIN_ICON[k]))] : [])),
     h('div',{class:'side-foot'}, h('span',{class:'num'}, S.segs.length + ' caminho' + (S.segs.length === 1 ? '' : 's')), h('span',{}, ' · '), h('span',{class:'num'}, real + ' inscrito' + (real === 1 ? '' : 's'))));
 }
@@ -2203,14 +2209,50 @@ async function markSeen(){
   const doc = Object.assign({}, cur, {t:cur.t || {}, seen:top}); S.rx = Object.assign({}, S.rx, {[S.uid]: doc});
   try { await S.db.doc('reacts/' + S.uid).set(doc); } catch(e){ console.error(e); }
 }
-function openNotifs(){
+function openNotifsPage(){
   const id = !unreadN() && msgUnread() ? 'msgs' : 'notifs';
   S.nSnap = myRx().seen || 0; S.mSnap = Math.max(myRp().seen || 0, msgSince()); S.open.notifs = true; const onlyMsgs = !unreadN() && (msgUnread() || dmUnread()); SEC.eu = onlyMsgs ? 'cx' : 'not'; if (onlyMsgs) S.open.cxorg = true; markSeen(); markMsgSeen(); goTab('eu');
   setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
 }
+/* ===== drop-down do sino: mensagens e atividade juntas, com separadores ===== */
+function bellItems(){
+  const out = [], T = myThread(), lm = T[T.length - 1];
+  const toMsgs = fn => { SEC.eu = 'cx'; fn(); S.bellOpen = false; goTab('eu'); };
+  if (lm) out.push({k:'m', who:'Organização', ini:'G', txt:(lm.k === 'me' ? 'Tu: ' : '') + lm.b, at:lm.at, u:msgUnread() > 0, go:() => toMsgs(() => { S.open.cxorg = true; markMsgSeen(); })});
+  for (const p of dmPeerIds()){ const L = dmMsgs(p), l = L[L.length - 1], a = peerOf(p); if (!l) continue;
+    out.push({k:'m', who:a ? athName(a) : 'Atleta', ath:a, txt:(l.k === 'me' ? 'Tu: ' : '') + l.b, at:l.at, u:dmUnreadP(p) > 0, go:() => toMsgs(() => { S.open['cx:' + p] = true; markDmSeen(p); })}); }
+  const seen = myRx().seen || 0;
+  for (const n of myNotifs().slice(0, 15)) out.push({k:'n', ath:n.who, nodes:notifText(n), at:n.at, u:n.at > seen, go:() => { markSeen(); S.bellOpen = false; const s0 = n.s[0]; if (s0){ S.segSel = s0; S.segOpen = true; S.segKeep = true; goTab('seg'); } else { SEC.eu = 'not'; goTab('eu'); } }});
+  return out.sort((x, y) => y.at - x.at);
+}
+function toggleBell(el){
+  if (S.bellOpen){ S.bellOpen = false; return bellRender(); }
+  const r = el.getBoundingClientRect(); S.bellRect = {top:r.bottom, right:r.right, left:r.left}; S.bellOpen = true; S.bellTab = S.bellTab || 'all'; bellRender();
+}
+function bellRender(){
+  const old = document.getElementById('bellp'); if (old) old.remove();
+  if (!S.bellOpen || !myAid()) return;
+  const I = bellItems(), nM = msgUnread() + dmUnread(), nN = unreadN(), F = S.bellTab || 'all';
+  const list = I.filter(i => F === 'all' || i.k === F);
+  const tab = (k, l, n) => h('button',{role:'tab', 'aria-selected':String(F === k), onclick:()=>{ S.bellTab = k; bellRender(); }}, l + (n ? ' · ' + n : ''));
+  const row = i => h('button',{class:'bi' + (i.u ? ' u' : ''), onclick:i.go},
+    i.k === 'm' && !i.ath ? h('span',{class:'cx-av', 'aria-hidden':'true'}, i.ini) : avatar(i.ath || null, 'sm'),
+    h('span',{class:'b'}, i.k === 'm' ? [h('strong',{}, i.who), h('span',{class:'t'}, String(i.txt).replace(/\s+/g, ' '))] : h('span',{class:'t n'}, ...i.nodes)),
+    h('time',{}, agoTxt(i.at)));
+  const w = Math.min(380, innerWidth - 20), R = S.bellRect || {top:56, right:innerWidth - 10, left:0};
+  const left = Math.max(10, Math.min(innerWidth - w - 10, R.right - w));
+  const panel = h('div',{id:'bellp', role:'dialog', 'aria-label':'Notificações'},
+    h('div',{class:'bk', onclick:()=>{ S.bellOpen = false; bellRender(); }}),
+    h('div',{class:'bpn', style:'top:' + (R.top + 8) + 'px;left:' + left + 'px;width:' + w + 'px'},
+      h('div',{class:'btabs', role:'tablist'}, tab('all', 'Tudo', nM + nN), tab('m', 'Mensagens', nM), tab('n', 'Atividade', nN)),
+      h('div',{class:'blist'}, ...(list.length ? list.map(row) : [h('p',{class:'muted', style:'margin:0;padding:22px;text-align:center'}, 'Sem novidades por agora.')])),
+      h('div',{class:'bft'}, h('button',{onclick:()=>{ markSeen(); markMsgSeen(); dmPeerIds().forEach(markDmSeen); setTimeout(bellRender, 120); }}, 'Marcar tudo como lido'), h('button',{onclick:()=>{ S.bellOpen = false; bellRender(); openNotifsPage(); }}, 'Abrir tudo →'))));
+  document.body.append(panel);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.bellOpen){ S.bellOpen = false; bellRender(); } });
 function bellBtn(cls){
   const n = unreadN() + msgUnread() + dmUnread();
-  return h('button',{class:'bell' + (cls ? ' ' + cls : ''), 'aria-label': n ? n + (n === 1 ? ' notificação nova' : ' notificações novas') : 'Notificações', onclick:openNotifs}, navIcon(ICON_BELL), n ? h('span',{class:'bell-n num'}, n > 9 ? '9+' : String(n)) : null);
+  return h('button',{class:'bell' + (cls ? ' ' + cls : ''), 'aria-label': n ? n + (n === 1 ? ' notificação nova' : ' notificações novas') : 'Notificações', onclick:e => toggleBell(e.currentTarget)}, navIcon(ICON_BELL), n ? h('span',{class:'bell-n num'}, n > 9 ? '9+' : String(n)) : null);
 }
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 function notifText(n){
@@ -2239,7 +2281,7 @@ async function pushOn(){
     const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(key)});
-    await S.user.pushSave(sub); S.push = 'on'; toast('Avisos ligados.');
+    await S.user.pushSave(sub); S.push = 'on'; toast('Notificações ligadas.');
     S.user.avisos({type:'test'}).catch(() => {});
   } catch(e){ console.error(e); toast('Não foi possível ligar as notificações.'); }
   finally { S.pushBusy = false; doRender(); }
@@ -2248,7 +2290,7 @@ async function pushOff(){
   S.pushBusy = true; doRender();
   try { const r = await navigator.serviceWorker.getRegistration(), sub = r && await r.pushManager.getSubscription();
     if (sub){ await S.user.pushDel(sub.endpoint).catch(() => {}); await sub.unsubscribe(); }
-    S.push = 'off'; toast('Avisos desligados.'); }
+    S.push = 'off'; toast('Notificações desligadas.'); }
   catch(e){ console.error(e); toast('Não foi possível desligar as notificações.'); }
   finally { S.pushBusy = false; doRender(); }
 }
@@ -2489,13 +2531,13 @@ function avisosCard(){
   sel.addEventListener('change', () => { S.msgTo = sel.value; });
   const t = h('input',{type:'text', maxlength:80, placeholder:'Título (ex.: Dia de Ataque no sábado)'}), b = h('textarea',{rows:3, maxlength:MSG_MAX, placeholder:'Texto da mensagem'});
   const compose = h('section',{class:'card stack', style:'gap:12px'}, h('h3',{style:'margin:0'}, 'Enviar mensagem'),
-    h('p',{class:'small muted', style:'margin:0;max-width:62ch'}, 'Fica na área de cada atleta (que pode responder) e chega ao telemóvel de quem ligou os avisos.' + (sem ? ' ' + plural(sem, 'atleta ainda não entrou', 'atletas ainda não entraram') + ' na área e por isso não aparece' + (sem === 1 ? '' : 'm') + ' na lista.' : '')),
+    h('p',{class:'small muted', style:'margin:0;max-width:62ch'}, 'Fica na área de cada atleta (que pode responder) e chega ao telemóvel de quem ligou as notificações.' + (sem ? ' ' + plural(sem, 'atleta ainda não entrou', 'atletas ainda não entraram') + ' na área e por isso não aparece' + (sem === 1 ? '' : 'm') + ' na lista.' : '')),
     field('Para', sel), field('Título (opcional)', t), field('Mensagem', b),
     h('button',{class:'b t', style:'justify-self:start', onclick:async e=>{
       const to = sel.value, title = t.value.trim(), body = b.value.trim(); if (!body) return toast('Falta escrever a mensagem.');
       if (to === 'all' && !confirm('Enviar esta mensagem a todos os atletas?')) return;
       e.target.disabled = true;
-      try { const r = await sendDirect(to, title, body); toast('Mensagem enviada' + (r.enviados ? ' a ' + plural(r.enviados, 'aparelho', 'aparelhos') : '. Ninguém tem avisos no telemóvel, mas já está na área do atleta') + '.'); t.value = ''; b.value = ''; }
+      try { const r = await sendDirect(to, title, body); toast('Mensagem enviada' + (r.enviados ? ' a ' + plural(r.enviados, 'aparelho', 'aparelhos') : '. Ninguém tem notificações no telemóvel, mas já está na área do atleta') + '.'); t.value = ''; b.value = ''; }
       catch(x){ console.error(x); toast('Não foi possível enviar: ' + (x.message || x)); }
       finally { e.target.disabled = false; }
     }}, 'Enviar'));
@@ -2761,7 +2803,7 @@ function orgChecks(){
   return out;
 }
 function checksCard(){
-  const L = orgChecks(), card = h('div',{class:'card stack'}, h('h3',{}, 'Verificações'), h('p',{class:'small muted', style:'margin:0'}, 'Avisos sobre dados em falta ou que não batem certo. Resolve os vermelhos primeiro.'));
+  const L = orgChecks(), card = h('div',{class:'card stack'}, h('h3',{}, 'Verificações'), h('p',{class:'small muted', style:'margin:0'}, 'Alertas sobre dados em falta ou que não batem certo. Resolve os vermelhos primeiro.'));
   if (!L.length){ card.append(h('div',{class:'notice f'}, 'Tudo em ordem.')); return card; }
   const order = {bad:0, warn:1, info:2}; L.sort((a, b) => order[a.lvl] - order[b.lvl]);
   card.append(h('ul',{class:'chk'}, L.map(it => h('li',{class:it.lvl}, h('span',{class:'dot'}), h('span',{class:'t small'}, it.txt),
@@ -2772,7 +2814,7 @@ function checksCard(){
 const SEC = {adm:'chk', ins:'ped'};
 function alertBar(){
   const n = orgChecks().filter(x => x.lvl !== 'info').length; if (!n) return null;
-  return h('div',{class:'alertbar', role:'status'}, h('span',{}, h('strong',{}, n + (n === 1 ? ' aviso' : ' avisos')), ' por resolver na Organização'), h('button',{class:'b o s', onclick:()=>{ SEC.adm = 'chk'; goTab('adm'); }}, 'Ver verificações'));
+  return h('div',{class:'alertbar', role:'status'}, h('span',{}, h('strong',{}, n + (n === 1 ? ' alerta' : ' alertas')), ' por resolver na Organização'), h('button',{class:'b o s', onclick:()=>{ SEC.adm = 'chk'; goTab('adm'); }}, 'Ver verificações'));
 }
 function subNav(key, items){
   const cur = items.some(i => i[0] === SEC[key]) ? SEC[key] : items[0][0];
