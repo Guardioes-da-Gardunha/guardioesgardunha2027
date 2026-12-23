@@ -5,7 +5,7 @@ import re, shutil
 core = open('src/core.js', encoding='utf-8').read()
 names = re.search(r"module\.exports = \{([^}]*)\}", core).group(1)
 wrapped = "const C = (function(){\n" + core + "\nreturn {" + names + "};\n})();"
-src = open('src/app.html', encoding='utf-8').read().replace('/*CORE*/', wrapped)
+src = open('src/app.html', encoding='utf-8').read().replace('/*CORE*/', wrapped).replace('/*VERSION*/', __import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%y%m%d.%H%M'))
 # animação do "Como funciona" (gerada por anim/gen.py)
 import json as _j
 src = src.replace('/*ANIMCSS*/', open('anim/anim.css', encoding='utf-8').read()).replace('/*ANIM*/', 'const ANIM_SVG = ' + _j.dumps(open('anim/anim.svg', encoding='utf-8').read(), ensure_ascii=False) + ';')
