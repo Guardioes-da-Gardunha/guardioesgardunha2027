@@ -698,7 +698,7 @@ function doRender(){
   const main = document.getElementById('main');
   if (!S.db){ main.replaceChildren(h('div',{class:'card notice'}, h('strong',{},'Não foi possível ligar à base de dados. '), 'Verifica a ligação à internet e recarrega a página.')); return; }
   const v = S.tab === 'eu' ? viewEu() : S.tab === 'como' ? viewComo() : S.tab === 'lenda' ? viewLenda() : S.tab === 'seg' ? viewSeg() : S.tab === 'atv' ? viewAtv() : S.tab === 'cls' ? viewCls() : S.tab === 'adm' && S.admin ? viewAdm() :  S.tab === 'reg' ? viewReg() : S.tab === 'sub' ? viewSub() : viewLenda();
-  main.replaceChildren(...[].concat(v));
+  main.replaceChildren(...[v].flat(9).filter(x => x != null && x !== false));
   if (S.bellOpen) bellRender();
 }
 
