@@ -499,12 +499,12 @@ const S = {db:null, user:null, dl:null, uid:null, admin:false, ready:false,
   segs:[], ath:[], claims:{}, rx:{}, cm:{}, ib:{}, rp:{}, dm:{}, dmseen:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
   tab:'lenda', month:'all', segSel:1, fG:'M', fV:false, fMod:null, clsCat:'geral', clsG:'M', open:{},
   pending:[], target:'self', busy:false, cut:null, profiles:{}, regs:{}, myReg:null, priv:{}, rf:{nome:'', g:'', nasc:'', contacto:'', loc:'', pin:'', pin2:'', ok:false}, na:{nome:'', g:'M', nasc:''}};
-const TABS = [['lenda','A Lenda'],['reg','Inscrição'],['como','Como funciona'],['sub','Carregar atividade'],['seg','Caminhos'],['atv','Atividades'],['cls','Classificação'],['ins','Inscrições'],['adm','Organização']];
+const TABS = [['lenda','A Lenda'],['reg','Inscrição'],['como','Como funciona'],['sub','Carregar atividade'],['seg','Caminhos'],['atv','Atividades'],['cls','Classificação'],['adm','Organização']];
 const PUB = ['lenda','reg','como','seg','atv','cls'];
 const NAVI = {como:['Como','M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18z M10 8.5l5 3.5-5 3.5z'], home:['Início','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], reg:['Inscrição','M15 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1 M13 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M19 8v6 M16 11h6'], sub:['Carregar','M12 16V4 M7 9l5-5 5 5 M4 20h16'], seg:['Caminhos','M3 20l6-10 4 6 2-3 6 7z M14 6l1.5-2.5L17 6'], atv:['Atividades','M3 12h4l3-8 4 16 3-8h4'], cls:['Classif.','M4 20v-7h5v7 M9 20V8h6v12 M15 20v-9h5v9'], lenda:['Lenda','M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11']};
 /*REG*/
 /*ANIM*/
-const ADMIN_TABS = ['ins','adm'];
+const ADMIN_TABS = ['adm'];
 const TIPO_LBL = {Subida:'Subida', Descida:'Descida', Cumeada:'Cumeada', Loop:'Loop'};
 const MOD_LBL = {b:'Bicicleta', c:'Corrida'};
 
@@ -557,7 +557,7 @@ const athById = id => S.ath.find(a => a.id === id);
 const athName = a => a ? (a.nome || a.id) + (a.ex ? ' (exemplo)' : '') : '—';
 const athLabel = a => a ? athName(a) + (a.loc ? ' · ' + a.loc : '') : '—';
 /* Localidades: nomes simples, sem uniões de freguesias. Concelho do Fundão (freguesias e aldeias) + São Vicente da Beira e Louriçal do Campo (Castelo Branco) + lugares da serra. */
-const LOCS = ['Alcaide','Alcaria','Alcongosta','Aldeia de Joanes','Aldeia Nova do Cabo','Alpedrinha','Atalaia do Campo','Barroca','Bogas de Baixo','Bogas de Cima','Capinha','Casal da Serra','Castelejo','Castelo Novo','Donas','Enxames','Fatela','Fundão','Janeiro de Cima','Lavacolhos','Louriçal do Campo','Mata da Rainha','Orca','Pêro Viseu','Póvoa de Atalaia','São Vicente da Beira','Silvares','Soalheira','Souto da Casa','Telhado','Torre','Três Povos','Vale de Prazeres','Valverde'].sort((a,b)=>a.localeCompare(b,'pt'));
+const LOCS = ['Alcaide','Alcaria','Alcongosta','Aldeia de Joanes','Aldeia Nova do Cabo','Alpedrinha','Atalaia do Campo','Barroca','Bogas de Baixo','Bogas de Cima','Capinha','Casal da Serra','Castelejo','Castelo Novo','Donas','Enxames','Fatela','Fundão','Gardunha','Janeiro de Cima','Lavacolhos','Louriçal do Campo','Mata da Rainha','Orca','Pêro Viseu','Póvoa de Atalaia','São Vicente da Beira','Silvares','Soalheira','Souto da Casa','Telhado','Torre','Três Povos','Vale de Prazeres','Valverde'].sort((a,b)=>a.localeCompare(b,'pt'));
 const FREGS = LOCS;
 const norm = t => String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const segByN = n => S.segs.find(s => s.n === n);
@@ -687,13 +687,13 @@ function doRender(){
   const tabs = document.getElementById('tabs'); tabs.replaceChildren(...TABS.filter(t => PUB.includes(t[0]) || (ADMIN_TABS.includes(t[0]) && S.admin)).map(([k,l]) => h('button',{role:'tab', class:PUB.includes(k) ? 'pub' : 'adm', 'aria-selected':String(S.tab===k), onclick:()=>goTab(k)}, l)));
   const bn = document.getElementById('bnav'); if (bn) bn.replaceChildren(...PUB.map(k => h('button',{'aria-current': S.tab===k ? 'page' : 'false', onclick:()=>goTab(k)}, navIcon(NAVI[k][1]), h('span',{}, NAVI[k][0]))));
   const me = document.getElementById('me'); const aid = myAid(), ma = aid && athById(aid);
-  me.replaceChildren(histBtns(), h('button',{class:'mechip' + (S.tab === 'eu' ? ' on' : ''), onclick:()=>goTab('eu'), 'aria-label':'A minha área'}, avatar(ma, 'sm'), h('span',{class:'mechip-t'}, ma ? String(ma.nome||'').split(' ')[0] : 'Entrar')), ...(aid ? [bellBtn()] : []), ...(S.admin ? [h('span',{class:'tag'}, 'Organização')] : [])); me.hidden = false;
+  me.replaceChildren(histBtns(), h('button',{class:'mechip' + (S.tab === 'eu' ? ' on' : ''), onclick:()=>goTab('eu'), 'aria-label':'A minha área'}, avatar(ma, 'sm'), h('span',{class:'mechip-t'}, ma ? String(ma.nome||'').split(' ')[0] : 'Entrar')), ...(aid ? [bellBtn()] : [])); me.hidden = false;
   sideNav();
   const sub = document.getElementById('sub'); if (sub) sub.textContent = 'Época 2027' + (S.segs.length ? ' · ' + S.segs.length + ' caminho' + (S.segs.length === 1 ? '' : 's') : '');
   orgFooter(); installBox();
   const main = document.getElementById('main');
   if (!S.db){ main.replaceChildren(h('div',{class:'card notice'}, h('strong',{},'Não foi possível ligar à base de dados. '), 'Verifica a ligação à internet e recarrega a página.')); return; }
-  const v = S.tab === 'eu' ? viewEu() : S.tab === 'como' ? viewComo() : S.tab === 'lenda' ? viewLenda() : S.tab === 'seg' ? viewSeg() : S.tab === 'atv' ? viewAtv() : S.tab === 'cls' ? viewCls() : S.tab === 'adm' && S.admin ? viewAdm() : S.tab === 'ins' && S.admin ? viewIns() : S.tab === 'reg' ? viewReg() : S.tab === 'sub' ? viewSub() : viewLenda();
+  const v = S.tab === 'eu' ? viewEu() : S.tab === 'como' ? viewComo() : S.tab === 'lenda' ? viewLenda() : S.tab === 'seg' ? viewSeg() : S.tab === 'atv' ? viewAtv() : S.tab === 'cls' ? viewCls() : S.tab === 'adm' && S.admin ? viewAdm() :  S.tab === 'reg' ? viewReg() : S.tab === 'sub' ? viewSub() : viewLenda();
   main.replaceChildren(...[].concat(v));
   if (S.bellOpen) bellRender();
 }
@@ -2395,7 +2395,7 @@ function checksCard(){
   const order = {bad:0, warn:1, info:2}; L.sort((a, b) => order[a.lvl] - order[b.lvl]);
   card.append(h('ul',{class:'chk'}, L.map(it => h('li',{class:it.lvl}, h('span',{class:'dot'}), h('span',{class:'t small'}, it.txt),
     it.act && it.act.fix ? h('button',{class:'b o s', onclick:()=>safe(()=>S.db.doc('segments/s' + pad2(it.act.fix)).update({nivel:it.act.nivel, dif:NIVEIS[it.act.nivel - 1]}), 'Dificuldade atualizada.')}, 'Aplicar cálculo')
-    : typeof it.act === 'string' ? h('button',{class:'b o s', onclick:()=>{ if (it.act === 'ped' || it.act === 'ath'){ SEC.ins = it.act; goTab('ins'); } else { SEC.adm = it.act; doRender(); window.scrollTo(0,0); } }}, 'Ver') : null)))); 
+    : typeof it.act === 'string' ? h('button',{class:'b o s', onclick:()=>{ if (it.act === 'ped' || it.act === 'ath'){ SEC.ins = it.act; SEC.adm = 'ins'; goTab('adm'); } else { SEC.adm = it.act; doRender(); window.scrollTo(0,0); } }}, 'Ver') : null)))); 
   return card;
 }
 const SEC = {adm:'chk', ins:'ped'};
@@ -2419,7 +2419,7 @@ function regFill(txt){
 }
 function esc2(v){ return String(v == null ? '' : v).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
 function viewIns(){
-  const out = [h('h2',{},'Inscrições')];
+  const out = [];
   const pend = Object.entries(S.regs).filter(([u,r]) => r.estado === 'pendente').sort((a,b)=>a[1].at-b[1].at);
   const real = S.ath.filter(a => !a.ex), nasc = a => (S.priv[a.id]||{}).nasc;
   const vet = a => nasc(a) ? isVet(nasc(a)) : !!a.vet;
@@ -2443,7 +2443,7 @@ function viewIns(){
           h('button',{class:'b o s', onclick:()=>safe(()=>S.db.doc('regs/'+u).update({estado:'rejeitada'}), 'Pedido rejeitado.')}, 'Rejeitar')))); })))));
   if (S.codeShown) out.push(h('div',{class:'card stack code'}, h('h3',{}, 'Novo código de ' + S.codeShown.nome), h('div',{class:'codebox num'}, S.codeShown.code), h('p',{class:'small muted', style:'margin:0'}, 'O código antigo deixou de funcionar. Envia este código ao atleta; só é mostrado agora.'), h('div',{class:'row'}, h('button',{class:'b t', onclick:()=>copyText(S.codeShown.code, 'Código copiado.')}, 'Copiar'), h('button',{class:'b o', onclick:()=>{ S.codeShown = null; doRender(); }}, 'Fechar'))));
   const [nav, cur] = subNav('ins', [['ped','Pedidos', pend.length], ['ath','Atletas inscritos', real.length]]);
-  out.push(alertBar(), nav, cur === 'ped' ? pc : athCard());
+  out.push(nav, cur === 'ped' ? pc : athCard());
   return out;
 }
 function defAdminCard(){
@@ -2454,8 +2454,8 @@ function defAdminCard(){
 }
 function viewAdm(){
   const out = [h('h2',{},'Organização ', h('small',{class:'muted', style:'font-size:.5em;font-weight:600;letter-spacing:0'}, '(v.' + APP_V + ')')), h('p',{class:'muted', style:'margin:0;max-width:70ch'}, 'Só quem pode editar esta página vê este separador. As alterações ficam visíveis para todos de imediato.')];
-  const [nav, cur] = subNav('adm', [['chk','Verificações', orgChecks().filter(x => x.lvl !== 'info').length], ['cfg','Configuração'], ['seg','Caminhos'], ['rev','Revisão'], ['avs','Mensagens', orgUnread()], ['dat','Dados'], ['def','Definições']]);
-  out.push(cur === 'chk' ? null : alertBar(), nav, {chk:checksCard, cfg:cfgCard, seg:segAdminCard, gtt:gttAdminCard, rev:reviewCard, avs:avisosCard, dat:dataCard, def:defAdminCard}[cur]());
+  const [nav, cur] = subNav('adm', [['chk','Verificações', orgChecks().filter(x => x.lvl !== 'info').length], ['ins','Inscrições', Object.values(S.regs).filter(r => r.estado === 'pendente').length], ['cfg','Configuração'], ['seg','Caminhos'], ['rev','Revisão'], ['avs','Mensagens', orgUnread()], ['dat','Dados'], ['def','Definições']]);
+  out.push(cur === 'chk' ? null : alertBar(), nav, {chk:checksCard, ins:viewIns, cfg:cfgCard, seg:segAdminCard, gtt:gttAdminCard, rev:reviewCard, avs:avisosCard, dat:dataCard, def:defAdminCard}[cur]());
   return out;
 }
 function field(label, input, hint){ return h('label',{class:'stack', style:'gap:4px'}, h('span',{class:'lbl'}, label), input, hint ? h('span',{class:'small muted'}, hint) : null); }
@@ -2745,6 +2745,10 @@ function athCard(){
         own ? h('button',{class:'b o s', onclick:()=>upd(a,{uid:null, block:[...(a.block||[]), own]}, 'Associação removida.')}, 'Desassociar') : null,
         h('button',{class:'b o s', onclick:()=>{ if (S.confirmDel !== a.id){ S.confirmDel = a.id; doRender(); return; } S.confirmDel = null; safe(()=>S.db.doc('athletes/'+a.id).delete(), 'Atleta removido.'); }}, S.confirmDel === a.id ? 'Confirmar remoção' : 'Remover'))));
   }));
+  const sq = h('input',{type:'search', placeholder:'Procurar atleta por nome', 'aria-label':'Procurar atleta', autocomplete:'off', value:S.athQ || '', style:'max-width:380px'});
+  const sf = () => { S.athQ = sq.value; const t = norm(sq.value); let n = 0; [...body.children].forEach((tr, i) => { const ok = !t || norm(S.ath[i] && S.ath[i].nome).includes(t); tr.hidden = !ok; if (ok) n++; }); cnt.textContent = t ? n + ' de ' + S.ath.length : ''; };
+  const cnt = h('span',{class:'small muted'}); sq.addEventListener('input', sf); setTimeout(sf, 0);
+  card.append(h('div',{class:'row', style:'gap:10px'}, sq, cnt));
   card.append(h('div',{class:'tw'}, h('table',{}, h('thead',{}, h('tr',{}, h('th',{},'Nome'), h('th',{},'Gén.'), h('th',{},'Nascimento'), h('th',{class:'r'},'Idade'), h('th',{},'Escalão'), h('th',{},'Contacto'), h('th',{},'Treinos'), h('th',{},'Ajuste'), h('th',{},'Conta'), h('th',{},''))), body)));
   const stale = S.ath.filter(a => { const n = (S.priv[a.id]||{}).nasc; return n && escOf(n) !== (a.esc || null); });
   if (stale.length) card.append(h('div',{class:'notice f row'}, h('span',{}, stale.length + ' atleta' + (stale.length === 1 ? '' : 's') + ' com o escalão por atualizar.'), h('button',{class:'b s', onclick:()=>safe(async()=>{ for (const a of stale) await S.db.doc('athletes/'+a.id).update({esc:escOf((S.priv[a.id]||{}).nasc)}); }, 'Escalões atualizados.')}, 'Atualizar escalões')));
@@ -2769,6 +2773,7 @@ function dataCard(){
 
 /* ---------- arranque ---------- */
 try { const t = localStorage.getItem('g27tab'); if (t) S.tab = t; } catch(e){}
+if (S.tab === 'ins') S.tab = 'adm';
 try { const n = JSON.parse(sessionStorage.getItem('g27nav') || 'null'); if (n && n.tab){ S.tab = n.tab; if (n.segOpen) S.segOpen = true; if (n.segSel) S.segSel = n.segSel; Object.assign(SEC, n.sec || {}); NAVY.y = n.y || 0; NAVY.t = Date.now(); } } catch(e){}
 doRender(); navRestoreY();
 (async function boot(){
