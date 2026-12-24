@@ -472,6 +472,55 @@ div.step{cursor:default} div.step:hover{border-color:var(--line);background:var(
 .upbig{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--on-terra);background:var(--terra);border:0;border-radius:16px;padding:16px 18px;cursor:pointer}
 .upbig .qa-i{background:rgba(18,21,17,.14);color:var(--on-terra)} .upbig .qa-t{flex:1} .upbig strong{font-family:var(--head);font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:1.15rem;letter-spacing:.02em} .upbig small{color:var(--on-terra);opacity:.8} .upbig .step-ar{color:var(--on-terra)}
 @media (max-width:420px){ .steps .qa-b{flex-direction:row;align-items:center} }
+
+/* ===== redesenho (dez 2026) ===== */
+button.b,label.b{justify-content:center;text-align:center} .tw{position:relative}
+.pht{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;overflow:hidden;border-radius:16px;background:var(--mapbg);isolation:isolate} button.pht{cursor:pointer} button.pht:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.pht::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,15,.1) 0%,rgba(16,18,15,.5) 45%,rgba(16,18,15,.95));z-index:1} .pht-b{position:relative;z-index:2;box-sizing:border-box;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:5px;padding:14px;color:var(--ink)}
+.pht-t{font-family:var(--head);font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.98;font-size:2.1rem;text-wrap:balance;overflow-wrap:anywhere} .pht-s{font-size:.92rem;line-height:1.35;color:var(--soft-text)} .pht-k{font-weight:700;font-size:.88rem;color:var(--terra-txt)}
+.bleed{margin-inline:-20px;width:auto;border-radius:0} @media (max-width:560px){.bleed{margin-inline:-16px}} @media (max-width:999px){main>.bleed:first-child,#segdet>.bleed:first-child{margin-top:-16px}} @media (min-width:1000px){.bleed{margin-inline:0;border-radius:18px}}
+.dsp{font-family:var(--head);font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:1} .g{color:var(--terra-txt)} .am{color:var(--warn)}
+.fl{list-style:none;margin:0;padding:0} .flr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left} button.flr{cursor:pointer} .fl>.flr:last-child,.fl>:last-child>.flr:last-child{border-bottom:0} .flr .f{flex:1;min-width:0;display:grid;gap:1px} .flr .f strong{line-height:1.25;overflow-wrap:anywhere} .flr .f small{color:var(--muted);font-size:.86rem;line-height:1.35} .flr .e{flex:none;text-align:right;font-size:.86rem;color:var(--muted)} .flr.me{background:var(--terra-soft);margin-inline:-14px;padding-inline:14px;width:auto}
+.nb{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--terra-soft);color:var(--terra-txt);font-family:var(--head);font-weight:900;font-stretch:62%;font-size:1.15rem} .nb.g{background:var(--terra);color:var(--on-terra)}
+.tag2{flex:none;font-size:.8rem;font-weight:700;border-radius:7px;padding:4px 9px;background:var(--surface2);color:var(--ink);white-space:nowrap} .tag2.g{background:var(--terra);color:var(--on-terra)} .tag2.s{background:var(--terra-soft);color:var(--terra-txt)} .tag2.w{background:var(--warn-soft);color:var(--warn)}
+.sig{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icb{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;position:relative} .icb.on{border-color:var(--terra);background:var(--terra-soft);color:var(--terra-txt)} .icb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} .icb em{position:absolute;top:-5px;right:-5px;min-width:18px;border-radius:9px;background:var(--terra);color:var(--on-terra);font:800 .7rem/18px var(--mono);text-align:center}
+[hidden]{display:none!important} main.wrap{grid-template-columns:minmax(0,1fr)} .rk-r.me{display:grid;margin:0;color:var(--ink);font-size:inherit} tr.me{display:table-row;color:inherit;font-size:inherit} .flr.me{color:var(--ink);font-size:inherit} .bub.me{color:var(--on-terra);font-size:inherit;display:block}
+.bnav button{text-transform:none;letter-spacing:0;font-stretch:100%} .pht-b{text-shadow:0 1px 10px rgba(0,0,0,.75)} .pht-b .tag2,.pht-b .b{text-shadow:none}
+/* cabeçalho de uma linha */
+@media (max-width:999px){ header .wrap{flex-wrap:nowrap;padding-block:9px;gap:8px} header .wrap+.wrap{display:none} .brand{gap:9px} .brand svg{width:32px;height:32px} .brand small{display:none} .brand h1{font-size:1.06rem;line-height:1;max-width:8.2em} .me{gap:6px} header .hbtns{gap:0} header .hbtn{width:32px;height:42px;border:0;background:none} main.wrap{padding-top:16px;gap:18px} }
+.mechip.i{padding:0;border:0;background:none;border-radius:50%;position:relative} .mechip.i .av{width:42px;height:42px;font-size:.95rem} .mechip.i .mechip-t{display:none} .mechip{min-height:42px} .mechip.e{padding:0 16px}
+.bnav button{font-size:.75rem} .bnav .u{display:grid;place-items:center;width:50px;height:32px;margin-top:-4px;border-radius:16px;background:var(--terra);color:var(--on-terra)} .bnav button.up{color:var(--ink)} .bnav button.up::before{display:none!important}
+.sn.up{background:var(--terra);color:var(--on-terra);font-weight:800;margin:2px 0 6px} .sn.up:hover,.sn.up[aria-current="page"]{background:var(--terra-txt);color:var(--on-terra)}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:600 .96rem var(--body);text-align:left;cursor:pointer} .mi:last-child{border-bottom:0} .mi:hover{background:var(--surface2)} .mi svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} .mi span.f{flex:1} .mi.o{color:var(--warn)}
+.ah{margin:0} .ah .gear{border:0;background:none;margin-left:auto} .ah .bk2{flex:none;width:44px;height:44px;margin-left:-8px;background:none;border:0;color:inherit;display:grid;place-items:center;cursor:pointer} .ah .bk2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .ah.o .v{white-space:nowrap}
+@media (max-width:420px){ .utabs button{padding:14px 6px;font-size:.86rem;gap:5px} .utabs{gap:0;justify-content:space-between} .utabs .n{padding:2px 6px;font-size:.7rem} }
+/* lenda */
+.cnt{font-size:1.5rem;font-variant-numeric:tabular-nums} .tease{font-family:var(--serif);font-size:1.24rem;line-height:1.6;color:var(--soft-text);margin:0;max-width:60ch}
+/* pin */
+.pinb{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:340px} .pinb input{position:absolute;inset:0;width:100%!important;height:100%;opacity:.011;border:0;padding:0;z-index:1;font-size:16px;letter-spacing:2.4em;cursor:pointer} .pinb i{height:56px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:1.5rem} .pinb i.k{border-color:var(--terra)} .pinb:focus-within i.n{outline:3px solid var(--terra);outline-offset:1px}
+.g2b{display:grid;grid-template-columns:1fr 1fr;gap:10px} .g2b .b{min-height:48px} .pstep{height:6px;border-radius:3px;background:var(--line2);overflow:hidden} .pstep i{display:block;height:100%;background:var(--terra);transition:width .25s} .form2 .lbl{font-family:var(--body);font-size:.95rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)} .form2 input:not([type=checkbox]){width:100%;min-height:48px}
+.devs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px} .devs button{display:grid;justify-items:center;gap:8px;padding:18px 8px;border-radius:16px;border:1px solid var(--line2);background:var(--surface);color:var(--muted);font:700 1rem var(--body);cursor:pointer} .devs button[aria-pressed=true]{border-color:var(--terra);color:var(--ink);background:var(--terra-soft)} .devs svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* caminhos */
+.cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))} .ck{all:unset;box-sizing:border-box;display:block;cursor:pointer;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);min-width:0} .ck:hover{border-color:var(--accent-line)} .ck:focus-visible{outline:3px solid var(--terra);outline-offset:2px} .ck .pht{border-radius:0;height:118px} .ck .pht-t{font-size:1.3rem} .ck-b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;font-size:.88rem;color:var(--muted)} .ck-b .tag2{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.duel{display:grid;gap:0;border:1px solid var(--terra);border-radius:16px;padding:4px 14px;background:var(--glass)} .duo{display:flex;justify-content:space-between;gap:12px} .duo .dsp{font-size:1.7rem}
+.actbar{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:10px;background:var(--bg);padding:10px 20px;margin-inline:-20px;border-top:1px solid var(--line)} .actbar .b{min-height:48px} .actbar .b.t{flex:1} @media (min-width:1000px){.actbar{position:static;border:0;padding:0;margin:0} .actbar .b.t{flex:0 1 auto;padding-inline:28px}} @media (max-width:560px){.actbar{margin-inline:-16px;padding-inline:16px}}
+@media (max-width:640px){ .t10 .dk{display:none} } @media (min-width:641px){ .t10 .mbd{display:none} }
+/* resumo */
+.st4{display:grid;grid-template-columns:repeat(4,1fr);text-align:center} .st4 .dsp{font-size:1.75rem} .st4 small{display:block;color:var(--muted);font-size:.82rem;margin-top:3px} .cm10{grid-template-columns:repeat(10,1fr);gap:5px} .cm10 button{min-height:0;aspect-ratio:1;font-size:.76rem;border-radius:7px;padding:0} @media (min-width:1000px){.cm10{max-width:640px}}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px} .mspk{width:58px;height:26px;flex:none;overflow:visible} .mspk path{fill:none;stroke:var(--terra);stroke-width:2} .trn{width:100%;height:84px;overflow:visible;display:block} .trn path{fill:none;stroke:var(--terra);stroke-width:2.5;vector-effect:non-scaling-stroke}
+/* conversa */
+body.chat .bnav,body.chat .site-foot{display:none} body.chat main.wrap{padding-bottom:0} .chatv{display:flex;flex-direction:column;min-height:calc(100dvh - 80px);gap:10px} .chat-h{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0 10px} .chat-l{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px} .chat-d{align-self:center;color:var(--muted);font-size:.82rem;padding:6px 0} .bub{max-width:82%;align-self:flex-start;background:var(--surface2);border-radius:18px 18px 18px 5px;padding:10px 14px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.4} .bub.me{align-self:flex-end;background:var(--terra);color:var(--on-terra);border-radius:18px 18px 5px 18px} .bub b{display:block} .bub small{display:block;font-size:.74rem;opacity:.75;margin-top:3px}
+.chat-f{position:sticky;bottom:0;display:flex;gap:10px;align-items:flex-end;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))} .chat-f textarea{min-height:48px;max-height:140px;resize:none;border-radius:24px;padding:12px 16px;flex:1} .chat-f button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--terra);color:var(--on-terra);display:grid;place-items:center;cursor:pointer} .chat-f button:disabled{opacity:.45} .chat-f svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round} @media (min-width:1000px){.chatv{min-height:calc(100dvh - 60px);max-width:720px}}
+/* atividades */
+.fbig{border:1px solid var(--line);border-radius:16px;background:var(--glass);overflow:hidden} .fbig .pht{border-radius:0} .fbig-b{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap} .fbig-b .dsp{font-size:1.6rem} .rxs{display:flex;gap:6px;margin-left:auto} .rxb{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;border-radius:22px;border:1px solid var(--line2);background:none;color:var(--muted);font:700 .86rem var(--body);cursor:pointer;padding:0 9px} .rxb.on{background:var(--terra-soft);border-color:var(--terra);color:var(--terra-txt)} .rxb span{font-size:1.15rem;line-height:1}
+.fdet{padding:0 0 14px;border-bottom:1px solid var(--line)} .frow[aria-expanded=true]{border-bottom:0} .fbig .cm{border-top:1px solid var(--line)} .fdet .cm{border:0;padding:8px 0 0} .fdet .fbig-b{padding:4px 0}
+/* classificação */
+.pod3{display:flex;align-items:flex-end;gap:8px;max-width:560px} .pod3>div{flex:1;min-width:0;text-align:center} .pod3 b{display:block;overflow:hidden;text-overflow:ellipsis} .pod3 small{color:var(--muted)} .pod3 u{display:grid;place-items:center;text-decoration:none;border-radius:12px 12px 0 0;margin-top:6px;font-size:1.8rem}
+/* organização */
+.side-nav{grid-template-columns:minmax(0,1fr)} .side-nav .sn>span:not(.n){letter-spacing:.01em!important;font-size:.86rem} .pht-b .tag2.s{background:rgba(16,18,15,.82)} .side-nav .sn{min-width:0} .side-nav .sn>span:not(.n){white-space:nowrap} @media (min-width:1000px){.ogrid{grid-template-columns:repeat(4,1fr)!important}}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px} .ogrid button{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:700 .95rem var(--body);text-align:left;cursor:pointer} .ogrid button:hover{border-color:var(--warn)} .ogrid span{margin-left:auto;color:var(--muted);font-weight:500}
+.wbox{background:var(--warn-soft);border-radius:16px;padding:4px 14px} button.b.a{background:var(--warn);border-color:var(--warn);color:#141614} .cft{font-size:1.06rem;line-height:2.5;max-width:64ch;margin:0} .cft input.nin[type=number]{display:inline-block;width:3.6em;min-height:36px;height:36px;font-size:1.05rem;appearance:textfield;-moz-appearance:textfield;border-radius:9px;text-align:center;background:var(--warn-soft);border-color:transparent;color:var(--warn);font-weight:800;padding:2px 6px;line-height:1.3} .cft input.nin.ch{border-color:var(--warn)} .cft input.nin::-webkit-inner-spin-button{display:none} .cfsave{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:10px;background:var(--bg);border-top:1px solid var(--line);padding:10px 0} .cfsave .b{flex:1;min-height:48px} .cfsave[hidden]{display:none} @media (min-width:1000px){.cfsave{bottom:0}} .cfg-f{display:grid;gap:14px} .cfg-f input[type=text],.cfg-f input[type=date],.cfg-f select{width:100%;max-width:440px;min-height:46px} .tgl{display:flex;gap:12px;align-items:center;min-height:48px} .tgl input{width:22px;height:22px;flex:none}
 /*ANIMCSS*/
 </style>
 
@@ -688,10 +737,20 @@ function render(){ if (rq) return; rq = true; requestAnimationFrame(()=>{ rq = f
 document.addEventListener('focusout', ()=>{ if (deferred){ deferred = false; setTimeout(render, 50); } });
 function doRender(){
   histTrack(); navSave(); try { updBadge(); } catch(e){ console.warn('badge', e); }
-  const tabs = document.getElementById('tabs'); tabs.replaceChildren(...TABS.filter(t => PUB.includes(t[0]) || (ADMIN_TABS.includes(t[0]) && S.admin)).map(([k,l]) => h('button',{role:'tab', class:PUB.includes(k) ? 'pub' : 'adm', 'aria-selected':String(S.tab===k), onclick:()=>goTab(k)}, l)));
-  const bn = document.getElementById('bnav'); if (bn) bn.replaceChildren(...PUB.map(k => h('button',{'aria-current': S.tab===k ? 'page' : 'false', onclick:()=>goTab(k)}, navIcon(NAVI[k][1]), h('span',{}, NAVI[k][0]))));
-  const me = document.getElementById('me'); const aid = myAid(), ma = aid && athById(aid);
-  me.replaceChildren(histBtns(), h('button',{class:'mechip' + (S.tab === 'eu' ? ' on' : ''), onclick:()=>goTab('eu'), 'aria-label':'A minha área'}, avatar(ma, 'sm'), h('span',{class:'mechip-t'}, ma ? String(ma.nome||'').split(' ')[0] : 'Entrar')), ...(aid ? [bellBtn()] : [])); me.hidden = false;
+  const aid = myAid(), ma = aid && athById(aid), chat = S.tab === 'eu' && !!aid && SEC.eu === 'cx' && !!S.cxChat;
+  document.body.classList.toggle('chat', chat);
+  const bn = document.getElementById('bnav');
+  if (bn){
+    const L = aid ? [['eu','Início',NAVI.home[1]],['seg','Caminhos',NAVI.seg[1]],['sub','Carregar',NAVI.sub[1],1],['atv','Atividades',NAVI.atv[1]],['cls','Classif.',NAVI.cls[1]]]
+      : S.admin ? [['lenda','A Lenda',NAVI.lenda[1]],['seg','Caminhos',NAVI.seg[1]],['atv','Atividades',NAVI.atv[1]],['cls','Classif.',NAVI.cls[1]],['adm','Organização',ICON_GEAR]]
+      : [['lenda','A Lenda',NAVI.lenda[1]],['como','Como',NAVI.como[1]],['seg','Caminhos',NAVI.seg[1]],['cls','Classif.',NAVI.cls[1]],['reg','Inscrever',NAVI.reg[1],1]];
+    bn.replaceChildren(...L.map(([k, l, ic, up]) => h('button',{class:up ? 'up' : null, 'aria-current':S.tab === k ? 'page' : 'false', onclick:()=>{ if (k === 'eu'){ SEC.eu = 'res'; S.cxChat = null; } if (k === 'adm') SEC.adm = 'home'; goTab(k); }}, up ? h('span',{class:'u'}, navIcon(ic)) : navIcon(ic), h('span',{}, l))));
+  }
+  const me = document.getElementById('me');
+  me.replaceChildren(histBtns(), ...(aid ? [bellBtn()] : []),
+    aid || S.admin ? h('button',{class:'mechip i', onclick:e=>toggleMenu(e.currentTarget), 'aria-haspopup':'true', 'aria-label':'Menu' + (ma ? ' de ' + String(ma.nome||'').split(' ')[0] : '')}, avatar(ma || null, 'sm'), S.admin && orgTodo() ? h('span',{class:'bell-n num', style:'background:var(--warn)'}, String(Math.min(99, orgTodo()))) : null)
+      : h('button',{class:'mechip e' + (S.tab === 'eu' ? ' on' : ''), onclick:()=>goTab('eu')}, 'Entrar'));
+  me.hidden = false;
   sideNav();
   const sub = document.getElementById('sub'); if (sub) sub.textContent = 'Época 2027' + (S.segs.length ? ' · ' + S.segs.length + ' caminho' + (S.segs.length === 1 ? '' : 's') : '');
   orgFooter(); installBox();
@@ -700,7 +759,35 @@ function doRender(){
   const v = S.tab === 'eu' ? viewEu() : S.tab === 'como' ? viewComo() : S.tab === 'lenda' ? viewLenda() : S.tab === 'seg' ? viewSeg() : S.tab === 'atv' ? viewAtv() : S.tab === 'cls' ? viewCls() : S.tab === 'adm' && S.admin ? viewAdm() :  S.tab === 'reg' ? viewReg() : S.tab === 'sub' ? viewSub() : viewLenda();
   main.replaceChildren(...[v].flat(9).filter(x => x != null && x !== false));
   if (S.bellOpen) bellRender();
+  if (S.menuOpen) menuRender();
+  document.querySelectorAll('.utabs .on,.subnav .on').forEach(b => { const p = b.parentNode; if (b.offsetLeft < p.scrollLeft || b.offsetLeft + b.offsetWidth > p.scrollLeft + p.clientWidth) p.scrollLeft = b.offsetLeft - 24; });
 }
+/* abrir a página de um caminho, a partir de qualquer ecrã */
+const openSeg = n => { S.segSel = n; S.segOpen = true; S.segKeep = true; goTab('seg'); };
+const nm1 = a => String((a && a.nome) || 'Alguém').split(' ')[0];
+const oN = a => a && a.nome ? (a.g === 'F' ? 'a ' : 'o ') + nm1(a) : 'alguém', doN = a => a && a.nome ? 'd' + oN(a) : 'de alguém';
+/* fotografia do caminho com texto por cima */
+function photo(sg, ht, kids, on, cls){ return h(on ? 'button' : 'div',{class:'pht' + (cls ? ' ' + cls : ''), style:'height:' + ht + 'px', onclick:on || null}, segPic(sg), h('span',{class:'pht-b'}, ...kids)); }
+/* menu do nome: o que não cabe na barra de baixo */
+const orgRev = () => effList().reduce((n, d) => n + d.all.filter(x => x.fl && !x.ap && !x.rj).length, 0);
+const orgPed = () => Object.values(S.regs).filter(r => r.estado === 'pendente').length;
+const orgTodo = () => S.admin ? orgPed() + orgUnread() + orgRev() : 0;
+function toggleMenu(el){ if (S.menuOpen){ S.menuOpen = false; return menuRender(); } const r = el.getBoundingClientRect(); S.menuRect = {top:r.bottom, right:r.right}; S.menuOpen = true; menuRender(); }
+function menuRender(){
+  const old = document.getElementById('menup'); if (old) old.remove(); if (!S.menuOpen) return;
+  const aid = myAid(), a = aid && athById(aid), close = () => { S.menuOpen = false; menuRender(); };
+  const it = (l, ic, f, x) => h('button',{class:'mi' + (x && x.o ? ' o' : ''), onclick:()=>{ close(); f(); }}, navIcon(ic), h('span',{class:'f'}, l), x && x.n ? h('span',{class:'tag2 w'}, String(x.n)) : null);
+  const w = Math.min(320, innerWidth - 20), R = S.menuRect || {top:60, right:innerWidth - 10};
+  document.body.append(h('div',{id:'menup', role:'dialog', 'aria-label':'Menu'}, h('div',{class:'bk', onclick:close}),
+    h('div',{class:'bpn', style:'overflow-y:auto;max-height:80vh;top:' + (R.top + 8) + 'px;left:' + Math.max(10, R.right - w) + 'px;width:' + w + 'px'},
+      a ? h('div',{class:'mi', style:'cursor:default'}, avatar(a, 'sm'), h('span',{class:'f'}, athName(a))) : null,
+      S.admin ? it('Organização', ICON_GEAR, ()=>{ SEC.adm = 'home'; goTab('adm'); }, {o:1, n:orgTodo()}) : null,
+      it('A Lenda', NAVI.lenda[1], ()=>goTab('lenda')), it('Como funciona', NAVI.como[1], ()=>goTab('como')),
+      it('Regulamento', 'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7', ()=>{ goTab('reg'); setTimeout(openReg, 60); }),
+      aid ? it('Falar com a organização', 'M4 5h16v11H9l-5 4z', ()=>openChat('org')) : null,
+      aid ? it('Definições', 'M4 7h10 M18 7h2 M16 5v4 M4 17h2 M10 17h10 M8 15v4', ()=>{ SEC.eu = 'def'; goTab('eu'); }) : it('Entrar como atleta', ICON_EU, ()=>goTab('eu')))));
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.menuOpen){ S.menuOpen = false; menuRender(); } });
 
 
 /* ===== Navegação, Início, cartões, mapa, regulamento ===== */
@@ -713,21 +800,12 @@ function sideNav(){
     h('div',{class:'side-brand'}, shield ? shield.cloneNode(true) : null, h('div',{}, h('small',{}, 'Época 2027'), h('strong',{}, 'Guardiões da Gardunha'))),
     histBtns(),
     h('button',{class:'side-me' + (S.tab === 'eu' ? ' on' : ''), onclick:()=>goTab('eu')}, avatar(a), h('span',{class:'side-me-t'}, h('strong',{}, a ? athName(a) : 'Visitante'), h('small',{}, a ? (a.loc || 'A minha área') : 'Entrar · A minha área'))),
-    h('nav',{class:'side-nav', 'aria-label':'Secções'}, item('eu', 'A minha área', ICON_EU), ...(aid ? [(()=>{ const n = unreadN() + msgUnread() + dmUnread(); return h('button',{class:'sn', onclick:e => toggleBell(e.currentTarget)}, navIcon(ICON_BELL), h('span',{}, 'Notificações'), n ? h('span',{class:'bell-n inl num'}, n > 9 ? '9+' : String(n)) : null); })()] : []), h('span',{class:'side-sep'}), ...PUB.map(k => item(k, lbl(k), NAVI[k][1])),
-      ...(S.admin ? [h('span',{class:'side-sep lbl'}, 'Organização'), ...ADMIN_TABS.map(k => item(k, lbl(k), ADMIN_ICON[k]))] : [])),
+    h('nav',{class:'side-nav', 'aria-label':'Secções'}, item('eu', 'A minha área', ICON_EU), ...(aid ? [(()=>{ const n = unreadN() + msgUnread() + dmUnread(); return h('button',{class:'sn', onclick:e => toggleBell(e.currentTarget)}, navIcon(ICON_BELL), h('span',{}, 'Notificações'), n ? h('span',{class:'bell-n inl num'}, n > 9 ? '9+' : String(n)) : null); })()] : []), ...(aid ? [h('button',{class:'sn up', 'aria-current': S.tab === 'sub' ? 'page' : 'false', onclick:()=>goTab('sub')}, navIcon(NAVI.sub[1]), h('span',{}, 'Carregar atividade'))] : []), h('span',{class:'side-sep'}), ...PUB.map(k => item(k, lbl(k), NAVI[k][1])),
+      ...(S.admin ? [h('span',{class:'side-sep lbl'}, 'Organização'), h('button',{class:'sn', 'aria-current': S.tab === 'adm' ? 'page' : 'false', onclick:()=>{ SEC.adm = 'home'; goTab('adm'); }}, navIcon(ICON_GEAR), h('span',{}, 'Organização'), orgTodo() ? h('span',{class:'bell-n inl num', style:'background:var(--warn)'}, String(Math.min(99, orgTodo()))) : null)] : [])),
     h('div',{class:'side-foot'}, h('span',{class:'num'}, S.segs.length + ' caminho' + (S.segs.length === 1 ? '' : 's')), h('span',{}, ' · '), h('span',{class:'num'}, real + ' inscrito' + (real === 1 ? '' : 's'))));
 }
 function navIcon(d){ return sv('svg',{viewBox:'0 0 24 24', 'aria-hidden':'true'}, ...d.split(' M').map((x, i) => sv('path',{d:(i ? 'M' : '') + x}))); }
 const FMT_D = iso => { const [y, m, d] = String(iso||'').split('-').map(Number); return d ? d + ' de ' + MESES[m-1] + (y ? ' de ' + y : '') : ''; };
-function viewHome(){
-  const c = cfg(), real = S.ath.filter(a => !a.ex), aid = myAid(), reg = S.myReg;
-  const totKm = S.segs.reduce((n, s) => n + (s.dist||0), 0), totUp = S.segs.reduce((n, s) => n + (s.tipo === 'Descida' ? 0 : Math.round(s.desn||0)), 0);
-  const out = [h('section',{class:'hero', style:'gap:8px'}, h('p',{class:'claim'}, 'Rouba o bordão.'),
-    h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'Cada caminho da serra vai ter um Guardião e uma Guardiã: quem fizer o melhor tempo. Corre quando quiseres, carrega o GPX e tira-lhes a guarda.'))];
-  out.push(h('div',{class:'stats'}, h('div',{}, h('strong',{class:'num'}, String(S.segs.length)), h('span',{}, 'caminhos')), h('div',{}, h('strong',{class:'num'}, (totKm/1000).toLocaleString('pt-PT',{maximumFractionDigits:1})), h('span',{}, 'km no total')),
-    h('div',{}, h('strong',{class:'num'}, '+' + totUp.toLocaleString('pt-PT')), h('span',{}, 'm a subir')), h('div',{}, h('strong',{class:'num'}, String(real.length)), h('span',{}, 'inscritos'))));
-  return out;
-}
 function guardOf(n, g){ const L = C.bestPerAthlete(effList(), n, 'all'); for (const r of L){ const a = athById(r.a); if (a && (a.g||'M') === g) return {a, r}; } return null; }
 function segCard(s, mode, onPick){
   const gM = guardOf(s.n, 'M'), gF = guardOf(s.n, 'F'), nm = x => x ? x.a.nome.split(' ')[0] + ' · ' + C.fmtTime(x.r.t) : 'bordão livre';
@@ -874,7 +952,7 @@ let navTm = 0; addEventListener('scroll', () => { if (NAVY.y && Date.now() - NAV
 addEventListener('pagehide', navSave);
 function navRestoreY(){ if (!NAVY.y) return; const go = () => { if (Date.now() - NAVY.t > 4000){ NAVY.y = 0; return; } window.scrollTo(0, NAVY.y); if (Math.abs((window.scrollY || 0) - NAVY.y) > 4) setTimeout(go, 250); else setTimeout(() => { NAVY.y = 0; }, 600); }; setTimeout(go, 50); }
 const HIST = {keys:[], i:-1, skip:false, hs:true};
-const histKey = () => S.tab === 'eu' && SEC.eu && SEC.eu !== 'res' ? 'eu:' + SEC.eu : S.tab;
+const histKey = () => S.tab === 'eu' && SEC.eu && SEC.eu !== 'res' ? 'eu:' + SEC.eu + (SEC.eu === 'cx' && S.cxChat ? '/' + S.cxChat : '') : S.tab === 'adm' && SEC.adm && SEC.adm !== 'home' ? 'adm:' + SEC.adm : S.tab;
 function histTrack(){
   const k = histKey(); if (HIST.keys[HIST.i] === k) return;
   if (HIST.skip){ HIST.skip = false; HIST.keys[HIST.i] = k; return; }
@@ -884,7 +962,7 @@ function histTrack(){
 function histGo(i){
   if (i < 0 || i >= HIST.keys.length || i === HIST.i) return false;
   const dir = i < HIST.i ? 'in-l' : 'in-r', [t, n] = HIST.keys[i].split(':'); HIST.i = i; HIST.skip = true;
-  S.tab = t; if (t === 'eu') SEC.eu = n || 'res'; else if (n) S.segSel = +n; try{ localStorage.setItem('g27tab', t); }catch(e){}
+  S.tab = t; if (t === 'eu'){ const [sub, ch] = (n || 'res').split('/'); SEC.eu = sub; S.cxChat = ch || null; S.cxNew = false; } else if (t === 'adm') SEC.adm = n || 'home'; try{ localStorage.setItem('g27tab', t); }catch(e){}
   doRender(); window.scrollTo(0, 0);
   const m = document.getElementById('main'); m.classList.remove('in-l','in-r'); void m.offsetWidth; m.classList.add(dir); return true;
 }
@@ -894,7 +972,7 @@ window.addEventListener('popstate', e => { const i = e.state && e.state.g27; if 
 /* deslizar entre ecrãs (telemóvel e tablet) */
 (function(){
   const main = document.getElementById('main'); let on = false, lock = null, sx = 0, sy = 0, t0 = 0, dx = 0;
-  const skip = el => !!(el.closest && el.closest('input,select,textarea,.noswipe,.tw,.zmap,.tmap,.subnav,.utabs,.seg-form,.drop'));
+  const skip = el => !!(el.closest && el.closest('input,select,textarea,.noswipe,.tw,.zmap,.tmap,.subnav,.utabs,.chips2,.chatv,.seg-form,.drop'));
   main.addEventListener('touchstart', e => { on = false; if (e.touches.length !== 1 || window.innerWidth > 999 || skip(e.target) ) return; on = true; lock = null; dx = 0; sx = e.touches[0].clientX; sy = e.touches[0].clientY; t0 = Date.now(); }, {passive:true});
   main.addEventListener('touchmove', e => { if (!on) return; dx = e.touches[0].clientX - sx; const dy = e.touches[0].clientY - sy;
     if (lock === null){ if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.5) lock = 'x'; else if (Math.abs(dy) > 12){ on = false; return; } }
@@ -971,10 +1049,17 @@ function orgFooter(){
 /* ===== Submeter ===== */
 function goTab(k, anim){ NAVY.y = 0; if (k === 'seg' && !S.segKeep) S.segOpen = false; S.segKeep = false; const from = PUB.indexOf(S.tab), to = PUB.indexOf(k); S.tab = k; try{ localStorage.setItem('g27tab',k); }catch(e){} doRender(); window.scrollTo(0,0);
   const m = document.getElementById('main'); if (from >= 0 && to >= 0 && from !== to){ m.classList.remove('in-l','in-r'); void m.offsetWidth; m.classList.add(to > from ? 'in-r' : 'in-l'); } }
+/* PIN de 5 algarismos, uma casa por algarismo */
+function pinBox(label, ac, value, on, full){
+  const box = h('div',{class:'pinb'}), inp = h('input',{type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:5, autocomplete:ac, 'aria-label':label, value:value || ''}), cells = [0,1,2,3,4].map(() => h('i',{'aria-hidden':'true'}));
+  const draw = () => cells.forEach((c, i) => { c.textContent = i < inp.value.length ? '●' : ''; c.className = i < inp.value.length ? 'k' : i === inp.value.length ? 'n' : ''; });
+  inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g,'').slice(0,5); draw(); if (on) on(inp.value); if (full && inp.value.length === 5) full(); });
+  box.append(inp, ...cells); box.inp = inp; box.clear = () => { inp.value = ''; draw(); if (on) on(''); }; draw(); return box;
+}
 /* ===== Quem está a carregar: nome (com pesquisa) + PIN ===== */
 function whoCard(){
   const real = S.ath.filter(a => !a.ex && a.uid);
-  const card = h('div',{class:'card stack'}, h('h3',{}, 'Quem és?'), h('p',{class:'small muted', style:'margin:0'}, 'Procura o teu nome, escreve o teu PIN e o telemóvel fica a lembrar-se de ti.'));
+  const card = h('div',{class:'card stack'}, h('h3',{}, 'Entrar'), h('span',{style:'font-weight:700'}, 'O teu nome'));
   if (!real.length){ card.append(h('p',{class:'muted', style:'margin:0'}, 'Ainda não há inscrições aprovadas. ', h('button',{class:'linkb', onclick:()=>goTab('reg')}, 'Fazer a inscrição'))); return card; }
   const sel = S.who ? athById(S.who) : null;
   const inp = h('input',{type:'text', placeholder:'Escreve o teu nome…', autocomplete:'off', spellcheck:false, value: sel ? athLabel(sel) : '', 'aria-label':'O teu nome'});
@@ -985,16 +1070,22 @@ function whoCard(){
   inp.addEventListener('focus', () => { if (sel){ inp.select(); } show(); }); inp.addEventListener('input', () => { if (S.who){ S.who = null; } show(); });
   inp.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
   card.append(h('div',{class:'cmb'}, inp, h('span',{class:'cmb-ic', 'aria-hidden':'true'}, '⌕'), list));
+  const pinLbl = h('span',{style:'font-weight:700'}, 'PIN');
+  if (!sel){ const p = pinBox('PIN', 'current-password', '', null, null); p.inp.addEventListener('focus', () => { p.inp.blur(); toast('Escolhe primeiro o teu nome.'); inp.focus(); });
+    card.append(pinLbl, p, h('p',{class:'small muted', style:'margin:0'}, 'O telemóvel fica a lembrar-se de ti. Esqueceste-te do PIN? Pede um novo à organização.')); }
   if (sel){
     if (!S.whoSt){ S.whoSt = '…'; S.user.pinStatus(sel.id).then(v => { S.whoSt = v; doRender(); }).catch(() => { S.whoSt = 'erro'; doRender(); }); }
     const st = S.whoSt;
     const pin = h('input',{type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:5, autocomplete:'current-password', placeholder:'•••••', style:'width:8em;letter-spacing:.3em', oninput:e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); }});
     if (st === 'definido'){
-      const go = async () => { if (!/^\d{5}$/.test(pin.value)) return toast('O PIN tem 5 algarismos.');
-        try { const ok = await S.user.pinLogin(sel.id, pin.value); if (!ok){ pin.value = ''; return toast('PIN errado.'); } toast('Olá, ' + sel.nome.split(' ')[0] + '!'); setTimeout(() => location.reload(), 400); }
-        catch(e){ toast(errMsg(e, 'Não foi possível entrar.')); } };
-      pin.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-      card.append(field('PIN', h('div',{class:'row', style:'flex-wrap:nowrap'}, pin, h('button',{class:'b t', onclick:go}, 'Entrar'))), h('p',{class:'small muted', style:'margin:0'}, 'Esqueceste-te do PIN? Pede um novo à organização.'));
+      let busy = false;
+      const go = async () => { const v = pb.inp.value; if (!/^\d{5}$/.test(v)) return toast('O PIN tem 5 algarismos.'); if (busy) return; busy = true;
+        try { const ok = await S.user.pinLogin(sel.id, v); if (!ok){ pb.clear(); pb.inp.focus(); return toast('PIN errado.'); } toast('Olá, ' + nm1(sel) + '!'); setTimeout(() => location.reload(), 400); }
+        catch(e){ toast(errMsg(e, 'Não foi possível entrar.')); } finally { busy = false; } };
+      const pb = pinBox('PIN', 'current-password', '', null, go);
+      pb.inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+      card.append(pinLbl, pb, h('button',{class:'b t', style:'min-height:48px;max-width:340px', onclick:go}, 'Entrar'), h('p',{class:'small muted', style:'margin:0'}, 'Esqueceste-te do PIN? Pede um novo à organização.'));
+      if (S.whoFoc !== sel.id){ S.whoFoc = sel.id; setTimeout(() => pb.inp.focus(), 60); }
     } else if (st === 'criar'){
       pin.setAttribute('autocomplete', 'new-password');
       const pin2 = h('input',{type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:5, autocomplete:'new-password', placeholder:'•••••', style:'width:8em;letter-spacing:.3em', oninput:e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); }});
@@ -1010,7 +1101,7 @@ function whoCard(){
 /* ===== Inscrição ===== */
 function viewReg(){
   const out = [], aid = myAid(), claim = S.claims[S.uid], reg = S.myReg;
-  out.push(h('h2',{},'Inscrição'), regDoc(), h('div',{class:'stack', style:'gap:16px'}, ...viewHome()));
+  out.push(h('h2',{},'Inscrição'));
   const card = h('div',{class:'card stack'});
   if (aid){
     card.append(h('h3',{}, 'Estás inscrito'), h('div',{class:'notice f'}, 'Inscrição confirmada como ', h('strong',{}, athName(athById(aid))), '. Já podes carregar atividades.'),
@@ -1020,30 +1111,27 @@ function viewReg(){
   } else if (claim && athById(claim.aid)){
     card.append(h('h3',{}, 'A tua inscrição'), h('div',{class:'notice w'}, 'Pediste a inscrição de ', h('strong',{}, athName(athById(claim.aid))), ', mas ela está associada a outra pessoa. Fala com a organização.'), claimPicker());
   } else {
-    card.append(h('h3',{}, 'Formulário de inscrição'));
     if (reg && reg.estado === 'rejeitada') card.append(h('div',{class:'notice'}, 'A tua inscrição não foi aceite. Fala com a organização antes de voltar a enviar.'));
     card.append(regForm(),
       ...(S.ath.some(a => !ownerOf(a.id) && !a.ex) ? [h('details',{}, h('summary',{}, 'A organização já te inscreveu? Escolhe o teu nome'), h('div',{style:'margin-top:10px'}, claimPicker()))] : []), loginBox());
   }
-  out.push(card, aspirantes());
+  out.push(card, regDoc(), aspirantes());
   return out;
 }
 function aspirantes(){
   const real = S.ath.filter(a => !a.ex).sort((x, y) => (x.nome||'').localeCompare(y.nome||'', 'pt'));
   const me = myAid(), grp = (g, t) => { const L = real.filter(a => (a.g === 'F' ? 'F' : 'M') === g);
-    return h('div',{class:'stack', style:'gap:8px;min-width:0'}, h('span',{class:'lbl'}, t + ' · ' + L.length),
+    return h('div',{class:'stack', style:'gap:8px;min-width:0'}, h('strong',{}, t + ' · ' + L.length),
       L.length ? h('div',{class:'names'}, ...L.map(a => h('span',{class:'name' + (a.id === me ? ' me' : '')}, athName(a), a.loc ? h('small',{}, ' · ' + a.loc) : null))) : h('span',{class:'small muted'}, 'Ainda ninguém.')); };
-  return h('section',{class:'card stack'}, h('h3',{}, 'Os aspirantes a guardião'),
-    h('p',{class:'small muted', style:'margin:0'}, real.length ? `${real.length} inscrito${real.length === 1 ? '' : 's'} até agora.` : 'Ainda não há inscrições aprovadas. Sê o primeiro a pegar no bordão.'),
-    real.length ? h('div',{class:'cbody', style:'padding:0'}, grp('M','Aspirantes a Guardião'), grp('F','Aspirantes a Guardiã')) : null);
+  if (!real.length) return h('p',{class:'muted', style:'margin:0'}, 'Ainda não há inscrições aprovadas. Sê o primeiro a pegar no bordão.');
+  return plusBox('asp', plural(real.length, 'aspirante inscrito', 'aspirantes inscritos'), h('div',{class:'cbody', style:'padding:0'}, grp('M','Aspirantes a Guardião'), grp('F','Aspirantes a Guardiã')));
 }
 /* ===== Carregar atividade ===== */
 function viewSub(){
   const c = cfg(), out = [], aid = myAid(), withTrace = S.segs.filter(hasTrace).length;
-  out.push(h('div',{}, h('button',{class:'b o s', onclick:()=>goTab('eu')}, '← A minha área')));
-  out.push(h('section',{class:'stack'}, h('h2',{},'Carregar atividade'),
-    h('p',{class:'muted', style:'margin:0;max-width:68ch'}, 'Carrega um ou vários ficheiros GPX das tuas corridas. A página compara cada percurso com o traçado dos caminhos oficiais e mede o tempo de cada tentativa. Nenhum ficheiro é guardado — só os tempos.')));
-  if (withTrace < S.segs.length) out.push(h('div',{class:'card notice w'}, h('strong',{}, `${withTrace} de ${S.segs.length} caminhos têm traçado de referência. `), withTrace ? 'Só esses são detetados nos teus GPX.' : 'A organização ainda está a preparar os traçados.'));
+  out.push(h('h2',{},'Carregar atividade'));
+  if (S.upDone) out.push(upDoneCard());
+  if (withTrace < S.segs.length && !S.upDone) out.push(h('div',{class:'card notice w'}, h('strong',{}, `${withTrace} de ${S.segs.length} caminhos têm traçado de referência. `), withTrace ? 'Só esses são detetados nos teus GPX.' : 'A organização ainda está a preparar os traçados.'));
   if (S.admin){
     const sel = h('select',{onchange:e=>{ S.target = e.target.value; S.pending = []; doRender(); }},
       h('option',{value:'self', selected:S.target==='self'}, 'A minha própria inscrição'),
@@ -1051,7 +1139,7 @@ function viewSub(){
     out.push(h('div',{class:'card stack'}, h('div',{class:'row'}, h('span',{class:'lbl'},'Organização · carregar para'), sel), h('p',{class:'small muted', style:'margin:0'}, 'Em nome de um atleta serve para quem não consegue carregar por si: os tempos ficam associados a essa inscrição.')));
   }
   const target = S.target === 'self' ? (aid ? {kind:'u', uid:S.uid, aid} : null) : {kind:'m', aid:S.target.slice(2)};
-  if (S.target === 'self' && aid) out.push(h('div',{class:'card row', style:'justify-content:space-between'}, h('span',{}, 'A carregar como ', h('strong',{}, athLabel(athById(aid)))), h('button',{class:'linkb', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Não és tu? Trocar')));
+  if (S.target === 'self' && aid) out.push(h('div',{class:'row small', style:'justify-content:space-between'}, h('span',{}, 'A carregar como ', h('strong',{}, athName(athById(aid)))), h('button',{class:'linkb', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Não és tu? Trocar')));
   if (S.target === 'self' && aid && S.user.pinStatus){
     if (S.myPinSt === undefined){ S.myPinSt = null; S.user.pinStatus(aid).then(v => { S.myPinSt = v; doRender(); }).catch(() => { S.myPinSt = 'erro'; }); }
     if (S.myPinSt === 'criar'){ S.who = aid; S.whoSt = 'criar'; out.push(whoCard()); return out; }
@@ -1063,36 +1151,62 @@ function viewSub(){
   }
   if (!c.open && !S.admin){ out.push(h('div',{class:'card notice'}, 'O carregamento de atividades está fechado pela organização.')); return out; }
   const inp = h('input',{type:'file', accept:'.gpx,.tcx,.fit,.zip,application/gpx+xml,application/zip', multiple:true, class:'sr', id:'gpxin', onchange:e=>handleFiles(e.target.files)});
-  const drop = h('div',{class:'drop', ondragover:e=>{ e.preventDefault(); drop.classList.add('on'); }, ondragleave:()=>drop.classList.remove('on'), ondrop:e=>{ e.preventDefault(); drop.classList.remove('on'); handleFiles(e.dataTransfer.files); }},
-    h('div',{class:'big'}, 'GPX · FIT'), h('div',{}, 'Arrasta os ficheiros para aqui ou'), h('label',{class:'b t', for:'gpxin'}, 'Escolher ficheiros'), inp,
-    h('div',{class:'small muted'}, 'Serve GPX, FIT, TCX ou o ZIP do “Exportar original” do Garmin. No Garmin Connect (site): atividade → ⚙ → Exportar para GPX ou Exportar original.'));
-  out.push(h('div',{class:'card stack'}, h('h3',{},'Carregar GPX de corrida'), drop, S.busy ? h('p',{class:'muted'},'A analisar…') : null, pendingView(target)));
-  if (target) out.push(myTimes(target));
+  const pend = S.pending.length, drop = h('div',{class:'drop', ondragover:e=>{ e.preventDefault(); drop.classList.add('on'); }, ondragleave:()=>drop.classList.remove('on'), ondrop:e=>{ e.preventDefault(); drop.classList.remove('on'); handleFiles(e.dataTransfer.files); }},
+    pend ? null : (()=>{ const i = navIcon(NAVI.sub[1]); i.setAttribute('class', 'sig g'); i.style.cssText = 'width:44px;height:44px'; return i; })(),
+    h('label',{class:'b ' + (pend ? 'o' : 't'), for:'gpxin', style:'min-height:52px;padding-inline:28px'}, S.busy ? 'A analisar…' : pend ? 'Juntar outro ficheiro' : 'Escolher o ficheiro da corrida'), inp,
+    pend ? null : h('div',{class:'small muted'}, 'GPX, FIT, TCX ou o ZIP do Garmin. O ficheiro não fica guardado, só os tempos.'));
+  if (pend) out.push(pendingView(target), drop);
+  else { const D = devicePick(); out.push(drop, plusBox('expo', 'Onde encontro o ficheiro?', h('div',{class:'stack', style:'gap:12px'}, D.el, exportSteps(D.cur)))); }
+  if (target && target.kind === 'm') out.push(myTimes(target));
   return out;
+}
+/* o que vale cada tempo detetado, comparado com o que já está guardado */
+const gapF = s => s < 1 ? s.toFixed(1).replace('.', ',') + ' s' : gapTxt(s);
+function outcome(r, aid){
+  if (r.out) return {k:'no', tag:'Fora do período', c:'w', t:'Não conta para o desafio.'};
+  if (r.fl) return {k:'no', tag:'Vai para revisão', c:'w', t:'Motivo: ' + r.fl + '.'};
+  const a = athById(aid), g = gOf(a), ss = segStand(r.s, aid, g), prev = ss.me ? ss.me.t : null, blind = cfg().hide && !S.admin;
+  if (prev != null && r.t >= prev) return {k:'ok', tag:'Conta como passagem', c:'', t:'O teu melhor continua a ser ' + C.fmtTime(prev) + '.'};
+  const mais = prev != null ? 'Menos ' + gapF(prev - r.t) + ' do que o teu melhor.' : 'Primeira vez neste caminho.';
+  if (blind) return {k:'pb', tag:prev != null ? 'Melhor tempo teu' : 'Primeira vez', c:'s', t:mais};
+  const ot = ss.L.filter(x => x.a !== aid), ld = ot[0], pos = ot.filter(x => x.t <= r.t).length + 1;
+  if (pos === 1) return ss.i === 0 ? {k:'b', tag:'Melhoras o teu bordão', c:'g', t:mais} : ld ? {k:'b', tag:'Roubas o bordão', done:'Roubaste o bordão', c:'g', t:'Menos ' + gapF(ld.t - r.t) + ' do que ' + oN(athById(ld.a)) + '.'} : {k:'b', tag:'Primeiro bordão', c:'g', t:'Ninguém tinha feito este caminho.'};
+  return {k:'pb', tag:prev != null ? 'Melhor tempo teu' : 'Primeira vez', c:'s', t:pos + '.º lugar, a ' + gapF(r.t - ld.t) + ' do bordão. ' + (prev != null ? mais : '')};
+}
+const outRank = {b:0, pb:1, ok:2, no:3};
+function heroRes(r, o, done){ const sg = segByN(r.s); return photo(sg, 250, [h('span',{class:'tag2 ' + o.c}, done && o.done || o.tag), h('span',{class:'pht-t num', style:'font-size:3.6rem'}, C.fmtTime(r.t)), h('strong',{}, pad2(r.s) + ' ' + (sg ? sg.nome : '')), h('span',{class:'pht-s'}, o.t)]); }
+function upDoneCard(){
+  const L = S.upDone, top = L.find(x => x.o.k === 'b') || L.find(x => x.o.k === 'pb'), rest = L.filter(x => x !== top);
+  return h('section',{class:'stack', style:'gap:12px', 'aria-live':'polite'}, h('div',{class:'notice f'}, h('strong',{}, plural(L.length, 'tempo guardado.', 'tempos guardados.')), ' Já está nas Atividades.'), top ? heroRes(top.r, top.o, true) : null,
+    rest.length ? h('div',{class:'card', style:'padding:4px 14px'}, h('div',{class:'fl'}, rest.map(({r, o}) => { const sg = segByN(r.s); return h('div',{class:'flr'}, h('span',{class:'nb'}, pad2(r.s)), h('span',{class:'f'}, h('strong',{}, sg ? sg.nome : ''), h('small',{}, o.tag + '. ' + o.t)), h('strong',{class:'num'}, C.fmtTime(r.t))); }))) : null,
+    h('div',{class:'row'}, top ? h('button',{class:'b t', style:'min-height:48px', onclick:()=>{ const n = top.r.s; S.upDone = null; openSeg(n); }}, 'Ver o caminho') : null, h('button',{class:'b o', style:'min-height:48px', onclick:()=>{ S.upDone = null; doRender(); }}, 'Carregar outra')));
 }
 function regForm(){
   const f = S.rf, set = k => e => { f[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; };
-  const age = ageIn2027(f.nasc);
-  const form = h('form',{class:'stack', onsubmit:async e=>{ e.preventDefault();
+  const step = S.regStep || 0, next = () => { S.regStep = step + 1; doRender(); window.scrollTo(0, 0); };
+  const escTxt = () => { const a = ageIn2027(f.nasc); return a != null ? `${a} anos em 2027, ` + (escOf(f.nasc) ? 'escalão ' + escName(escOf(f.nasc), f.g) : 'sem escalão (só Geral)') + '. A data só a organização vê.' : 'Só a organização vê. Define o teu escalão.'; };
+  const form = h('form',{class:'stack form2', novalidate:true, onsubmit:async e=>{ e.preventDefault();
       const nome = f.nome.trim(); if (nome.length < 3) return toast('Escreve o teu nome completo.'); if (!f.g) return toast('Indica o género.');
       if (!f.nasc || ageIn2027(f.nasc) == null || ageIn2027(f.nasc) < 10) return toast('Indica a data de nascimento.');
       const loc = f.loc.trim(); if (loc.length < 2) return toast('Indica a tua localidade.');
+      if (step === 0) return next();
       if (!/^\d{5}$/.test(f.pin)) return toast('O PIN tem de ter 5 algarismos.'); if (f.pin !== f.pin2) return toast('Os dois PIN não são iguais.');
+      if (step === 1) return next();
       if (!f.ok) return toast('Tens de aceitar o Regulamento.');
-      await safe(async()=>{ await ensureMe(); await S.db.doc('regs/' + S.uid).set({nome, g:f.g, nasc:f.nasc, loc:loc.slice(0,60), contacto:f.contacto.trim().slice(0,80), at:Date.now(), estado:'pendente'}); await S.user.setPin(f.pin); f.pin = f.pin2 = ''; doRender(); }, 'Inscrição enviada. Guarda o teu PIN.'); }},
-    h('div',{class:'grid2'},
+      await safe(async()=>{ await ensureMe(); await S.db.doc('regs/' + S.uid).set({nome, g:f.g, nasc:f.nasc, loc:loc.slice(0,60), contacto:f.contacto.trim().slice(0,80), at:Date.now(), estado:'pendente'}); await S.user.setPin(f.pin); f.pin = f.pin2 = ''; S.regStep = 0; doRender(); }, 'Inscrição enviada. Guarda o teu PIN.'); }},
+    h('div',{class:'row', style:'justify-content:space-between'}, h('strong',{}, ['Quem és','O teu PIN','Confirmar'][step]), h('span',{class:'small muted'}, 'passo ' + (step + 1) + ' de 3')), h('div',{class:'pstep'}, h('i',{style:'width:' + Math.round((step + 1) / 3 * 100) + '%'})),
+    ...(step === 0 ? [
       field('Nome completo', h('input',{type:'text', value:f.nome, maxlength:60, autocomplete:'name', oninput:set('nome')})),
-      field('Contacto (telemóvel ou e-mail)', h('input',{type:'text', value:f.contacto, maxlength:80, oninput:set('contacto')}), 'Só a organização vê.')),
-    h('div',{class:'row', style:'align-items:flex-end;gap:18px'},
-      field('Género', h('select',{onchange:e=>{ set('g')(e); }}, h('option',{value:''}, 'Escolher…'), h('option',{value:'M', selected:f.g==='M'}, 'Masculino'), h('option',{value:'F', selected:f.g==='F'}, 'Feminino'))),
-      field('Data de nascimento', h('input',{type:'date', value:f.nasc, max:'2017-12-31', onchange:e=>{ set('nasc')(e); doRender(); }}), age != null ? `${age} anos em 2027 · ` + (escOf(f.nasc) ? 'escalão ' + escName(escOf(f.nasc), f.g) : 'sem escalão (só Geral)') + '. A data só a organização vê.' : 'Só a organização vê.')),
-    field('Localidade', h('input',{type:'text', value:f.loc, maxlength:60, list:'locs', autocomplete:'address-level2', placeholder:'ex.: Alpedrinha', oninput:set('loc')}), 'Aparece junto ao teu nome, para não haver confusões com nomes iguais.'),
-    h('datalist',{id:'locs'}, LOCS.map(v => h('option',{value:v}))),
-    h('div',{class:'grid2'},
-      field('PIN (5 algarismos)', h('input',{type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:5, autocomplete:'new-password', value:f.pin, oninput:e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); f.pin = e.target.value; }}), 'Vais usá-lo para carregar as tuas atividades.'),
-      field('Repete o PIN', h('input',{type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:5, autocomplete:'new-password', value:f.pin2, oninput:e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); f.pin2 = e.target.value; }}))),
-    h('label',{class:'chk'}, h('input',{type:'checkbox', checked:f.ok, onchange:set('ok')}), h('span',{}, 'Li e aceito o ', h('button',{type:'button', class:'linkb inl', onclick:e=>{ e.preventDefault(); openReg(); }}, 'Regulamento'), ' do Desafio Guardiões da Gardunha 2027.')),
-    h('div',{}, h('button',{class:'b t', type:'submit'}, 'Enviar inscrição')));
+      h('div',{class:'stack', style:'gap:6px'}, h('span',{class:'lbl'}, 'Vais correr como'), h('div',{class:'g2b', role:'group', 'aria-label':'Género'}, [['F','Guardiã'],['M','Guardião']].map(([k, l]) => h('button',{type:'button', class:'b ' + (f.g === k ? 't' : 'o'), 'aria-pressed':String(f.g === k), onclick:()=>{ f.g = k; doRender(); }}, l)))),
+      field('Data de nascimento', h('input',{type:'date', value:f.nasc, max:'2017-12-31', onchange:e=>{ set('nasc')(e); const t = document.getElementById('regesc'); if (t) t.textContent = escTxt(); }})), h('span',{class:'small muted', id:'regesc', style:'margin-top:-8px'}, escTxt()),
+      field('Localidade', h('input',{type:'text', value:f.loc, maxlength:60, list:'locs', autocomplete:'address-level2', placeholder:'ex.: Alpedrinha', oninput:set('loc')}), 'Aparece junto ao teu nome.'), h('datalist',{id:'locs'}, LOCS.map(v => h('option',{value:v})))]
+    : step === 1 ? [
+      field('Telemóvel ou e-mail', h('input',{type:'text', value:f.contacto, maxlength:80, oninput:set('contacto')}), 'Só a organização vê. Serve para te ajudar se houver algum problema.'),
+      h('span',{class:'lbl'}, 'Escolhe um PIN de 5 algarismos'), pinBox('PIN novo', 'new-password', f.pin, v => { f.pin = v; }),
+      h('span',{class:'lbl'}, 'Repete o PIN'), pinBox('Repete o PIN', 'new-password', f.pin2, v => { f.pin2 = v; }), h('span',{class:'small muted'}, 'Vais usá-lo para entrar e carregar atividades.')]
+    : [h('div',{class:'fl'}, ...[['Nome', f.nome], ['Corres como', f.g === 'F' ? 'Guardiã' : 'Guardião'], ['Nascimento', fmtNasc(f.nasc) + (escOf(f.nasc) ? ', ' + escName(escOf(f.nasc), f.g) : '')], ['Localidade', f.loc], ['Contacto', f.contacto || 'não indicado']].map(([a, b]) => h('div',{class:'flr', style:'min-height:46px'}, h('span',{class:'muted', style:'flex:none;width:7em'}, a), h('span',{class:'f'}, h('strong',{}, b))))),
+      h('label',{class:'chk'}, h('input',{type:'checkbox', checked:f.ok, onchange:set('ok')}), h('span',{}, 'Li e aceito o ', h('button',{type:'button', class:'linkb inl', onclick:e=>{ e.preventDefault(); openReg(); }}, 'Regulamento'), ' do Desafio Guardiões da Gardunha 2027.'))]),
+    h('div',{style:'display:flex;gap:10px'}, step ? h('button',{type:'button', class:'b o', style:'min-height:50px', onclick:()=>{ S.regStep = step - 1; doRender(); }}, 'Voltar') : null, h('button',{class:'b t', type:'submit', style:'min-height:50px;flex:1'}, step < 2 ? 'Continuar' : 'Enviar inscrição')));
   return form;
 }
 function claimPicker(){
@@ -1109,7 +1223,7 @@ async function inflateRaw(u8){
 }
 async function readActivity(f){ return C.parseActivity(await f.arrayBuffer(), inflateRaw); }
 async function handleFiles(files){
-  if (!files || !files.length) return; S.busy = true; doRender();
+  if (!files || !files.length) return; S.busy = true; S.upDone = null; doRender();
   const c = cfg(), segs = S.segs.filter(hasTrace), res = [], tgt = currentTarget();
   const mySrc = tgt ? srcOf(tgt) : 'preview', seen = new Set(S.pending.map(it => it.fp).filter(Boolean));
   for (const f of files){
@@ -1142,26 +1256,28 @@ async function handleFiles(files){
 }
 function pendingView(target){
   if (!S.pending.length) return null;
-  const total = S.pending.reduce((n,it)=>n+it.rows.filter(r=>r.use).length, 0);
-  const box = h('div',{class:'stack'});
+  const box = h('section',{class:'stack', style:'gap:12px', 'aria-live':'polite'}), aid = target && target.aid;
+  const all = S.pending.flatMap(it => it.rows), total = all.filter(r => r.use).length;
+  // se o mesmo caminho aparece duas vezes, só o melhor tempo é destaque
+  const res = new Map(); for (const r of all) res.set(r, aid ? outcome(r, aid) : {k:r.fl || r.out ? 'no' : 'pb', tag:r.out ? 'Fora do período' : r.fl ? 'Vai para revisão' : 'Detetado', c:r.fl || r.out ? 'w' : 's', t:r.fl || ''});
+  const top = aid ? all.filter(r => r.use && ['b','pb'].includes(res.get(r).k)).sort((x, y) => outRank[res.get(x).k] - outRank[res.get(y).k] || x.t - y.t)[0] : null;
   for (const it of S.pending){
-    const head = h('div',{class:'row'}, h('strong',{}, it.f), it.date ? h('span',{class:'muted small'}, fmtDT(it.date)) : null);
+    const head = h('div',{class:'row', style:'justify-content:space-between'}, h('strong',{style:'overflow-wrap:anywhere;min-width:0'}, it.f), it.rows.length ? h('span',{class:'tag2 s'}, plural(it.rows.length, 'caminho detetado', 'caminhos detetados')) : it.date ? h('span',{class:'muted small'}, fmtDT(it.date)) : null);
     if (it.err){ box.append(h('div',{class:'notice'}, head, h('div',{}, it.err))); continue; }
     if (!it.rows.length){ box.append(h('div',{class:'notice w'}, head, h('div',{}, 'Nenhum caminho detetado neste percurso.'))); continue; }
-    box.append(h('div',{class:'tw'}, h('table',{}, h('thead',{}, h('tr',{}, h('th',{},''), h('th',{},'Caminho'), h('th',{class:'r'},'Tempo'), h('th',{class:'r'},'Pace'), h('th',{},'Notas'))),
-      h('tbody',{}, it.rows.map(r => { const sg = segByN(r.s);
-        return h('tr',{}, h('td',{}, h('input',{type:'checkbox', checked:r.use, disabled:r.out, 'aria-label':'Incluir', onchange:e=>{ r.use = e.target.checked; doRender(); }})),
-          h('td',{}, h('div',{}, pad2(r.s) + ' · ' + (sg ? sg.nome : '')), h('div',{class:'small muted'}, fmtDT(r.st))),
-          h('td',{class:'r num'}, h('strong',{}, C.fmtTime(r.t))), h('td',{class:'r num'}, kmh(r.len, r.t)),
-          h('td',{}, r.out ? h('span',{class:'tag warn'},'fora do período') : r.fl ? h('span',{class:'tag warn', title:r.fl}, 'vai para revisão: ' + r.fl) : h('span',{class:'tag ok'},'ok'))); })))));
-    box.firstChild && box.lastChild.prepend(h('div',{style:'padding:10px 10px 0'}, head));
+    box.append(head);
+    if (it.rows.includes(top)) box.append(heroRes(top, res.get(top)));
+    box.append(h('div',{class:'card', style:'padding:4px 14px'}, h('div',{class:'fl'}, it.rows.map(r => { const sg = segByN(r.s), o = res.get(r);
+      return h('label',{class:'flr', style:r.out ? null : 'cursor:pointer'}, h('input',{type:'checkbox', checked:r.use, disabled:r.out, 'aria-label':'Incluir o caminho ' + r.s, style:'width:22px;height:22px;flex:none', onchange:e=>{ r.use = e.target.checked; doRender(); }}),
+        h('span',{class:'f'}, h('strong',{}, pad2(r.s) + ' ' + (sg ? sg.nome : '')), h('small',{}, r === top ? fmtDT(r.st) + ', ' + kmh(r.len, r.t) : [o.tag + (o.t ? '.' : ''), o.t].filter(Boolean).join(' '))), h('strong',{class:'num'}, C.fmtTime(r.t))); }))));
   }
-  if (!target){ box.append(h('div',{class:'notice w'}, h('strong',{}, 'Pré-visualização. '), 'Estes tempos só podem ser guardados depois de a tua inscrição estar aprovada. ', h('button',{class:'linkb', onclick:()=>goTab('reg')}, 'Ir para a Inscrição')), h('div',{}, h('button',{class:'b o', onclick:()=>{ S.pending = []; doRender(); }}, 'Limpar'))); return box; }
-  box.append(h('div',{class:'row'}, !total ? null : h('button',{class:'b t', onclick:async()=>{
-      const rows = S.pending.flatMap(it => it.rows.filter(r => r.use));
-      let n = 0; const ok = await safe(async()=>{ n = await saveAttempts(target, rows); });
-      if (ok){ toast(n ? `${n} tempo(s) guardado(s).` : 'Esses tempos já estavam registados.'); S.pending = []; doRender(); } }}, `Guardar ${total} tempo(s)`),
-    h('button',{class:'b o', onclick:()=>{ S.pending = []; doRender(); }}, 'Limpar')));
+  const clear = h('button',{class:'b o', style:'min-height:50px', onclick:()=>{ S.pending = []; doRender(); }}, 'Limpar');
+  if (!target){ box.append(h('div',{class:'notice w'}, h('strong',{}, 'Pré-visualização. '), 'Estes tempos só podem ser guardados depois de a tua inscrição estar aprovada. ', h('button',{class:'linkb', onclick:()=>goTab('reg')}, 'Ir para a Inscrição')), h('div',{}, clear)); return box; }
+  box.append(h('div',{style:'display:flex;gap:10px'}, clear, !total ? null : h('button',{class:'b t', style:'min-height:50px;flex:1', onclick:async e=>{
+      const btn = e.currentTarget; btn.disabled = true;
+      const rows = all.filter(r => r.use), sum = rows.map(r => ({r, o:res.get(r)}));
+      let n = 0; const ok = await safe(async()=>{ n = await saveAttempts(target, rows); }); btn.disabled = false;
+      if (ok){ if (!n) toast('Esses tempos já estavam registados.'); else S.upDone = sum.sort((x, y) => outRank[x.o.k] - outRank[y.o.k]); S.pending = []; doRender(); window.scrollTo(0, 0); } }}, total === 1 ? 'Confirmar e publicar' : `Publicar ${total} tempos`)));
   return box;
 }
 function myTimes(target){
@@ -1188,7 +1304,7 @@ function myTimes(target){
 }
 
 /* ===== Segmentos ===== */
-function hiddenNotice(){ return h('div',{class:'card notice'}, h('strong',{},'Quinzena Cega. '), 'As classificações estão escondidas até à Gala (Art. 9 do Regulamento). Continuas a submeter e a ver os teus tempos em “Submeter”.'); }
+function hiddenNotice(){ return h('div',{class:'card notice'}, h('strong',{},'Quinzena Cega. '), 'As classificações estão escondidas até à Gala (Art. 9 do Regulamento). Continuas a submeter e a ver os teus tempos em Início, no separador Tempos.'); }
 function athFilterOK(a){ if (!a) return false; if (S.fG !== 'all' && (a.g||'M') !== S.fG) return false; return true; }
 /* ---------- ranking mensal ---------- */
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -1232,23 +1348,23 @@ function viewLenda(){
   const dayN = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if (!m) return null; const t = new Date(+m[1], +m[2] - 1, +m[3]), n = new Date(); return Math.round((t - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); };
   const dStart = dayN(cfg().from), dEnd = dayN(cfg().to), plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
   const atMid = (iso, add) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3] + (add || 0)).getTime() : null; };
-  const liveTile = (lbl, target, tail) => { const el = tile(lbl, '0', '\u00a0'), big = el.querySelector('.tile-v'), sub = el.querySelector('.small'); sub.style.whiteSpace = 'pre-line'; sub.style.fontVariantNumeric = 'tabular-nums';
-    const tick = () => { const d = Math.max(0, target - Date.now()), D = Math.floor(d / 864e5), H = Math.floor(d % 864e5 / 36e5), M = Math.floor(d % 36e5 / 6e4), Sx = Math.floor(d % 6e4 / 1e3);
-      big.textContent = String(D); sub.textContent = (D === 1 ? 'dia ' : 'dias ') + tail + '\n' + pad2(H) + ' h ' + pad2(M) + ' min ' + pad2(Sx) + ' s'; return d; };
-    tick(); const iv = setInterval(() => { if (!el.isConnected) { clearInterval(iv); return; } if (tick() <= 0){ clearInterval(iv); doRender(); } }, 1000); return el; };
-  const tStart = atMid(cfg().from), tEnd = atMid(cfg().to, 1);
-  const clock = tStart != null && tStart > Date.now() ? liveTile('Arranque', tStart, 'para o arranque')
-    : tEnd != null && tEnd > Date.now() ? liveTile(dEnd === 0 ? 'Último dia' : 'Fecho de contas', tEnd, 'para o fim') : tile('Época', '—', 'encerrada');
-  const mine = myAid();
-  const out = [h('section',{class:'hero', style:'gap:6px'}, h('h2',{class:'crest-title'}, 'Guardiões da Gardunha'), h('p',{class:'when'}, `${FMT_D(cfg().from)} a ${FMT_D(cfg().to)}`)),
-    h('section',{class:'stack home-cta', style:'gap:14px'},
-      h('div',{class:'row', style:'gap:10px'}, mine ? h('button',{class:'b t', onclick:()=>goTab('eu')}, 'A minha área') : h('button',{class:'b t', onclick:()=>goTab('reg')}, 'Inscrever-me'), h('button',{class:'b o', onclick:()=>goTab('seg')}, 'Ver os caminhos')),
-      h('div',{class:'tiles', style:'grid-template-columns:repeat(2,minmax(0,1fr))'}, tile('Caminhos', nS ? String(nS) : '—', nS ? (nS === 1 ? 'caminho publicado' : 'caminhos publicados') : 'a publicar'), clock)),
-    h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'A lenda'), h('p',{class:'small muted', style:'margin:0'}, 'Toca num capítulo para o leres.'), cards)];
+  const live = (lbl, target) => { const big = h('strong',{class:'dsp cnt'}), el = h('div',{}, h('div',{class:'small muted'}, lbl), big);
+    const tick = () => { const d = Math.max(0, target - Date.now()), D = Math.floor(d / 864e5), H = Math.floor(d % 864e5 / 36e5), M = Math.floor(d % 36e5 / 6e4); big.textContent = (D ? plural(D, 'dia', 'dias') + ', ' : '') + H + ' h ' + pad2(M) + ' min'; return d; };
+    tick(); const iv = setInterval(() => { if (!el.isConnected){ clearInterval(iv); return; } if (tick() <= 0){ clearInterval(iv); doRender(); } }, 10000); return el; };
+  const tStart = atMid(cfg().from), tEnd = atMid(cfg().to, 1), semAno = iso => FMT_D(iso).replace(/ de \d{4}$/, '');
+  const clock = tStart != null && tStart > Date.now() ? live('Arranca a ' + semAno(cfg().from), tStart)
+    : tEnd != null && tEnd > Date.now() ? live(dEnd === 0 ? 'Último dia' : 'Acaba a ' + semAno(cfg().to), tEnd) : h('div',{}, h('div',{class:'small muted'}, 'Época 2027'), h('strong',{class:'dsp cnt'}, 'Encerrada'));
+  const mine = myAid(), lk = (t, s, ic, f) => h('button',{class:'flr', onclick:f}, h('span',{class:'qa-i'}, navIcon(ic)), h('span',{class:'f'}, h('strong',{}, t), h('small',{}, s)), h('span',{class:'e', 'aria-hidden':'true'}, '›'));
+  const hero = h('section',{class:'pht bleed', style:'height:min(58vh,460px)'}, h('div',{class:'fc-pic'}, h('img',{src:'caminhos/vigia-corrida.jpg', alt:'', style:'object-position:72% 40%'})),
+    h('div',{class:'pht-b', style:'padding:20px;gap:8px'}, h('h2',{class:'crest-title', style:'font-size:clamp(3rem,13vw,5rem)'}, 'Rouba o bordão'), h('p',{style:'margin:0;max-width:44ch;font-size:1.05rem'}, (nS || 50) + ' caminhos na Gardunha. O mais rápido de cada um é o Guardião, ou a Guardiã.')));
+  const out = [hero,
+    h('section',{class:'row', style:'justify-content:space-between;gap:14px'}, clock, mine ? h('button',{class:'b t', style:'min-height:50px;padding-inline:24px', onclick:()=>{ SEC.eu = 'res'; goTab('eu'); }}, 'A minha área') : h('button',{class:'b t', style:'min-height:50px;padding-inline:24px', onclick:()=>goTab('reg')}, 'Inscrever-me')),
+    sel < 0 ? h('section',{class:'stack', style:'gap:12px'}, h('h3',{style:'font-size:1.7rem'}, 'A serra que nunca dorme'), h('p',{class:'tease'}, LENDA[1][1]), h('div',{}, h('button',{class:'b o', style:'min-height:46px', onclick:()=>go(0)}, 'Ler a lenda'))) : null];
   if (sel >= 0) out.push(h('section',{class:'card stack lread', id:'lendaread', style:'gap:18px'}, pages[sel],
     h('div',{class:'pager'}, sel > 0 ? h('button',{class:'b o s', onclick:()=>go(sel - 1)}, '← ' + titles[sel - 1]) : h('span'), sel < pages.length - 1 ? h('button',{class:'b t s', onclick:()=>go(sel + 1)}, titles[sel + 1] + ' →') : h('button',{class:'b o s', onclick:()=>{ S.lendaCap = null; doRender(); window.scrollTo(0, 0); }}, 'Fechar'))));
+  if (sel >= 0) out.push(h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Capítulos'), cards));
+  out.push(h('section',{class:'fl'}, lk('Os caminhos', nS ? nS + ' percursos, com mapa e GPX' : 'A publicar', NAVI.seg[1], ()=>goTab('seg')), lk('Atividades', 'As últimas corridas de toda a gente', NAVI.atv[1], ()=>goTab('atv')), lk('Como funciona', 'Do trilho ao bordão, com o teu relógio', NAVI.como[1], ()=>goTab('como')), lk('Regulamento', 'As regras do desafio', NAVI.lenda[1], ()=>{ goTab('reg'); setTimeout(openReg, 60); })));
   return out;
-
 }
 function zipStore(name, text){ // ZIP sem compressão com um só ficheiro (a descarga não aceita .gpx; o .zip abre em qualquer telemóvel)
   const enc = new TextEncoder(), nm = enc.encode(name), data = enc.encode(text);
@@ -1276,12 +1392,12 @@ function viewSeg(){
   if (S.segOpen && segByN(S.segSel)){
     const sg = segByN(S.segSel), i = S.segs.findIndex(x => x.n === sg.n), pv = S.segs[i - 1], nx = S.segs[i + 1];
     const go = x => { S.segSel = x.n; doRender(); window.scrollTo(0, 0); };
-    return [h('div',{class:'row', style:'justify-content:space-between;gap:8px'}, h('button',{class:'b o s', onclick:()=>{ S.segOpen = false; doRender(); window.scrollTo(0, 0); }}, '← Todos os caminhos'),
-      h('div',{class:'row', style:'gap:8px;flex-wrap:nowrap'}, h('button',{class:'b o s', disabled:!pv, 'aria-label':'Caminho anterior', onclick:()=>pv && go(pv)}, '←'), h('span',{class:'mono small muted'}, pad2(sg.n) + ' / ' + pad2(S.segs.length)), h('button',{class:'b o s', disabled:!nx, 'aria-label':'Caminho seguinte', onclick:()=>nx && go(nx)}, '→'))),
-      h('div',{id:'segdet', class:'stack', style:'gap:22px'}, ...segDetail(sg))];
+    const nav = h('div',{style:'position:relative;z-index:3;display:flex;gap:8px;align-items:center;width:100%;margin-bottom:auto'}, h('button',{class:'b o', style:'background:rgba(20,22,20,.8);min-height:44px', onclick:()=>{ S.segOpen = false; doRender(); window.scrollTo(0, 0); }}, '← Caminhos'),
+      ...[[pv, '‹', 'Caminho anterior', 'margin-left:auto;'], [nx, '›', 'Caminho seguinte', '']].map(([x, t, l, st]) => h('button',{class:'icb', style:st + 'background:rgba(20,22,20,.8);font-size:1.5rem;line-height:1', disabled:!x, 'aria-label':l, onclick:()=>x && go(x)}, t)));
+    return [h('div',{id:'segdet', class:'stack', style:'gap:20px'}, ...segDetail(sg, nav))];
   }
   const dMax = Math.max(1, Math.ceil(Math.max(0, ...S.segs.map(x => (x.dist || 0) / 1000)))), hMax = Math.max(50, Math.ceil(Math.max(0, ...S.segs.map(x => x.desn || 0)) / 50) * 50);
-  const defF = () => ({q:'', perfil:[], loc:[], dif:[], d:[0, dMax], hh:[0, hMax], ord:'desn-d'});
+  const defF = () => ({q:'', est:'', perfil:[], loc:[], dif:[], d:[0, dMax], hh:[0, hMax], ord:'desn-d'});
   if (!S.segF || !Array.isArray(S.segF.perfil)) S.segF = defF();
   const F = S.segF; F.d = [Math.min(F.d[0], dMax), Math.min(F.d[1], dMax)]; F.hh = [Math.min(F.hh[0], hMax), Math.min(F.hh[1], hMax)];
   const PERFIS_F = ['Subida','Descida','Cumeada','Loop'];
@@ -1289,18 +1405,22 @@ function viewSeg(){
   const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const locs = [...new Set(S.segs.map(x => x.localidade).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
   const nFmt = n => n.toLocaleString('pt-PT', {maximumFractionDigits:1});
-  const pass = (x, f) => (!f.q || norm(x.nome + ' ' + (x.localidade || '')).includes(norm(f.q))) && (!f.perfil.length || f.perfil.includes(x.tipo)) && (!f.loc.length || f.loc.includes(x.localidade)) && (!f.dif.length || f.dif.includes(x.nivel || 3)) && (x.dist || 0) / 1000 >= f.d[0] - 1e-9 && (x.dist || 0) / 1000 <= f.d[1] + 1e-9 && (x.desn || 0) >= f.hh[0] && (x.desn || 0) <= f.hh[1];
+  const pass = (x, f) => (!f.q || norm(x.nome + ' ' + (x.localidade || '')).includes(norm(f.q))) && (!f.perfil.length || f.perfil.includes(x.tipo)) && (!f.loc.length || f.loc.includes(x.localidade)) && (!f.dif.length || f.dif.includes(x.nivel || 3)) && (x.dist || 0) / 1000 >= f.d[0] - 1e-9 && (x.dist || 0) / 1000 <= f.d[1] + 1e-9 && (x.desn || 0) >= f.hh[0] && (x.desn || 0) <= f.hh[1] && estOK(x, f.est);
   const dChanged = f => f.d[0] > 0 || f.d[1] < dMax, hChanged = f => f.hh[0] > 0 || f.hh[1] < hMax;
   const nAct = f => f.perfil.length + f.loc.length + f.dif.length + (dChanged(f) ? 1 : 0) + (hChanged(f) ? 1 : 0);
   const sortL = (L, ord) => { const [ok, od] = String(ord).split('-'), key = ok === 'dist' ? 'dist' : ok === 'nivel' ? 'nivel' : 'desn', dir = od === 'a' ? 1 : -1; return L.sort((a, b) => dir * ((a[key] || 0) - (b[key] || 0)) || a.n - b.n); };
-  const list = h('div',{class:'mosaic', role:'list'}), count = h('span',{class:'small muted'}), tagsEl = h('div',{class:'ftags'});
+  const list = h('div',{class:'cgrid', role:'list'}), count = h('span',{class:'small muted'}), tagsEl = h('div',{class:'ftags'});
   const vMapa = S.segView === 'mapa';
   const aidM = myAid(), athM = aidM && athById(aidM), gM = athM ? gOf(athM) : null, blindM = cfg().hide && !S.admin, orgM = !!S.admin && S.mapOrg;
   // estado de cada caminho para quem está a ver (a Quinzena Cega esconde tempos, também aqui)
+  const EL = effList(), ESTC = {};
+  const est1 = x => ESTC[x.n] || (ESTC[x.n] = aidM ? estado(x) : (() => { const L = C.bestPerAthlete(EL, x.n, 'all'); return {k:L.length ? 'com' : 'sem', L}; })());
+  const estOK = (x, v) => { if (!v) return true; const e = est1(x);
+    return v === 'todo' ? e.k === 'todo' : v === 'meu' ? e.k === 'holder' : v === 'perto' ? !!e.gap && e.gap / e.ss.lead.t < .15 : v === 'livre' ? (aidM ? !blindM && !e.ss.lead : e.k === 'sem') : v === 'com' ? e.k === 'com' : true; };
   const estado = x => {
-    if (orgM){ const L = C.bestPerAthlete(effList(), x.n, 'all'); return {k:L.length ? 'com' : 'sem', L}; }
+    if (orgM){ const L = C.bestPerAthlete(EL, x.n, 'all'); return {k:L.length ? 'com' : 'sem', L}; }
     if (!athM) return {k:'neutro'};
-    const ss = segStand(x.n, aidM, gM);
+    const ss = segStand(x.n, aidM, gM, EL);
     if (!ss.me) return {k:'todo', ss};
     if (blindM) return {k:'done', ss};
     if (ss.i === 0) return {k:'holder', ss};
@@ -1347,11 +1467,15 @@ function viewSeg(){
     tagsEl.replaceChildren(...tg.map(([t, fn, clr]) => h('button',{class:'ftag' + (clr ? ' clr' : ''), 'aria-label':(clr ? '' : 'Remover filtro ') + t, onclick:()=>{ fn(); rows(); pills(); showPanel(); }}, t, clr ? null : h('i',{'aria-hidden':'true'}, '✕'))));
     tagsEl.hidden = !tg.length;
     if (vMapa){ list.className = 'stack'; list.removeAttribute('role'); list.replaceChildren(...mapaView()); return; }
-    list.replaceChildren(...(L.length ? L.map(x => h('button',{class:'mt', role:'listitem', 'aria-label':'Abrir o caminho ' + x.nome, onclick:()=>{ S.segSel = x.n; S.segOpen = true; doRender(); window.scrollTo(0, 0); }},
-        h('span',{class:'mt-ph'}, segPic(x), h('span',{class:'mt-top'}, h('span',{class:'mt-chip ' + x.tipo}, x.tipo))),
-        h('span',{class:'mt-bot'}, h('span',{class:'mt-k'}, pad2(x.n) + (x.localidade ? ' · ' + x.localidade : '')), h('strong',{class:'mt-nm'}, x.nome),
-          h('span',{class:'mt-m num'}, km(x.dist).replace(' km', 'km') + ' · ' + (x.tipo === 'Descida' ? '−' : '+') + Math.round(x.desn || 0) + 'm', pips(x.nivel || 3)))))
-      : [h('div',{class:'card empty'}, 'Nenhum caminho com estes filtros.')]));
+    const N1 = S.segN || 12, tagOf = x => { const e = est1(x), ld = e.ss ? e.ss.lead : e.L && e.L[0], la = ld && athById(ld.a), who = ld && nm1(la);
+      if (e.k === 'holder') return ['g', gM === 'F' ? 'És a Guardiã' : 'És o Guardião']; if (e.gap) return ['s', 'A ' + gapTxt(e.gap) + ' ' + doN(la)]; if (e.k === 'done') return ['s', 'Feito'];
+      if (blindM) return ['', aidM ? 'Por fazer' : x.tipo]; return ld ? ['', who + ', ' + C.fmtTime(ld.t)] : ['s', 'Bordão livre']; };
+    list.replaceChildren(...(L.length ? L.slice(0, N1).map(x => { const [tc, tt] = tagOf(x);
+        return h('button',{class:'ck', role:'listitem', 'aria-label':'Abrir o caminho ' + x.nome, onclick:()=>{ S.segSel = x.n; S.segOpen = true; doRender(); window.scrollTo(0, 0); }},
+          photo(x, 118, [h('span',{class:'pht-t'}, pad2(x.n) + ' ' + x.nome)]),
+          h('span',{class:'ck-b'}, h('span',{class:'num', style:'white-space:nowrap'}, km(x.dist) + ', ' + Math.round(x.desn || 0) + ' m ' + (x.tipo === 'Descida' ? '↓' : '↑')), h('span',{class:'tag2 ' + tc}, tt))); })
+      : [h('div',{class:'card empty', style:'grid-column:1/-1'}, 'Nenhum caminho com estes filtros.')]),
+      ...(L.length > N1 ? [h('button',{class:'b o', style:'grid-column:1/-1;min-height:48px', onclick:()=>{ S.segN = N1 + 12; rows(); }}, 'Mostrar mais ' + Math.min(12, L.length - N1) + ' (faltam ' + (L.length - N1) + ')')] : []));
   };
   const IC_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   const icon = svg => { const sp = h('span',{class:'fico'}); sp.innerHTML = svg; return sp; };
@@ -1391,33 +1515,41 @@ function viewSeg(){
   };
   const onDoc = e => { if (!e.target.isConnected) return; if (openK && !e.target.closest('.fbar,.fdd')) { openK = null; showPanel(); pills(); } };
   document.removeEventListener('click', window.__fddDoc || (()=>{})); window.__fddDoc = onDoc; document.addEventListener('click', onDoc);
-  const q = h('input',{type:'search', value:F.q, placeholder:'Procurar por nome ou localidade', 'aria-label':'Procurar caminho', autocomplete:'off', oninput:e=>{ F.q = e.target.value; rows(); }});
-  const bar = h('div',{class:'stack', style:'gap:12px'}, q, pillsEl, panel, tagsEl, count);
+  const q = h('input',{type:'search', value:F.q, placeholder:'Procurar caminho', 'aria-label':'Procurar caminho por nome ou localidade', autocomplete:'off', style:'flex:1;min-height:46px', oninput:e=>{ F.q = e.target.value; S.segN = 12; rows(); }});
+  const fbox = h('div',{class:'stack', style:'gap:10px', hidden:!S.segFil}, pillsEl, panel), nF = nAct(F);
+  const fb = h('button',{class:'icb' + (S.segFil ? ' on' : ''), 'aria-label':'Filtros e ordem', 'aria-expanded':String(!!S.segFil), onclick:()=>{ S.segFil = !S.segFil; fbox.hidden = !S.segFil; fb.classList.toggle('on', S.segFil); fb.setAttribute('aria-expanded', String(S.segFil)); }}, navIcon('M4 7h16 M7 12h10 M10 17h4'), nF ? h('em',{class:'num'}, String(nF)) : null);
+  const mb = h('button',{class:'icb', 'aria-label':vMapa ? 'Ver em lista' : 'Ver no mapa', onclick:()=>{ S.segView = vMapa ? 'lista' : 'mapa'; doRender(); }}, navIcon(vMapa ? 'M8 6h12 M8 12h12 M8 18h12 M4 6h.01 M4 12h.01 M4 18h.01' : 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14'));
+  const cn = v => S.segs.filter(x => estOK(x, v)).length;
+  const E = orgM ? [] : aidM ? [['','Todos'],['todo','Por fazer'], ...(blindM ? [] : [['meu','Guardo'],['perto','Ao alcance'],['livre','Livres']])] : blindM ? [] : [['','Todos'],['livre','Livres'],['com','Com Guardião']];
+  if (F.est && !E.some(e => e[0] === F.est)) F.est = '';
+  const chipsE = E.length ? h('div',{class:'chips2', role:'group', 'aria-label':'Estado'}, E.map(([v, l]) => h('button',{'aria-pressed':String(F.est === v), onclick:()=>{ F.est = v; S.segN = 12; doRender(); }}, l + ' ' + cn(v)))) : null;
   rows(); pills();
-  const vt = h('div',{class:'row', style:'justify-content:space-between;align-items:center;gap:8px'},
-    h('div',{class:'seg', role:'group', 'aria-label':'Vista'}, h('button',{'aria-pressed':String(!vMapa), onclick:()=>{ S.segView = 'lista'; doRender(); }}, 'Lista'), h('button',{'aria-pressed':String(vMapa), onclick:()=>{ S.segView = 'mapa'; doRender(); }}, 'Mapa')),
-    vMapa && S.admin ? h('div',{class:'seg', role:'group', 'aria-label':'Ver como'}, h('button',{'aria-pressed':String(!orgM), onclick:()=>{ S.mapOrg = false; doRender(); }}, 'Participante'), h('button',{'aria-pressed':String(orgM), onclick:()=>{ S.mapOrg = true; doRender(); }}, 'Organização')) : null);
-  if (vMapa){ const fd = h('details',{class:'mfilt'}, h('summary',{style:'cursor:pointer;font-weight:700;padding:8px 0'}, 'Filtros e pesquisa'), bar); return [h('h2',{},'Caminhos'), vt, list, fd]; }
-  return [h('h2',{},'Caminhos'), vt, bar, list];
+  const orgSw = vMapa && S.admin ? h('div',{class:'seg', role:'group', 'aria-label':'Ver como', style:'justify-self:start'}, h('button',{'aria-pressed':String(!orgM), onclick:()=>{ S.mapOrg = false; doRender(); }}, 'Participante'), h('button',{'aria-pressed':String(orgM), onclick:()=>{ S.mapOrg = true; doRender(); }}, 'Organização')) : null;
+  return [h('div',{class:'stack', style:'gap:12px'}, h('div',{class:'sec-h'}, h('h2',{},'Caminhos'), count), h('div',{style:'display:flex;gap:9px'}, q, fb, mb), fbox, chipsE, tagsEl, orgSw), list];
 }
-function segDetail(sg){
-  const out = [];
-  const verb = sg.tipo === 'Descida' ? 'descem' : 'sobem';
-  const tagline = `${Math.round(sg.dist).toLocaleString('pt-PT')} m que ${verb} ${Math.round(sg.desn)}.` + ((sg.nivel||0) >= 4 ? ' Sem perdão.' : (sg.nivel||0) <= 2 ? ' Para abrir as pernas.' : '');
-  out.push(h('section',{class:'stack seghead', style:'gap:8px'},
-    h('div',{class:'row mono small muted', style:'justify-content:space-between'}, h('span',{}, `CAMINHO ${pad2(sg.n)}/${S.segs.length}${sg.localidade ? ' · ' + sg.localidade.toUpperCase() : ''} · ${sg.tipo.toUpperCase()} · ${(sg.dif||'').toUpperCase()}`), h('span',{}, `${km(sg.dist).toUpperCase()} · ${sg.tipo === 'Descida' ? '−' : '+'}${Math.round(sg.desn)} M`)),
-    h('h2',{style:'font-size:clamp(1.9rem, 6vw, 3rem)'}, sg.nome),
-    h('div',{class:'row', style:'justify-content:space-between'}, h('span',{class:'tagline'}, tagline))));
+function segDetail(sg, nav){
+  const out = [], aidD = myAid(), blindD = cfg().hide && !S.admin, ELd = effList();
+  const p = h('div',{class:'pht bleed', style:'height:300px'}, segPic(sg), h('div',{class:'pht-b', style:'padding:14px 18px 16px'}, nav || null,
+    h('h2',{style:'font-size:clamp(2.1rem,8.5vw,3.4rem)'}, sg.nome), h('span',{class:'pht-s'}, [pad2(sg.n) + (sg.localidade ? ', ' + sg.localidade : ''), km(sg.dist), Math.round(sg.desn||0) + ' m a ' + (sg.tipo === 'Descida' ? 'descer' : 'subir')].join(' · ')), h('span',{class:'row', style:'gap:8px'}, h('span',{class:'tag2'}, sg.tipo), sg.dif ? h('span',{class:'tag2 s'}, sg.dif) : null)));
+  out.push(p);
+  if (!blindD){
+    const gm = aidD ? gOf(athById(aidD)) : 'M', two = [gm, gm === 'M' ? 'F' : 'M'].map(g => ({g, ss:segStand(sg.n, aidD, g, ELd)})), my = aidD ? two[0].ss : null;
+    out.push(h('div',{class:'duel'}, h('div',{class:'fl'}, two.map(({g, ss}) => { const a = ss.lead && athById(ss.lead.a);
+      return h('div',{class:'flr'}, a ? avatar(a, 'sm') : h('span',{class:'av ghost sm', 'aria-hidden':'true'}, '?'), h('span',{class:'f'}, h('small',{}, g === 'F' ? 'Guardiã' : 'Guardião'), h('strong',{}, a ? (a.id === aidD ? 'Tu' : athName(a)) : 'Bordão livre')), h('span',{class:'dsp num' + (a ? ' g' : ''), style:'font-size:1.6rem'}, a ? C.fmtTime(ss.lead.t) : '—')); }))));
+    if (my && my.me && my.i > 0) out.push(h('div',{class:'duo'}, h('div',{}, h('span',{class:'small muted'}, 'O teu melhor'), h('div',{class:'dsp num'}, C.fmtTime(my.me.t))), h('div',{style:'text-align:right'}, h('span',{class:'small muted'}, 'Faltam-te'), h('div',{class:'dsp num am'}, gapTxt(my.me.t - my.lead.t)))));
+    else if (my && my.i === 0 && my.L[1]) out.push(h('p',{class:'small muted', style:'margin:0'}, `Guardas este bordão. ${cap(oN(athById(my.L[1].a)))} está a ${gapTxt(my.L[1].t - my.me.t)} de ti.`));
+    else if (my && !my.me) out.push(h('p',{class:'small muted', style:'margin:0'}, my.lead ? 'Ainda não fizeste este caminho.' : 'Ainda ninguém o fez: o primeiro tempo leva o bordão.'));
+  }
   if (hasTrace(sg)) out.push(tileMap(sg));
   const ev = elevChart(sg); if (ev) out.push(ev);
-  if (hasTrace(sg)) out.push(h('div',{class:'row'}, h('button',{class:'b o', onclick:()=>downloadGpx(sg)}, 'Descarregar GPX'), sg.gpxLink && /^https:\/\//i.test(sg.gpxLink) ? h('a',{class:'b o', href:sg.gpxLink, target:'_blank', rel:'noopener noreferrer'}, 'Abrir link do GPX') : null, h('span',{class:'small muted'}, (S.dl && S.dl.native ? 'Para carregares no relógio ou na app de navegação e fazeres o caminho.' : 'Descarrega um .zip com o GPX lá dentro (extrai-o antes de o enviares para o relógio).'))));
-  out.push(calcCard(sg));
-  if (cfg().hide && !S.admin) return out.concat(hiddenNotice());
+  if (hasTrace(sg)) out.push(h('div',{class:'row'}, sg.gpxLink && /^https:\/\//i.test(sg.gpxLink) ? h('a',{class:'b o', href:sg.gpxLink, target:'_blank', rel:'noopener noreferrer'}, 'Abrir link do GPX') : null, h('span',{class:'small muted'}, (S.dl && S.dl.native ? 'Para carregares no relógio ou na app de navegação e fazeres o caminho.' : 'Descarrega um .zip com o GPX lá dentro (extrai-o antes de o enviares para o relógio).'))));
+  const act = h('div',{class:'actbar'}, hasTrace(sg) ? h('button',{class:'b o', onclick:()=>downloadGpx(sg)}, h('span',{class:'mi', style:'all:unset;display:inline-grid'}, (()=>{ const s0 = navIcon('M12 4v12 M7 11l5 5 5-5 M4 20h16'); s0.setAttribute('class', 'sig'); s0.style.cssText = 'width:18px;height:18px'; return s0; })()), 'GPX') : null, h('button',{class:'b t', onclick:()=>goTab('sub')}, 'Carregar corrida'));
+  if (cfg().hide && !S.admin) return out.concat(calcCard(sg), hiddenNotice(), act);
   out.push(filterBar());
   const mod = 'all'; const all = effPeriod();
   const list = C.bestPerAthlete(all, sg.n, mod).filter(r => athFilterOK(athById(r.a)));
   const gPos = {}, gCnt = {}; C.bestPerAthlete(all, sg.n, mod).forEach(r => { const a = athById(r.a); if (!a) return; const g = cfg().podiumBy === 'todos' ? 'T' : (a.g||'M'); gCnt[g] = (gCnt[g]||0) + 1; gPos[r.a] = gCnt[g]; });
-  if (!list.length){ out.push(h('div',{class:'card empty'}, 'Ainda sem tempos neste caminho' + (S.fG!=='all' || S.month!=='all' ? ' com estes filtros.' : '. O primeiro bordão está à espera.'))); return out; }
+  if (!list.length){ out.push(h('div',{class:'card empty'}, 'Ainda sem tempos neste caminho' + (S.fG!=='all' || S.month!=='all' ? ' com estes filtros.' : '. O primeiro bordão está à espera.')), calcCard(sg), act); return out; }
   const first = s => (athById(s.a)||{}).nome ? athById(s.a).nome.split(' ')[0] : '—';
   const crownLbl = a => (cfg().podiumBy !== 'todos' && a && a.g === 'F') ? 'GUARDIÃ' : 'GUARDIÃO';
   // pódio
@@ -1435,19 +1567,19 @@ function segDetail(sg){
     const sub = r.a === mine && idx >= 3 && list[2] ? `a ${(r.t - list[2].t).toFixed(0)} s do pódio` : (podTxt || gap);
     body.append(h('tr',{class:'click' + (idx===0?' pod1':'') + (r.a === mine ? ' me' : ''), onclick:()=>{ S.open[k] = !open; doRender(); }},
       h('td',{class:'pos num'}, String(idx+1)),
-      h('td',{}, h('div',{style:'font-weight:700'}, r.a === mine ? 'Tu, ' + athName(a) : athName(a)), sub ? h('div',{class:'small', style: r.a === mine ? 'color:var(--terra-txt)' : 'color:var(--muted)'}, sub) : null),
-      h('td',{class:'r num'}, h('strong',{}, C.fmtTime(r.t))), h('td',{class:'r num', style:'color:var(--muted)'}, kmh(sg.dist, r.t)), h('td',{class:'num small', style:'color:var(--muted)'}, fmtDate(r.st)), h('td',{class:'r num', style:'color:var(--muted)'}, String(doc ? doc.all.length : 1))));
+      h('td',{}, h('div',{style:'font-weight:700'}, r.a === mine ? 'Tu, ' + athName(a) : athName(a)), sub ? h('div',{class:'small', style: r.a === mine ? 'color:var(--terra-txt)' : 'color:var(--muted)'}, sub) : null, h('div',{class:'small muted num mbd'}, fmtDate(r.st))),
+      h('td',{class:'r num'}, h('strong',{}, C.fmtTime(r.t))), h('td',{class:'r num dk', style:'color:var(--muted)'}, kmh(sg.dist, r.t)), h('td',{class:'num small dk', style:'color:var(--muted)'}, fmtDate(r.st)), h('td',{class:'r num dk', style:'color:var(--muted)'}, String(doc ? doc.all.length : 1))));
     if (open && doc) for (const x of doc.all){ const stt = status(x);
-      body.append(h('tr',{class:'hist'}, h('td',{}), h('td',{}, fmtDT(x.st), x.hr ? ' · ' + x.hr + ' bpm' : ''), h('td',{class:'r num'}, C.fmtTime(x.t)), h('td',{class:'r num'}, kmh(sg.dist, x.t)), h('td',{}, stt ? h('span',{class:'tag '+stt[0]}, stt[1]) : ''),
-        h('td',{}, S.admin ? h('button',{class:'b o s', onclick:async e=>{ e.stopPropagation(); await safe(()=>setReview(x.key, x.rj ? null : 'no'), x.rj ? 'Tentativa reposta.' : 'Tentativa rejeitada.'); }}, x.rj ? 'Repor' : 'Rejeitar') : ''))); }
+      body.append(h('tr',{class:'hist'}, h('td',{}), h('td',{}, fmtDT(x.st), x.hr ? ' · ' + x.hr + ' bpm' : ''), h('td',{class:'r num'}, C.fmtTime(x.t), stt ? h('div',{class:'mbd'}, h('span',{class:'tag '+stt[0]}, stt[1])) : null), h('td',{class:'r num dk'}, kmh(sg.dist, x.t)), h('td',{class:'dk'}, stt ? h('span',{class:'tag '+stt[0]}, stt[1]) : ''),
+        h('td',{class:S.admin ? null : 'dk'}, S.admin ? h('button',{class:'b o s', onclick:async e=>{ e.stopPropagation(); await safe(()=>setReview(x.key, x.rj ? null : 'no'), x.rj ? 'Tentativa reposta.' : 'Tentativa rejeitada.'); }}, x.rj ? 'Repor' : 'Rejeitar') : ''))); }
   });
   const gLbl = S.fG === 'M' ? 'Masculino' : S.fG === 'F' ? 'Feminino' : 'Todos';
   out.push(h('div',{class:'tw'}, h('div',{class:'row mono', style:'justify-content:space-between;padding:12px 12px 0;font-size:.75rem;color:var(--muted);letter-spacing:.06em'}, h('span',{}, `TOP 10 · ${gLbl.toUpperCase()}${S.month !== 'all' ? ' · ' + monthLbl(S.month).toUpperCase() : ''}`), h('span',{}, `${list.length} ATLETA${list.length === 1 ? '' : 'S'}`)),
-    h('table',{}, h('thead',{}, h('tr',{}, h('th',{},'#'), h('th',{},'Atleta'), h('th',{class:'r'},'Tempo'), h('th',{class:'r'},'Pace'), h('th',{},'Data'), h('th',{class:'r'},'Tent.'))), body),
+    h('table',{class:'t10'}, h('thead',{}, h('tr',{}, h('th',{},'#'), h('th',{},'Atleta'), h('th',{class:'r'},'Tempo'), h('th',{class:'r dk'},'Pace'), h('th',{class:'dk'},'Data'), h('th',{class:'r dk'},'Tent.'))), body),
     list.length > 10 ? h('div',{style:'padding:10px 12px;border-top:1px solid var(--line)'}, h('button',{class:'b o s', onclick:()=>{ S.open['all'+sg.n] = !showAll; doRender(); }}, showAll ? 'Mostrar só o top 10' : `Ver todos os ${list.length} atletas`)) : null));
   const pend = all.filter(d => d.s === sg.n).flatMap(d => d.all.filter(x => x.fl && !x.ap && !x.rj));
   if (pend.length) out.push(h('p',{class:'small muted', style:'margin:0'}, `${pend.length} tentativa(s) neste caminho aguardam revisão da organização e não contam para já.`));
-  out.push(h('div',{class:'row'}, h('button',{class:'b t', onclick:()=>{ S.tab = 'sub'; doRender(); window.scrollTo(0,0); }}, 'Carregar a minha corrida'), h('span',{class:'small muted'}, 'Conta o melhor tempo de cada atleta. Toca numa linha para ver o histórico.')));
+  out.push(h('p',{class:'small muted', style:'margin:0'}, 'Conta o melhor tempo de cada atleta. Toca numa linha para ver o histórico.'), calcCard(sg), act);
   return out;
 }
 
@@ -1460,19 +1592,30 @@ function animSlot(){
   const sh = document.querySelector('.brand svg');
   return h('div',{class:'anim ph', 'aria-hidden':'true'}, sh ? sh.cloneNode(true) : null, h('span',{class:'lbl'}, 'Animação em breve'));
 }
+const EXPORTA = {
+  garmin:['Garmin', [['Abre connect.garmin.com no navegador', 'A app do telemóvel não exporta a atividade'], ['Entra na atividade', 'No menu Atividades, toca no nome dela'], ['Roda dentada, «Exportar original»', 'Fica um ficheiro ZIP. Não precisas de o abrir']]],
+  coros:['Coros', [['Abre a app da Coros', 'Entra na atividade que gravaste'], ['Três pontos, «Exportar dados»', 'No canto superior direito'], ['Escolhe FIT ou GPX', 'Guarda o ficheiro no telemóvel']]],
+  suunto:['Suunto', [['Abre a app da Suunto', 'Entra no treino que gravaste'], ['Toca nos três pontos', 'No canto superior direito'], ['Exporta em FIT ou GPX', 'O treino, não o percurso: o percurso não tem horas']]],
+  polar:['Polar', [['Abre flow.polar.com no navegador', 'E vai ao Diário'], ['Entra na sessão de treino', 'Toca em Exportar, em cima à direita'], ['Escolhe GPX ou FIT', 'Fica guardado nas transferências']]],
+  strava:['Strava', [['Abre strava.com no navegador', 'A app do Strava não exporta ficheiros'], ['Entra na tua atividade', 'Abre o menu dos três pontos'], ['«Exportar original» ou «Exportar GPX»', 'Qualquer um serve']]],
+  outra:['Outra app', [['Abre a atividade na app que usaste', 'Procura Partilhar ou Exportar'], ['Escolhe GPX, FIT ou TCX', 'Tem de ser a atividade gravada, com horas'], ['Guarda o ficheiro no telemóvel', 'Também o podes carregar num computador']]]};
+function exportSteps(k){ return h('div',{class:'fl'}, ...EXPORTA[k][1].map(([t, d], i) => h('div',{class:'flr'}, h('span',{class:'nb'}, String(i + 1)), h('span',{class:'f'}, h('strong',{}, t), h('small',{}, d))))); }
+function devicePick(){ // relógio ou telemóvel, e a marca
+  const dev = S.dev || 'rel', opts = dev === 'rel' ? ['garmin','coros','suunto','polar','outra'] : ['strava','outra'], cur = opts.includes(S.devK) ? S.devK : opts[0];
+  const b = (k, l, ic) => h('button',{'aria-pressed':String(dev === k), onclick:()=>{ S.dev = k; S.devK = null; doRender(); }}, navIcon(ic), l);
+  return {cur, el:h('div',{class:'stack', style:'gap:12px'}, h('div',{class:'devs', role:'group', 'aria-label':'Com que corres'}, b('rel', 'Relógio', 'M8 7h8v10H8z M9 7l1-4h4l1 4 M9 17l1 4h4l1-4'), b('tel', 'Telemóvel', 'M8 3h8v18H8z M11 18h2')),
+    h('div',{class:'chips2', role:'group', 'aria-label':'Marca'}, opts.map(k => h('button',{'aria-pressed':String(k === cur), onclick:()=>{ S.devK = k; doRender(); }}, EXPORTA[k][0]))))};
+}
 function viewComo(){
-  const P = [
-    ['Escolhe um caminho', 'Descarrega o GPX e leva-o no relógio.', NAVI.seg[1], ()=>goTab('seg')],
-    ['Grava a tua corrida', 'Relógio ou telemóvel, do início ao fim do caminho.', 'M12 21a8 8 0 1 0 0-16a8 8 0 0 0 0 16z M12 9v4l2.5 2 M10 2h4', null],
-    ['Descarrega o ficheiro', 'GPX ou FIT, do Garmin Connect, do Strava ou da app do relógio.', 'M12 4v12 M7 11l5 5 5-5 M4 20h16', null],
-    ['Entra na tua área e carrega', 'Nome e PIN, e o ficheiro faz o resto.', NAVI.sub[1], ()=>goTab('sub')],
-    ['Vê onde ficaste', 'Se fores o mais rápido, roubas o bordão e passas a ser o Guardião (ou a Guardiã) desse caminho.', NAVI.cls[1], ()=>goTab('cls')]];
-  return [h('section',{class:'hero', style:'gap:8px'}, h('h2',{class:'crest-title', style:'font-size:clamp(2.3rem,9vw,4rem)'}, 'Ganha o teu bordão.'), h('p',{class:'claim'}, 'Torna-te guardião.')),
-    animSlot(),
-    h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Em 5 passos'),
-      h('ol',{class:'steps'}, ...P.map(([t, d, ic, fn], i) => h('li',{}, h(fn ? 'button' : 'div',{class:'qa-b step' + (fn ? ' go' : ''), onclick:fn || null},
-        h('span',{class:'qa-i step-n'}, String(i + 1)), h('span',{class:'qa-t'}, h('strong',{}, t), h('small',{}, d)), fn ? h('span',{class:'step-ar', 'aria-hidden':'true'}, '→') : h('span',{class:'step-ic', 'aria-hidden':'true'}, navIcon(ic))))))),
-    h('div',{class:'row'}, h('button',{class:'b t', onclick:()=>goTab('sub')}, 'Carregar atividade'), h('button',{class:'b o', onclick:()=>{ goTab('reg'); setTimeout(openReg, 60); }}, 'Ler o Regulamento'))];
+  const D = devicePick(), aid = myAid(), st = (n, t, d, extra, g) => h('div',{class:'flr', style:'align-items:flex-start'}, h('span',{class:'nb' + (g ? ' g' : '')}, String(n)), h('div',{class:'f', style:'gap:8px'}, h('div',{class:'f'}, h('strong',{}, t), h('small',{}, d)), extra || null));
+  return [h('h2',{}, 'Com que corres?'), D.el,
+    h('section',{class:'card', style:'padding:6px 16px'},
+      st(1, 'Escolhe um caminho e corre', 'Grava do princípio ao fim, sem pausas. Podes levar o GPX do caminho no relógio.', h('div',{}, h('button',{class:'b o', onclick:()=>goTab('seg')}, 'Ver os caminhos'))),
+      st(2, 'Tira o ficheiro: ' + EXPORTA[D.cur][0], 'É assim que se faz:', exportSteps(D.cur)),
+      st(3, 'Carrega aqui', 'Descobrimos sozinhos por que caminhos passaste e em quanto tempo.', null),
+      st(4, 'Rouba o bordão', 'Se fores o mais rápido, o caminho passa a ser teu.', null, true)),
+    h('div',{class:'row'}, h('button',{class:'b t', style:'min-height:48px', onclick:()=>goTab(aid ? 'sub' : 'reg')}, aid ? 'Carregar atividade' : 'Inscrever-me'), h('button',{class:'b o', style:'min-height:48px', onclick:()=>{ goTab('reg'); setTimeout(openReg, 60); }}, 'Ler o Regulamento')),
+    h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Em imagens'), animSlot())];
 }
 /* ===== Perfil de altitude ===== */
 function segProfile(sg){
@@ -1563,32 +1706,13 @@ function nextChallenge(aid, g){
   if (ch) return Object.assign(ch, {why:'É o bordão que tens mais perto: estás a ' + gapTxt(ch.ss.me.t - ch.ss.lead.t) + '.'});
   return Object.assign(st[0], {why:'Guardas todos os bordões. Agora é defendê-los.'});
 }
-function challengeCard(nc, blind){
-  const s = nc.s, P = segProfile(s), lead = nc.ss.lead;
-  const kv = (l, v) => h('div',{}, h('span',{class:'lbl'}, l), h('strong',{class:'num'}, v));
-  return h('section',{class:'nc'},
-    h('div',{class:'nc-txt'}, h('span',{class:'nc-k'}, 'Próximo desafio'), h('h3',{class:'nc-t'}, s.nome),
-      h('span',{class:'mono small muted'}, [pad2(s.n), s.localidade, s.tipo, s.dif].filter(Boolean).join(' · ').toUpperCase()),
-      h('div',{class:'nc-kv'}, kv('Distância', km(s.dist)), kv('Desnível', (s.tipo === 'Descida' ? '−' : '+') + Math.round(s.desn||0) + ' m'), blind ? null : kv('Bordão', lead ? C.fmtTime(lead.t) : 'livre')),
-      blind ? null : h('p',{class:'small', style:'margin:0;color:var(--soft-text)'}, nc.why),
-      h('div',{class:'row'}, h('button',{class:'b t', onclick:()=>{ S.segSel = s.n; S.segOpen = true; S.segKeep = true; goTab('seg'); }}, 'Ver caminho'), h('button',{class:'b o', onclick:()=>downloadGpx(s)}, 'Descarregar GPX'))),
-    h('div',{class:'nc-art'}, mapSVG([{xy:segXY(s), cls:'sel', ends:true}], {w:400, h:250, label:'Traçado de ' + s.nome}),
-      P ? h('div',{class:'nc-prof'}, h('div',{class:'nc-ph'}, h('span',{class:'lbl'}, 'Perfil de altitude'), h('span',{class:'mono small muted'}, Math.round(Math.min(...P.e)) + ' → ' + Math.round(Math.max(...P.e)) + ' m')), sparkline(P, 56), h('div',{class:'nc-ph'}, h('span',{class:'mono small muted'}, '0'), h('span',{class:'mono small muted'}, km(s.dist)))) : null));
-}
-function quickActions(){
-  const c = cfg(), ct = String(c.contacto || '').trim();
-  const A = [['Caminhos', 'Mapa, altitude e GPX', NAVI.seg[1], ()=>goTab('seg')], ['Classificação', 'Pontos e bordões', NAVI.cls[1], ()=>goTab('cls')],
-    ['Regulamento', 'As regras do desafio', NAVI.lenda[1], ()=>{ goTab('reg'); setTimeout(openReg, 60); }],
-    ct ? ['Contactar a organização', ct, 'M4 6h16v12H4z M4 7l8 6 8-6', ()=>copyText(ct, 'Contacto copiado.')] : ['Como funciona', 'O desafio em 5 passos', NAVI.como[1], ()=>goTab('como')]];
-  return h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Ações rápidas'), h('div',{class:'qa'}, ...A.map(([t, s, ic, fn]) => h('button',{class:'qa-b', onclick:fn}, h('span',{class:'qa-i'}, navIcon(ic)), h('span',{class:'qa-t'}, h('strong',{}, t), h('small',{}, s))))));
-}
 function tile(l, v, sub, extra){ return h('div',{class:'tile'}, h('span',{class:'lbl'}, l), h('strong',{class:'tile-v num'}, v), sub ? h('span',{class:'small muted'}, sub) : null, extra || null); }
 /* ===== A minha área: cartões de resultados e histórico de carregamentos ===== */
 function myStanding(aid, g, blind){
   const N = S.segs.length, mine = [], reach = [];
   for (const sg of S.segs){ const ss = segStand(sg.n, aid, g); if (!ss.me) continue;
     if (ss.i === 0){ const nx = ss.L[1]; mine.push({sg, t:ss.me.t, rival:nx ? athName(athById(nx.a)).split(' ')[0] : null, margin:nx ? nx.t - ss.me.t : null}); }
-    else reach.push({sg, gap:ss.me.t - ss.lead.t, pct:(ss.me.t - ss.lead.t) / ss.lead.t, lead:athName(athById(ss.lead.a)).split(' ')[0], pos:ss.i + 1}); }
+    else reach.push({sg, la:athById(ss.lead.a), gap:ss.me.t - ss.lead.t, pct:(ss.me.t - ss.lead.t) / ss.lead.t, lead:athName(athById(ss.lead.a)).split(' ')[0], pos:ss.i + 1}); }
   mine.sort((x, y) => (x.margin == null ? 1e9 : x.margin) - (y.margin == null ? 1e9 : y.margin));
   reach.sort((x, y) => x.pct - y.pct);
   return {N, mine, reach};
@@ -1600,25 +1724,62 @@ function nextMilestone(done, N){
   if (done >= half) return `faltam ${all - done} para o Mestre dos ${N} (+${c.allBonus != null ? c.allBonus : 75})`;
   return `faltam ${half - done} para o meio caminho (+${c.halfBonus != null ? c.halfBonus : 25})`;
 }
-function resultCards(aid, st, blind){
-  const out = [], g = st.g, S2 = myStanding(aid, g, blind), done = new Set(effList().filter(d => d.a === aid && d.h.length).map(d => d.s));
+function mission(aid, g, blind){ // a corrida que mais compensa a seguir
+  const near = blind ? null : myStanding(aid, g).reach.find(x => x.pct < .15);
+  if (near) return {s:near.sg, txt:`Estás a ${gapTxt(near.gap)} ${doN(near.la)}. Roubar o bordão vale ${cfg().stealSeason} pontos.`};
+  const nc = nextChallenge(aid, g); return nc && {s:nc.s, txt:blind ? km(nc.s.dist) + ', ' + Math.round(nc.s.desn||0) + ' m ' + (nc.s.tipo === 'Descida' ? 'a descer' : 'a subir') + '.' : nc.why};
+}
+function resumo(a, aid, blind){
+  const st = myStats(aid), g = st.g, F = g === 'F', N = S.segs.length, R = myStanding(aid, g), done = new Set(effList().filter(d => d.a === aid && d.h.length).map(d => d.s)), out = [];
+  const title = !blind && st.r.wins ? (F ? 'Guardiã' : 'Guardião') + ' de ' + plural(st.r.wins, 'caminho', 'caminhos') : F ? 'Aspirante a Guardiã' : 'Aspirante a Guardião';
+  out.push(h('div',{class:'row', style:'flex-wrap:nowrap;gap:12px'}, avatar(a), h('div',{class:'stack', style:'gap:0;min-width:0'}, h('strong',{style:'font-size:1.1rem'}, 'Olá, ' + nm1(a)), h('span',{class:'small muted'}, [title, a.esc ? escName(a.esc, a.g) : ''].filter(Boolean).join(' · ')))));
+  const m = mission(aid, g, blind);
+  if (m) out.push(photo(m.s, 210, [h('span',{class:'tag2 g'}, 'A tua próxima missão'), h('span',{class:'pht-t'}, m.s.nome), h('span',{class:'pht-s'}, m.txt)], ()=>openSeg(m.s.n)));
+  const k = (v, l) => h('div',{}, h('div',{class:'dsp num'}, v), h('small',{}, l));
+  out.push(h('div',{class:'st4'}, k(blind ? '—' : String(st.r.total||0), 'pontos'), k(blind || !st.pos ? '—' : st.pos + '.º', st.pos && !blind ? 'de ' + st.of : 'lugar'), k(blind ? '—' : String(st.r.wins||0), st.r.wins === 1 ? 'bordão' : 'bordões'), k(done.size + '/' + N, 'caminhos')));
+  if (N){ const mineSet = new Set(blind ? [] : R.mine.map(x => x.sg.n)), d2 = [...done].filter(n => !mineSet.has(n)).length;
+    out.push(h('section',{class:'stack', style:'gap:10px'}, h('div',{class:'sec-h'}, h('h3',{}, 'Mapa de conquistas'), h('span',{class:'small muted', style:'text-align:right'}, nextMilestone(done.size, N))),
+      h('div',{class:'cmap cm10'}, S.segs.map(sg => h('button',{class:mineSet.has(sg.n) ? 'g' : done.has(sg.n) ? 'd' : '', 'aria-label':'Caminho ' + sg.n + ', ' + sg.nome + (mineSet.has(sg.n) ? ', guardas' : done.has(sg.n) ? ', concluído' : ', por fazer'), onclick:()=>openSeg(sg.n)}, pad2(sg.n)))),
+      h('div',{class:'cmap-k'}, blind ? null : h('span',{}, h('i',{class:'g'}), mineSet.size + (F ? ' guardas' : ' guardas')), h('span',{}, h('i',{class:'d'}), plural(d2, 'concluído', 'concluídos')), h('span',{}, h('i',{}), (N - done.size) + ' por fazer')))); }
   if (!blind){
-    if (S2.mine.length) out.push(h('section',{class:'stack', style:'gap:10px'}, h('div',{class:'row', style:'justify-content:space-between'}, h('h3',{}, 'As tuas guardas'), h('span',{class:'lbl'}, S2.mine.length + (S2.mine.length === 1 ? ' bordão' : ' bordões'))),
-      h('div',{class:'rv'}, S2.mine.map(m => h('button',{class:'rv-r', onclick:()=>{ S.segSel = m.sg.n; S.segOpen = true; S.segKeep = true; goTab('seg'); }}, h('span',{class:'srow-n num'}, pad2(m.sg.n)),
-        h('span',{}, h('strong',{}, m.sg.nome), h('small',{}, m.rival ? (m.margin < 10 ? 'Em risco: ' : '') + m.rival + ' está a ' + gapTxt(m.margin) + ' de ti' : 'Ninguém te ameaça por agora')), h('span',{class:'num'}, C.fmtTime(m.t)))))));
-    const near = S2.reach.slice(0, 3);
-    if (near.length) out.push(h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Ao teu alcance'), h('div',{class:'rv'}, near.map(m => h('button',{class:'rv-r', onclick:()=>{ S.segSel = m.sg.n; S.segOpen = true; S.segKeep = true; goTab('seg'); }}, h('span',{class:'srow-n num'}, pad2(m.sg.n)),
-      h('span',{}, h('strong',{}, m.sg.nome), h('small',{}, `${m.pos}.º · a ${gapTxt(m.gap)} de ${m.lead}`)), h('span',{class:'tag'}, '−' + gapTxt(m.gap)))))));
-  }
-  if (S2.N){ const mineSet = new Set(S2.mine.map(m => m.sg.n));
-    out.push(h('section',{class:'stack', style:'gap:10px'}, h('div',{class:'row', style:'justify-content:space-between'}, h('h3',{}, 'Mapa de conquistas'), h('span',{class:'lbl'}, done.size + ' de ' + S2.N)),
-      h('div',{class:'cmap'}, S.segs.map(sg => h('button',{class:(!blind && mineSet.has(sg.n) ? 'g' : done.has(sg.n) ? 'd' : ''), 'aria-label':'Caminho ' + sg.n + (done.has(sg.n) ? ', concluído' : ', por fazer'), onclick:()=>{ S.segSel = sg.n; S.segOpen = true; S.segKeep = true; goTab('seg'); }}, pad2(sg.n)))),
-      h('div',{class:'cmap-k'}, blind ? null : h('span',{}, h('i',{class:'g'}), 'Guardas'), h('span',{}, h('i',{class:'d'}), 'Concluído'), h('span',{}, h('i',{}), 'Por fazer'))));
+    const row = (x, sub, e) => h('button',{class:'flr', onclick:()=>openSeg(x.sg.n)}, h('span',{class:'nb' + (x.t != null ? ' g' : '')}, pad2(x.sg.n)), h('span',{class:'f'}, h('strong',{}, x.sg.nome), h('small',{}, sub)), e);
+    const risk = R.mine.filter(x => x.rival).slice(0, 3), near = R.reach.slice(0, 3);
+    if (risk.length) out.push(h('section',{class:'stack', style:'gap:4px'}, h('div',{class:'sec-h'}, h('h3',{}, 'A defender'), R.mine.length > risk.length ? h('button',{class:'linkb', onclick:()=>{ S.tmF = 'meu'; SEC.eu = 'tem'; doRender(); window.scrollTo(0, 0); }}, 'Ver as ' + R.mine.length + ' guardas') : null), h('div',{class:'fl'}, risk.map(x => row(x, x.rival + ' está logo atrás', h('strong',{class:'num ' + (x.margin < 30 ? 'am' : '')}, gapTxt(x.margin)))))));
+    if (near.length) out.push(h('section',{class:'stack', style:'gap:4px'}, h('h3',{}, 'Ao teu alcance'), h('div',{class:'fl'}, near.map(x => row(x, 'Guarda: ' + x.lead + '. Estás em ' + x.pos + '.º', h('strong',{class:'num g'}, gapTxt(x.gap)))))));
   }
   return out;
 }
+/* ===== Os meus tempos: tudo num separador ===== */
+function miniLine(A, big){ // tempos por tentativa, do mais antigo para o mais recente (mais baixo = mais rápido)
+  const W = big ? 300 : 58, H = big ? 84 : 26, p = big ? 8 : 3, lo = Math.min(...A), hi = Math.max(...A), sp = Math.max(hi - lo, 1), X = i => p + i / Math.max(1, A.length - 1) * (W - 2 * p), Y = t => H - p - (t - lo) / sp * (H - 2 * p);
+  const s0 = sv('svg',{viewBox:`0 0 ${W} ${H}`, class:big ? 'trn' : 'mspk', 'aria-hidden':'true'}, sv('path',{d:A.map((t, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(t).toFixed(1)).join('')}));
+  A.forEach((t, i) => { if (big || i === A.length - 1) s0.append(sv('circle',{cx:X(i).toFixed(1), cy:Y(t).toFixed(1), r:big ? 5 : 3, fill:t === lo ? 'var(--terra)' : 'var(--track)'})); }); return s0;
+}
+function timesView(aid, blind){
+  const g = gOf(athById(aid)), EL = effList(), L = EL.filter(d => d.a === aid).map(d => { const val = d.all.filter(x => !x.rj && !x.out && (!x.fl || x.ap)).sort((x, y) => x.st - y.st), best = val.slice().sort((x, y) => x.t - y.t)[0], ss = segStand(d.s, aid, g, EL), nx = ss.i === 0 ? ss.L[1] : null;
+    return {d, sg:segByN(d.s), val, best, ss, lead:!blind && best && ss.i === 0, gap:!blind && ss.i > 0 ? ss.me.t - ss.lead.t : null, marg:nx ? nx.t - ss.me.t : null, last:Math.max(...d.all.map(x => x.st))}; });
+  const extra = [plusBox('tmEvo', 'Pontos por mês', evolution(aid, null, blind)), plusBox('tmHis', 'Histórico de carregamentos', uploadHistory(aid))];
+  if (!L.length) return [h('div',{class:'card empty'}, 'Ainda sem tempos. Corre um caminho e carrega a atividade.')];
+  const near = x => x.gap != null && x.gap / x.ss.lead.t < .15, FS = [['','Todos', L.length], ...(blind ? [] : [['meu','Guardo', L.filter(x => x.lead).length], ['perto','Ao alcance', L.filter(near).length]])];
+  const f = FS.some(x => x[0] === S.tmF) ? S.tmF : '', ORDS = [...(blind ? [] : [['risco','Mais ameaçados']]), ['rec','Mais recentes'], ['n','Número do caminho']], o = ORDS.some(x => x[0] === S.tmO) ? S.tmO : ORDS[0][0];
+  const big = 1e9, key = {risco:x => x.lead ? (x.marg == null ? big - 1 : x.marg) : x.gap != null ? big + x.gap / x.ss.lead.t : 2 * big, rec:x => -x.last, n:x => x.d.s}[o];
+  const rows = L.filter(x => !f || (f === 'meu' ? x.lead : near(x))).sort((p, q) => key(p) - key(q) || p.d.s - q.d.s);
+  const list = h('div',{class:'fl'}, rows.map(x => { const k = 'tm' + x.d.s, open = !!S.open[k];
+    const sub = !x.best ? 'Em revisão' : x.lead ? (x.marg != null ? 'Guardas, com ' + gapTxt(x.marg) + ' de avanço' : 'Guardas, sem rivais') : x.gap != null ? (x.ss.i + 1) + '.º, a ' + gapTxt(x.gap) + ' ' + doN(athById(x.ss.lead.a)) : plural(x.d.all.length, 'tentativa', 'tentativas');
+    const T = x.val.map(y => y.t);
+    return h('div',{style:'border-bottom:1px solid var(--line)'}, h('button',{class:'flr', style:'border-bottom:0', 'aria-expanded':String(open), onclick:()=>{ S.open[k] = !open; doRender(); }}, h('span',{class:'nb' + (x.lead ? ' g' : '')}, pad2(x.d.s)), h('span',{class:'f'}, h('strong',{}, x.sg ? x.sg.nome : 'Caminho ' + x.d.s), h('small',{}, sub)), T.length > 1 && !open ? miniLine(T) : null, h('strong',{class:'num'}, x.best ? C.fmtTime(x.best.t) : '—')),
+      open ? h('div',{class:'card stack', style:'gap:8px;margin-bottom:12px'}, T.length > 1 ? miniLine(T, true) : null,
+        h('div',{class:'fl'}, x.d.all.slice().sort((p, q) => q.st - p.st).map(y => { const stt = status(y), i = x.val.indexOf(y), pv = i > 0 ? x.val[i - 1] : null, df = pv ? y.t - pv.t : 0;
+          return h('div',{class:'flr', style:'min-height:50px'}, h('span',{class:'f'}, h('strong',{class:'num'}, C.fmtTime(y.t) + (y === x.best && T.length > 1 ? ', o melhor' : '')), h('small',{}, fmtDT(y.st))), stt ? h('span',{class:'tag2 ' + (stt[0] === 'ok' ? 's' : 'w')}, stt[1]) : pv ? h('span',{class:'num small ' + (df < 0 ? 'g' : 'muted')}, (df < 0 ? '−' : '+') + gapTxt(Math.abs(df))) : null,
+            y.src === 'u:' + S.uid ? h('button',{class:'b o s', style:'min-height:40px', onclick:()=>{ if (confirm('Apagar esta tentativa de ' + C.fmtTime(y.t) + '?')) safe(()=>deleteAttempt(y.src, String(x.d.s), y.st), 'Tentativa apagada.'); }}, 'Apagar') : null); })),
+        h('div',{}, h('button',{class:'b o', onclick:()=>openSeg(x.d.s)}, 'Ver o caminho'))) : null); }));
+  return [h('div',{class:'chips2', role:'group', 'aria-label':'Filtrar'}, FS.map(([v, l, n]) => h('button',{'aria-pressed':String(f === v), onclick:()=>{ S.tmF = v; doRender(); }}, l + ' ' + n))),
+    h('label',{class:'row small', style:'justify-content:space-between;flex-wrap:nowrap'}, h('span',{class:'muted'}, plural(rows.length, 'caminho', 'caminhos')), h('select',{'aria-label':'Ordenar por', onchange:e=>{ S.tmO = e.target.value; doRender(); }}, ORDS.map(([v, l]) => h('option',{value:v, selected:v === o}, l)))),
+    rows.length ? list : h('div',{class:'card empty'}, 'Nenhum caminho aqui por agora.'), ...extra];
+}
 function evolution(aid, st, blind){
-  const wrap = h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Evolução'));
+  const wrap = h('section',{class:'stack', style:'gap:10px'});
+  if (blind) return h('p',{class:'small muted', style:'margin:0'}, 'Escondido durante a Quinzena Cega.');
   const MN = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
   const mine = effList().filter(d => d.a === aid);
   const months = [...new Set(mine.flatMap(d => d.h.map(x => monthOf(x.st))))].sort().slice(-12);
@@ -1629,24 +1790,7 @@ function evolution(aid, st, blind){
       h('div',{class:'evo-b', role:'img', 'aria-label':'Pontos por mês: ' + months.map((m, i) => MN[+m.slice(5) - 1] + ' ' + vals[i]).join(', ')}, vals.map(v => h('div',{}, h('span',{class:'v'}, String(v)), h('i',{style:`height:${Math.max(3, Math.round(v / mx * 84))}px`})))),
       h('div',{class:'evo-x'}, months.map(m => h('span',{}, MN[+m.slice(5) - 1]))), h('p',{class:'small muted', style:'margin:0'}, 'Pódio, check-ins e roubos de cada mês. Dias de Ataque e bónus contam só no total da época.')));
   }
-  const withTwo = mine.filter(d => d.h.length >= 2).sort((a, b) => a.s - b.s);
-  if (S.evoSeg == null || !mine.some(d => d.s === S.evoSeg)) S.evoSeg = (withTwo[0] || mine.sort((a, b) => a.s - b.s)[0]).s;
-  const d = mine.find(x => x.s === S.evoSeg), pts = d.h.slice().sort((a, b) => a.st - b.st), sg = segByN(d.s);
-  const sel = h('select',{'aria-label':'Caminho', onchange:e=>{ S.evoSeg = +e.target.value; doRender(); }}, mine.slice().sort((a, b) => a.s - b.s).map(x => h('option',{value:x.s, selected:x.s === S.evoSeg}, pad2(x.s) + ' · ' + ((segByN(x.s) || {}).nome || 'Caminho') + ' (' + x.h.length + ')')));
-  const card = h('div',{class:'card stack', style:'gap:10px'}, h('div',{class:'row', style:'justify-content:space-between'}, h('span',{class:'lbl'}, 'Tempo ao longo do tempo'), sel));
-  if (pts.length < 2){ card.append(h('p',{class:'small muted', style:'margin:0'}, 'Precisas de pelo menos 2 tentativas neste caminho para ver a evolução.')); }
-  else {
-    const W = 300, H = 110, t0 = pts[0].st, t1 = pts[pts.length - 1].st || t0 + 1, lo = Math.min(...pts.map(x => x.t)), hi = Math.max(...pts.map(x => x.t)), sp = Math.max(hi - lo, 1);
-    const X = x => 8 + (t1 === t0 ? 0.5 : (x - t0) / (t1 - t0)) * (W - 16), Y = t => 10 + (t - lo) / sp * (H - 24);
-    const line = pts.map((x, i) => (i ? 'L' : 'M') + X(x.st).toFixed(1) + ' ' + Y(x.t).toFixed(1)).join('');
-    let run = Infinity; const rec = pts.map(x => { const r = x.t < run; if (r) run = x.t; return r; });
-    const best = Math.min(...pts.map(x => x.t)), first = pts[0].t, last = pts[pts.length - 1].t;
-    card.append(sv('svg',{viewBox:`0 0 ${W} ${H}`, class:'evo-t', preserveAspectRatio:'none', role:'img', 'aria-label':'Tempos por tentativa'}, sv('path',{d:line, class:'ev-line'}), ...pts.map((x, i) => sv('circle',{cx:X(x.st).toFixed(1), cy:Y(x.t).toFixed(1), r:rec[i] ? 4.5 : 3, style:`fill:${rec[i] ? 'var(--terra)' : 'var(--line2)'};stroke:var(--bg);stroke-width:1.5`}))),
-      h('div',{class:'row small', style:'justify-content:space-between'}, h('span',{class:'muted'}, fmtDate(pts[0].st)), h('span',{class:'muted'}, fmtDate(pts[pts.length - 1].st))),
-      h('div',{class:'kv'}, h('div',{}, h('span',{class:'lbl'}, 'Primeira'), h('strong',{class:'num'}, C.fmtTime(first))), h('div',{}, h('span',{class:'lbl'}, 'Melhor'), h('strong',{class:'num'}, C.fmtTime(best))), h('div',{}, h('span',{class:'lbl'}, 'Desde a primeira'), h('strong',{class:'num', style:'color:' + (best < first ? 'var(--terra-txt)' : 'var(--ink)')}, best < first ? '−' + gapTxt(first - best) : '—'))),
-      h('p',{class:'small muted', style:'margin:0'}, 'Cada ponto é uma tentativa; os pontos a verde foram melhores do que todas as anteriores.'));
-  }
-  wrap.append(card); return wrap;
+  return wrap;
 }
 function uploadHistory(aid){
   const L = effList().filter(d => d.a === aid), groups = {};
@@ -1654,7 +1798,7 @@ function uploadHistory(aid){
   const GA = Object.values(groups).sort((a, b) => b.up - a.up), MN = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   const mths = [...new Set(GA.map(g => monthOf(g.up)))]; if (S.upMonth && !mths.includes(S.upMonth)) S.upMonth = null;
   const G = S.upMonth ? GA.filter(g => monthOf(g.up) === S.upMonth) : GA;
-  const wrap = h('section',{class:'stack', style:'gap:10px'}, h('div',{class:'row', style:'justify-content:space-between'}, h('h3',{}, 'Histórico de carregamentos'), GA.length > 1 && mths.length > 1 ? h('select',{'aria-label':'Mês', onchange:e=>{ S.upMonth = e.target.value || null; doRender(); }}, h('option',{value:''}, 'Todos os meses'), ...mths.map(m => h('option',{value:m, selected:S.upMonth === m}, MN[+m.slice(5) - 1] + ' ' + m.slice(0, 4)))) : (G.length ? h('span',{class:'lbl'}, G.length + (G.length === 1 ? ' carregamento' : ' carregamentos')) : null)));
+  const wrap = h('section',{class:'stack', style:'gap:10px'}, h('div',{class:'row', style:'justify-content:space-between'}, h('span'), GA.length > 1 && mths.length > 1 ? h('select',{'aria-label':'Mês', onchange:e=>{ S.upMonth = e.target.value || null; doRender(); }}, h('option',{value:''}, 'Todos os meses'), ...mths.map(m => h('option',{value:m, selected:S.upMonth === m}, MN[+m.slice(5) - 1] + ' ' + m.slice(0, 4)))) : (G.length ? h('span',{class:'lbl'}, G.length + (G.length === 1 ? ' carregamento' : ' carregamentos')) : null)));
   if (!G.length){ wrap.append(h('div',{class:'card empty'}, 'Ainda não carregaste nenhuma atividade.')); return wrap; }
   const show = S.open.upAll ? G : G.slice(0, 6);
   wrap.append(...show.map(g => { const k = 'up' + g.key, open = !!S.open[k], best = g.items.length;
@@ -1762,7 +1906,7 @@ function segRun(sg){
   svg.append(run);
   return box;
 }
-const ATV_PAGE = 5;
+const ATV_PAGE = 12;
 const EMO = [['🥴','É preciso puxar mais!'], ['👍','Bom esforço!'], ['💪','Que máquina!']];
 const rIdx = r => Array.isArray(r.r) ? r.r : (r.n ? [1] : []);
 /* reações: uma coleção "reacts", um documento por pessoa (id = o seu membro) → {t:{<atividade>:{a,s,n,d,at}}, seen}.
@@ -1801,17 +1945,16 @@ async function markSeen(){
   try { await S.db.doc('reacts/' + S.uid).set(doc); } catch(e){ console.error(e); }
 }
 function openNotifsPage(){
-  const id = !unreadN() && msgUnread() ? 'msgs' : 'notifs';
-  S.nSnap = myRx().seen || 0; S.mSnap = Math.max(myRp().seen || 0, msgSince()); S.open.notifs = true; const onlyMsgs = !unreadN() && (msgUnread() || dmUnread()); SEC.eu = onlyMsgs ? 'cx' : 'not'; if (onlyMsgs) S.open.cxorg = true; markSeen(); markMsgSeen(); goTab('eu');
-  setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+  const only = !unreadN() && (msgUnread() || dmUnread()); S.nSnap = myRx().seen || 0; S.cxChat = null; S.cxNew = false; SEC.eu = only ? 'cx' : 'not'; goTab('eu');
 }
+/* abre uma conversa em ecrã inteiro: 'org' ou o membro do outro atleta */
+function openChat(k){ S.cxChat = k; S.cxNew = false; S.cxQ = ''; SEC.eu = 'cx'; S.bellOpen = false; goTab('eu'); requestAnimationFrame(() => window.scrollTo(0, document.documentElement.scrollHeight)); }
 /* ===== drop-down do sino: mensagens e atividade juntas, com separadores ===== */
 function bellItems(){
   const out = [], T = myThread(), lm = T[T.length - 1];
-  const toMsgs = fn => { SEC.eu = 'cx'; fn(); S.bellOpen = false; goTab('eu'); };
-  if (lm) out.push({k:'m', who:'Organização', ini:'G', txt:(lm.k === 'me' ? 'Tu: ' : '') + lm.b, at:lm.at, u:msgUnread() > 0, go:() => toMsgs(() => { S.open.cxorg = true; markMsgSeen(); })});
+  if (lm) out.push({k:'m', who:'Organização', ini:'G', txt:(lm.k === 'me' ? 'Tu: ' : '') + lm.b, at:lm.at, u:msgUnread() > 0, go:() => openChat('org')});
   for (const p of dmPeerIds()){ const L = dmMsgs(p), l = L[L.length - 1], a = peerOf(p); if (!l) continue;
-    out.push({k:'m', who:a ? athName(a) : 'Atleta', ath:a, txt:(l.k === 'me' ? 'Tu: ' : '') + l.b, at:l.at, u:dmUnreadP(p) > 0, go:() => toMsgs(() => { S.open['cx:' + p] = true; markDmSeen(p); })}); }
+    out.push({k:'m', who:a ? athName(a) : 'Atleta', ath:a, txt:(l.k === 'me' ? 'Tu: ' : '') + l.b, at:l.at, u:dmUnreadP(p) > 0, go:() => openChat(p)}); }
   const seen = myRx().seen || 0;
   for (const n of myNotifs().slice(0, 15)) out.push({k:'n', ath:n.who, nodes:notifText(n), at:n.at, u:n.at > seen, go:() => { markSeen(); S.bellOpen = false; const s0 = n.s[0]; if (s0){ S.segSel = s0; S.segOpen = true; S.segKeep = true; goTab('seg'); } else { SEC.eu = 'not'; goTab('eu'); } }});
   return out.sort((x, y) => y.at - x.at);
@@ -1837,7 +1980,7 @@ function bellRender(){
     h('div',{class:'bpn', style:'top:' + (R.top + 8) + 'px;left:' + left + 'px;width:' + w + 'px'},
       h('div',{class:'btabs', role:'tablist'}, tab('all', 'Tudo', nM + nN), tab('m', 'Mensagens', nM), tab('n', 'Atividade', nN)),
       h('div',{class:'blist'}, ...(list.length ? list.map(row) : [h('p',{class:'muted', style:'margin:0;padding:22px;text-align:center'}, 'Sem novidades por agora.')])),
-      h('div',{class:'bft'}, h('button',{onclick:()=>{ markSeen(); markMsgSeen(); dmPeerIds().forEach(markDmSeen); setTimeout(bellRender, 120); }}, 'Marcar tudo como lido'), h('button',{onclick:()=>{ S.bellOpen = false; bellRender(); openNotifsPage(); }}, 'Abrir tudo →'))));
+      h('div',{class:'bft'}, h('button',{onclick:()=>{ markSeen(); markMsgSeen(); markAllDm(); setTimeout(doRender, 120); }}, 'Marcar tudo como lido'), h('button',{onclick:()=>{ S.bellOpen = false; bellRender(); openNotifsPage(); }}, 'Abrir tudo →'))));
   document.body.append(panel);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.bellOpen){ S.bellOpen = false; bellRender(); } });
@@ -1890,32 +2033,40 @@ function pushCard(){
   const st = S.push, busy = !!S.pushBusy;
   const box = h('section',{class:'card stack', style:'gap:10px'});
   box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;gap:10px'},
-    h('div',{class:'row', style:'gap:10px'}, h('span',{class:'qa-i'}, navIcon(ICON_BELL)), h('div',{class:'stack', style:'gap:0'}, h('h3',{style:'margin:0'}, 'Notificações no telemóvel'), h('span',{class:'small muted'}, st === 'on' ? 'Ligados neste aparelho' : 'Sabe logo quando te roubam o bordão'))),
+    h('div',{class:'row', style:'gap:10px'}, h('span',{class:'qa-i'}, navIcon(ICON_BELL)), h('div',{class:'stack', style:'gap:0'}, h('h3',{style:'margin:0'}, 'Notificações no telemóvel'), h('span',{class:'small muted'}, st === 'on' ? 'Ligadas neste aparelho' : 'Sabe logo quando te roubam o bordão'))),
     st === 'on' ? h('button',{class:'b o s', disabled:busy, onclick:pushOff}, 'Desligar') : st === 'off' ? h('button',{class:'b t s', disabled:busy, onclick:pushOn}, busy ? 'A ligar…' : 'Ligar notificações') : null));
   if (st === 'off' || st === 'on') box.append(h('ul',{class:'small muted', style:'margin:0;padding-left:18px'}, ...['Quando te roubam um bordão', 'Quando perdes a liderança do mês num caminho', 'Quando fecha o mês e ficas no pódio', 'Mensagens da organização', 'Comentários nas tuas atividades'].map(t => h('li',{}, t))));
-  else if (st === 'denied') box.append(h('p',{class:'small muted', style:'margin:0'}, 'As notificações estão bloqueadas neste aparelho. Para os ligar, permite as notificações deste site nas definições do navegador e volta aqui.'));
+  else if (st === 'denied') box.append(h('p',{class:'small muted', style:'margin:0'}, 'As notificações estão bloqueadas neste aparelho. Para as ligar, permite as notificações deste site nas definições do navegador e volta aqui.'));
   else if (st === 'na') box.append(h('p',{class:'small muted', style:'margin:0'}, IS_IOS && !IS_APP
     ? 'No iPhone, as notificações só funcionam com a app no ecrã principal: no Safari toca em Partilhar → Adicionar ao ecrã principal, abre a app a partir desse ícone, entra com o teu nome e PIN e volta aqui.'
     : 'Este navegador não recebe notificações. Experimenta o Chrome no Android ou a app no ecrã principal do iPhone.'));
   return box;
 }
-function notifCard(){
-  const L = myNotifs(), seen = S.nSnap != null ? S.nSnap : (myRx().seen || 0), N = S.nN || 8, unread = L.filter(n => n.at > seen).length;
-  const box = h('section',{class:'card stack', id:'notifs', style:'gap:10px'});
-  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center'}, h('div',{class:'row', style:'gap:10px'}, h('span',{class:'qa-i'}, navIcon(ICON_BELL)), h('div',{class:'stack', style:'gap:0'}, h('h3',{style:'margin:0'}, 'Notificações'), h('span',{class:'small muted'}, L.length ? plural(L.length, 'notificação', 'notificações') + ' nas tuas atividades' : 'Reações e comentários nas tuas atividades'))), unread ? h('span',{class:'tag ok'}, unread + (unread === 1 ? ' nova' : ' novas')) : null));
-  if (!L.length){ box.append(h('p',{class:'muted', style:'margin:0'}, 'Ainda sem notificações. Quando alguém reagir, comentar ou aceitar o desafio nas tuas atividades, aparece aqui.')); return box; }
-  box.append(h('div',{class:'nlist'}, ...L.slice(0, N).map(n => h('button',{class:'nitem' + (n.at > seen ? ' new' : ''), onclick:()=>{ const s0 = n.s[0]; if (s0){ S.segSel = s0; S.segOpen = true; S.segKeep = true; goTab('seg'); } }}, n.who ? avatar(n.who, 'sm') : avatar(null, 'sm'), h('span',{class:'nt'}, h('span',{class:'nt-t'}, ...notifText(n)), h('small',{class:'small muted'}, agoTxt(n.at))), n.at > seen ? h('i',{class:'ndot', 'aria-label':'nova'}) : null))));
-  if (L.length > N) box.append(h('button',{class:'b o s', style:'justify-self:start', onclick:()=>{ S.nN = N + 8; doRender(); }}, 'Ver mais (' + (L.length - N) + ')'));
-  return box;
+function notifView(){
+  const L = myNotifs(), seen = S.nSnap != null ? S.nSnap : (S.nSnap = myRx().seen || 0), N = S.nN || 8, out = [], G = new Map();
+  if (L.length && L[0].at > (myRx().seen || 0) && !document.hidden){ clearTimeout(S.nTimer); S.nTimer = setTimeout(() => { if (S.tab === 'eu' && SEC.eu === 'not') markSeen().then(render); }, 2500); }
+  for (const n of L){ if (!G.has(n.k)) G.set(n.k, []); G.get(n.k).push(n); }
+  if (S.push == null){ S.push = '?'; pushCheck(); }
+  if (S.push === 'off') out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:10px 14px'}, h('span',{class:'g'}, (()=>{ const s0 = navIcon(ICON_BELL); s0.setAttribute('class', 'sig'); return s0; })()), h('span',{class:'small', style:'flex:1'}, 'Recebe isto no telemóvel'), h('button',{class:'b t', disabled:!!S.pushBusy, onclick:pushOn}, S.pushBusy ? 'A ligar…' : 'Ligar')));
+  if (!G.size){ out.push(h('div',{class:'card empty'}, 'Ainda sem notificações. Quando alguém reagir, comentar ou for buscar um bordão teu, aparece aqui.')); return out; }
+  const lista = P => { const u = [...new Set(P)]; return u.length < 2 ? u[0] : u.length === 2 ? u.join(' e ') : u[0] + ', ' + u[1] + ' e mais ' + (u.length - 2); };
+  out.push(h('div',{class:'stack', style:'gap:10px'}, ...[...G.values()].slice(0, N).map(A => {
+    const s0 = (A.find(n => n.s.length) || {s:[]}).s[0], sg = s0 && segByN(s0), novo = A.some(n => n.at > seen), re = A.filter(n => n.r.length), cs = A.filter(n => n.c != null).sort((p, q) => p.at - q.at), des = A.filter(n => n.d), em = [...new Set(re.flatMap(n => n.r))].sort();
+    return h('button',{class:'card stack', style:'gap:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%' + (novo ? ';border-color:var(--terra)' : ''), onclick:()=>{ if (s0) openSeg(s0); }},
+      h('span',{class:'row', style:'flex-wrap:nowrap;gap:12px'}, h('span',{class:'nb' + (novo ? ' g' : '')}, s0 ? pad2(s0) : '?'), h('span',{class:'stack', style:'gap:0;flex:1'}, h('strong',{}, sg ? sg.nome : 'Uma corrida tua'), h('small',{class:'small muted'}, (re.length ? lista(re.map(n => nm1(n.who))) + (new Set(re.map(n => n.uid)).size > 1 ? ' reagiram' : ' reagiu') + ', ' : '') + agoTxt(A[0].at))), em.length ? h('span',{'aria-hidden':'true'}, em.map(i => EMO[i][0]).join(' ')) : null, novo ? h('i',{class:'ndot', 'aria-label':'nova'}) : null),
+      ...cs.slice(-2).map(n => h('span',{}, h('strong',{}, nm1(n.who) + ': '), '«' + (n.c.length > 110 ? n.c.slice(0, 109) + '…' : n.c) + '»')), cs.length > 2 ? h('small',{class:'small muted'}, 'e mais ' + plural(cs.length - 2, 'comentário', 'comentários')) : null,
+      des.length ? h('span',{class:'am', style:'display:flex;gap:8px;align-items:center;font-weight:700'}, (()=>{ const s1 = navIcon(ICON_FLAG); s1.setAttribute('class', 'sig'); s1.style.cssText = 'width:18px;height:18px'; return s1; })(), lista(des.map(n => nm1(n.who))) + (new Set(des.map(n => n.uid)).size > 1 ? ' vão' : ' vai') + ' buscar o teu bordão') : null); })));
+  if (G.size > N) out.push(h('button',{class:'b o', style:'min-height:46px', onclick:()=>{ S.nN = N + 8; doRender(); }}, 'Ver mais'));
+  if (S.push === 'na' || S.push === 'denied') out.push(h('button',{class:'linkb', style:'justify-self:start', onclick:()=>{ SEC.eu = 'def'; doRender(); window.scrollTo(0, 0); }}, 'Como receber isto no telemóvel'));
+  return out;
 }
-function thumbsBar(g, mineG, me){
-  const r = ((S.rx[S.uid] || {}).t || {})[g.rk] || {r:[], d:0}, mine = rIdx(r), tot = rxOf(g.rk);
-  const lab = h('span',{class:'fc-n small muted'}, tot.any ? rxTxt(tot) : (mineG ? 'Ainda sem reações' : 'Sê o primeiro a reagir'));
-  if (mineG) return h('div',{class:'fc-act own'}, h('span',{class:'qa-i'}, navIcon(ICON_THUMB)), h('div',{class:'stack', style:'gap:0'}, h('strong',{}, tot.any ? 'Recebeste ' + rxTxt(tot) : 'Ainda sem reações'), h('small',{class:'small muted'}, 'Os outros atletas veem aqui o que acham da tua atividade.')));
-  const btns = EMO.map(([em, nm], i) => { const on = mine.includes(i); return h('button',{class:'thumb' + (on ? ' on' : ''), 'aria-pressed':String(on), 'aria-label':nm, title:nm,
-    onclick:()=>setRx(g, {r: on ? [] : [i]})}, h('span',{class:'em', 'aria-hidden':'true'}, em)); });
-  return h('div',{class:'fc-act'}, h('div',{class:'fc-th'}, h('div',{class:'thumbs', role:'group', 'aria-label':'Reações'}, ...btns), lab),
-    h('button',{class:'fc-go' + (r.d ? ' on' : ''), 'aria-pressed':String(!!r.d), onclick:()=>setRx(g, {d: r.d ? 0 : 1})}, navIcon(r.d ? 'M5 12l5 5L20 7' : ICON_FLAG), h('span',{}, r.d ? 'Desafio lançado!' : 'Prepara-te! Vou buscar esse bordão!')));
+function rxBar(g, mineG, lead, nc, open, tog){ // reações, «vou buscar» e comentários, numa linha
+  const blind = cfg().hide && !S.admin, r = ((S.rx[S.uid] || {}).t || {})[g.rk] || {r:[], d:0}, mine = rIdx(r), tot = rxOf(g.rk);
+  return h('div',{class:'fbig-b'}, lead, blind ? null : h('div',{class:'rxs', role:'group', 'aria-label':'Reações'}, ...EMO.map(([em, nm], i) => { const on = mine.includes(i);
+      return mineG ? (tot.em[i] ? h('span',{class:'rxb', title:nm}, h('span',{}, em), String(tot.em[i])) : null) : h('button',{class:'rxb' + (on ? ' on' : ''), 'aria-pressed':String(on), 'aria-label':nm + (tot.em[i] ? ', ' + tot.em[i] : ''), title:nm, onclick:()=>setRx(g, {r:on ? [] : [i]})}, h('span',{'aria-hidden':'true'}, em), tot.em[i] ? String(tot.em[i]) : null); }),
+      tog ? h('button',{class:'rxb' + (open ? ' on' : ''), 'aria-expanded':String(!!open), 'aria-label':'Comentários' + (nc ? ', ' + nc : ''), onclick:tog}, (()=>{ const s0 = navIcon('M4 5h16v11H9l-5 4z'); s0.setAttribute('class', 'sig'); s0.style.cssText = 'width:20px;height:20px'; return s0; })(), nc ? String(nc) : null) : null),
+    blind ? null : mineG ? (tot.des ? h('span',{class:'tag2 w', style:'white-space:normal'}, plural(tot.des, 'atleta vai', 'atletas vão') + ' buscar o teu bordão') : null)
+      : h('button',{class:'b ' + (r.d ? 'o' : 't'), style:'min-height:44px;flex:1 1 100%', 'aria-pressed':String(!!r.d), onclick:()=>setRx(g, {d:r.d ? 0 : 1})}, (r.d ? 'Desafio lançado' : 'Vou buscar') + (tot.des ? ' · ' + tot.des : '')));
 }
 /* ===== comentários nas atividades =====
    coleção "comments", um documento por pessoa (id = o seu membro) → {c:{<atividade>:{a, s, l:[{id,t,at,ed?}]}}}
@@ -2032,6 +2183,11 @@ async function markDmSeen(p){
   const doc = Object.assign({}, S.dmseen[S.uid] || {}, {[p]:top}); S.dmseen = Object.assign({}, S.dmseen, {[S.uid]:doc});
   try { await S.db.doc('dmseen/' + S.uid).set(doc); } catch(e){ console.error(e); }
 }
+async function markAllDm(){ // de uma vez, para uma gravação não apagar a outra
+  if (!S.uid || !S.db) return; const doc = Object.assign({}, S.dmseen[S.uid] || {}); let ch = false;
+  for (const p of dmPeerIds()){ const L = dmMsgs(p).filter(m => m.k === 'o'), top = L.length ? L[L.length - 1].at : 0; if (top > (doc[p] || 0)){ doc[p] = top; ch = true; } }
+  if (!ch) return; S.dmseen = Object.assign({}, S.dmseen, {[S.uid]:doc}); try { await S.db.doc('dmseen/' + S.uid).set(doc); } catch(e){ console.error(e); }
+}
 async function sendDm(p, text){
   text = String(text || '').trim().slice(0, MSG_MAX); if (!S.uid || !text || !S.db) return false;
   const id = S.uid + '_' + p, cur = S.dm[id] || {m:[]}, at = Math.floor(Date.now() / 1000), before = S.dm;
@@ -2040,58 +2196,48 @@ async function sendDm(p, text){
   if (S.user && S.user.avisos) S.user.avisos({type:'dm', to:p}).catch(e => console.warn('aviso', e));
   return true;
 }
-function markOpenSeen(){
-  if (S.open.cxorg) markMsgSeen();
-  for (const p of dmPeerIds()) if (S.open['cx:' + p]) markDmSeen(p);
-}
 function cxThreads(){
-  const T = myThread(), lm = T[T.length - 1], out = [{key:'org', org:true, name:'Organização', msgs:T, unread:msgUnread(), at:lm ? lm.at : 0, send:sendReply, open:!!S.open.cxorg}];
-  const ids = new Set(dmPeerIds()); if (S.cxPeer) ids.add(S.cxPeer);
-  for (const p of ids){ const a = peerOf(p), L = dmMsgs(p); out.push({key:p, uid:p, a, name:a ? athName(a) : 'Atleta', msgs:L, unread:dmUnreadP(p), at:L.length ? L[L.length - 1].at : Math.floor(Date.now() / 1000), send:t => sendDm(p, t), open:!!S.open['cx:' + p]}); }
+  const T = myThread(), lm = T[T.length - 1], out = [{key:'org', org:true, name:'Organização', msgs:T, unread:msgUnread(), at:lm ? lm.at : 0, send:sendReply}];
+  for (const p of dmPeerIds()) out.push(cxOf(p));
   return out.sort((x, y) => y.at - x.at);
 }
+function cxOf(p){ const a = peerOf(p), L = dmMsgs(p); return {key:p, uid:p, a, name:a ? athName(a) : 'Atleta', msgs:L, unread:dmUnreadP(p), at:L.length ? L[L.length - 1].at : 0, send:t => sendDm(p, t)}; }
+const cxAv = t => t.org ? h('span',{class:'av', style:'background:var(--terra);color:var(--on-terra)', 'aria-hidden':'true'}, 'G') : avatar(t.a || null);
 function cxCompose(){
-  const pick = (uid) => { S.cxNew = false; S.cxQ = ''; S.cxF = 'all'; if (uid === 'org') S.open.cxorg = true; else { S.cxPeer = uid; S.open['cx:' + uid] = true; } doRender();
-    setTimeout(() => { const el = document.getElementById('cx-ta-' + uid); if (el){ el.scrollIntoView({block:'center'}); el.focus(); } }, 80); };
-  const list = h('div',{class:'stack', style:'gap:6px'}), q = h('input',{type:'search', placeholder:'Procurar atleta', 'aria-label':'Procurar atleta', value:S.cxQ || ''});
-  const fill = () => { const t = String(q.value || '').toLowerCase(); S.cxQ = q.value; const R = dmPeers().filter(x => athName(x.a).toLowerCase().includes(t)).slice(0, 8);
-    list.replaceChildren(...(R.length ? R.map(x => h('button',{class:'cxr', onclick:()=>pick(x.uid)}, h('span',{class:'cx-av alt', 'aria-hidden':'true'}, initials(x.a)), h('span',{class:'b'}, h('span',{class:'n'}, athName(x.a)), h('div',{class:'p'}, [x.a.loc, x.a.esc ? escName(x.a.esc, x.a.g) : ''].filter(Boolean).join(' · '))))) : [h('p',{class:'small muted', style:'margin:0'}, 'Nenhum atleta com conta encontrado.')])); };
+  const list = h('div',{class:'fl'}), q = h('input',{type:'search', placeholder:'Procurar atleta', 'aria-label':'Procurar atleta', value:S.cxQ || '', style:'width:100%;min-height:48px'});
+  const row = (k, av, n, sub) => h('button',{class:'flr', onclick:()=>openChat(k)}, av, h('span',{class:'f'}, h('strong',{}, n), sub ? h('small',{}, sub) : null), h('span',{class:'e', 'aria-hidden':'true'}, '›'));
+  const fill = () => { const t = norm(q.value); S.cxQ = q.value; const all = dmPeers().filter(x => norm(athLabel(x.a)).includes(t)), R = all.slice(0, 20);
+    list.replaceChildren(...(!t ? [row('org', cxAv({org:true}), 'Organização', 'Dúvidas, problemas, sugestões')] : []), ...(R.length ? R.map(x => row(x.uid, avatar(x.a), athName(x.a), [x.a.loc, x.a.esc ? escName(x.a.esc, x.a.g) : ''].filter(Boolean).join(' · '))) : [h('p',{class:'small muted'}, t ? 'Nenhum atleta encontrado. Só aparece quem já entrou na app.' : 'Ainda não há outros atletas com conta.')]),
+      ...(all.length > R.length ? [h('p',{class:'small muted'}, 'Escreve o nome para veres os outros ' + (all.length - R.length) + '.')] : [])); };
   q.addEventListener('input', fill); fill();
-  return h('section',{class:'card stack', id:'cx-new', style:'gap:12px'}, h('div',{class:'row', style:'justify-content:space-between'}, h('h3',{style:'margin:0'}, 'Nova mensagem'), h('button',{class:'b o s', onclick:()=>{ S.cxNew = false; doRender(); }}, 'Cancelar')),
-    h('span',{class:'lbl'}, 'Para'), h('button',{class:'cxr', onclick:()=>pick('org')}, h('span',{class:'cx-av', 'aria-hidden':'true'}, 'G'), h('span',{class:'b'}, h('span',{class:'n'}, 'Organização'))), q, list);
+  return h('section',{class:'stack', style:'gap:10px'}, h('strong',{}, 'Para quem?'), q, list);
 }
 function inboxView(){
-  if (!myAid()) return [];
-  const seen = S.mSnap != null ? S.mSnap : Math.max(myRp().seen || 0, msgSince()), N = S.msgN || 5, F = S.cxF || 'all', TH = cxThreads();
-  if (S.mSnap == null) S.mSnap = seen;
-  if (TH.some(t => t.open && t.unread) && S.tab === 'eu' && !document.hidden){ clearTimeout(S.mTimer); S.mTimer = setTimeout(markOpenSeen, 2500); }
-  const out = [h('div',{class:'chips2', role:'group', 'aria-label':'Filtrar mensagens'}, [['all','Todas'],['org','Organização'],['atl','Atletas'],['nl','Não lidas']].map(([k, l]) => h('button',{'aria-pressed':String(F === k), onclick:()=>{ S.cxF = k; doRender(); }}, l)))];
-  if (S.cxNew) out.push(cxCompose());
+  if (S.cxNew) return [cxCompose()];
+  const F = S.cxF || 'all', TH = cxThreads(), nl = TH.filter(t => t.unread).length;
   const show = TH.filter(t => F === 'all' || (F === 'org' && t.org) || (F === 'atl' && !t.org) || (F === 'nl' && t.unread));
-  if (!show.length) out.push(h('div',{class:'card empty'}, F === 'nl' ? 'Não tens mensagens por ler.' : 'Ainda não há conversas com atletas. Carrega em Nova mensagem para escreveres a alguém.'));
-  for (const t of show){
-    const lm = t.msgs[t.msgs.length - 1], prev = lm ? (lm.k === 'me' ? 'Tu: ' : '') + String(lm.b || '').replace(/\s+/g, ' ') : (t.org ? 'Fala com a organização' : 'Escreve a primeira mensagem'), key = t.org ? 'cxorg' : 'cx:' + t.uid;
-    const box = h('section',{class:'card stack', id:t.org ? 'msgs' : null, style:'gap:12px'});
-    box.append(h('button',{class:'cxr' + (t.unread ? ' u' : ''), 'aria-expanded':String(t.open), onclick:()=>{ S.open[key] = !t.open; doRender(); }},
-      h('span',{class:'cx-av' + (t.org ? '' : ' alt'), 'aria-hidden':'true'}, t.org ? 'G' : (t.a ? initials(t.a) : '?')),
-      h('span',{class:'b'}, h('span',{class:'n'}, h('strong',{}, t.name), ' ', h('span',{class:'tag' + (t.org ? '' : ' ok')}, t.org ? 'Organização' : 'Atleta')), h('div',{class:'p'}, prev)),
-      h('span',{class:'dt'}, lm ? agoTxt(lm.at) : '', t.unread ? h('span',{class:'bell-n inl num'}, String(t.unread)) : null, h('span',{'aria-hidden':'true'}, t.open ? '▲' : '▼'))));
-    if (t.open){
-      if (!t.msgs.length) box.append(h('p',{class:'muted', style:'margin:0'}, t.org ? 'Ainda não há mensagens. A organização escreve-te aqui e tu podes responder.' : 'Ainda não há mensagens com ' + t.name + '.'));
-      else {
-        if (t.msgs.length > N) box.append(h('button',{class:'b o s', style:'justify-self:start', onclick:()=>{ S.msgN = N + 10; doRender(); }}, 'Ver anteriores (' + (t.msgs.length - N) + ')'));
-        box.append(h('div',{class:'thread'}, ...t.msgs.slice(-N).map(m => bubble(Object.assign({}, m, {new:t.org && m.k === 'o' && m.at > seen}), m.k === 'o' ? (t.org ? 'Organização' : String(t.name).split(' ')[0]) : 'Tu', m.k === 'me'))));
-      }
-      const ta = h('textarea',{id:'cx-ta-' + (t.org ? 'org' : t.uid), rows:2, maxlength:MSG_MAX, placeholder:t.org ? 'Escreve à organização…' : 'Escreve a ' + String(t.name).split(' ')[0] + '…', 'aria-label':'Mensagem para ' + t.name});
-      const go = h('button',{class:'b t', onclick:async()=>{ const v = ta.value.trim(); if (!v) return; go.disabled = true; const ok = await t.send(v); go.disabled = false; if (ok) ta.value = ''; }}, 'Enviar');
-      box.append(h('div',{class:'msg-f'}, ta, go));
-    }
-    out.push(box);
-  }
-  out.push(h('button',{class:'b o', onclick:()=>{ S.cxNew = true; doRender(); setTimeout(() => { const el = document.getElementById('cx-new'); if (el) el.scrollIntoView({block:'start'}); }, 60); }}, '＋ Nova mensagem'));
-  return out;
+  return [h('div',{class:'chips2', role:'group', 'aria-label':'Filtrar mensagens'}, [['all','Todas'],['nl','Não lidas' + (nl ? ' ' + nl : '')],['org','Organização'],['atl','Atletas']].map(([k, l]) => h('button',{'aria-pressed':String(F === k), onclick:()=>{ S.cxF = k; doRender(); }}, l))),
+    show.length ? h('div',{class:'fl'}, show.map(t => { const lm = t.msgs[t.msgs.length - 1], pv = lm ? (lm.k === 'me' ? 'Tu: ' : '') + String(lm.b || '').replace(/\s+/g, ' ') : 'Fala com a organização';
+      return h('button',{class:'flr cxr' + (t.unread ? ' u' : ''), style:'min-height:68px;border-bottom:1px solid var(--line);padding:9px 0', onclick:()=>openChat(t.key)}, cxAv(t), h('span',{class:'b'}, h('span',{class:'n', style:'font-weight:700'}, t.name), h('span',{class:'p', style:'display:block'}, pv)), h('span',{class:'dt'}, lm ? agoTxt(lm.at) : '', t.unread ? h('span',{class:'tag2 g num', 'aria-label':t.unread + ' por ler'}, String(t.unread)) : null)); }))
+      : h('div',{class:'card empty'}, F === 'nl' ? 'Não tens mensagens por ler.' : 'Ainda não há conversas com atletas. Toca em Nova para escreveres a alguém.')];
 }
-/* organização: quantas conversas têm uma resposta que ainda não li */
+/* conversa em ecrã inteiro, com a caixa de escrever em baixo */
+function chatView(k){
+  const t = k === 'org' ? cxThreads().find(x => x.org) : cxOf(k), N = S.msgN || 30, L = t.msgs.slice(-N), D = S.cxDraft = S.cxDraft || {};
+  if (t.unread && !document.hidden){ clearTimeout(S.mTimer); S.mTimer = setTimeout(() => { if (S.cxChat !== k || S.tab !== 'eu') return; (k === 'org' ? markMsgSeen() : markDmSeen(k)).then(render); }, 300); }
+  const day = at => { const d = new Date(at * 1000), n = new Date(), x = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return x === 0 ? 'Hoje' : x === 1 ? 'Ontem' : fmtDate(at); };
+  const log = h('div',{class:'chat-l', role:'log', 'aria-label':'Mensagens'}); let ld = '';
+  if (t.msgs.length > N) log.append(h('button',{class:'b o s', style:'align-self:center', onclick:()=>{ S.msgN = N + 30; doRender(); }}, 'Ver anteriores (' + (t.msgs.length - N) + ')'));
+  if (!L.length) log.append(h('p',{class:'muted', style:'text-align:center;margin:auto'}, t.org ? 'Escreve à organização. A resposta aparece aqui.' : 'Ainda não há mensagens com ' + nm1({nome:t.name}) + '. Escreve a primeira.'));
+  for (const m of L){ const dd = day(m.at); if (dd !== ld){ ld = dd; log.append(h('span',{class:'chat-d'}, dd)); }
+    const d = new Date(m.at * 1000); log.append(h('div',{class:'bub' + (m.k === 'me' ? ' me' : '')}, m.t && m.t !== 'Organização' ? h('b',{}, m.t) : null, m.b, h('small',{}, (m.all ? 'Para todos, ' : '') + pad2(d.getHours()) + ':' + pad2(d.getMinutes())))); }
+  const ta = h('textarea',{rows:1, maxlength:MSG_MAX, value:D[k] || '', placeholder:t.org ? 'Escreve à organização' : 'Escreve a ' + nm1({nome:t.name}), 'aria-label':'Mensagem para ' + t.name, id:'chat-ta'});
+  const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight + 2) + 'px'; go.disabled = !ta.value.trim(); };
+  const go = h('button',{type:'button', 'aria-label':'Enviar', onclick:async()=>{ const v = ta.value.trim(); if (!v || go.disabled) return; go.disabled = true; D[k] = '';
+    const down = () => { window.scrollTo(0, document.documentElement.scrollHeight); const x = document.getElementById('chat-ta'); if (x) x.focus({preventScroll:true}); }, p = t.send(v); down(); if (!await p){ D[k] = v; doRender(); down(); } else if (t.unread) (k === 'org' ? markMsgSeen() : markDmSeen(k)); }}, navIcon('M12 20V5 M6 11l6-6 6 6'));
+  ta.addEventListener('input', () => { D[k] = ta.value; fit(); }); ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && innerWidth >= 1000){ e.preventDefault(); go.click(); } }); setTimeout(fit, 0);
+  return h('section',{class:'chatv'}, h('div',{class:'chat-h'}, h('button',{class:'icb', style:'border:0;background:none', 'aria-label':'Voltar às mensagens', onclick:()=>{ S.cxChat = null; doRender(); window.scrollTo(0, 0); }}, navIcon('M15 18l-6-6 6-6')), cxAv(t), h('div',{class:'stack', style:'gap:0;min-width:0'}, h('strong',{}, t.name), h('span',{class:'small muted'}, t.org ? 'Guardiões da Gardunha' : 'Só vocês os dois leem isto'))), log, h('div',{class:'chat-f'}, ta, go));
+}
 const orgSeenAt = u => ((S.priv.msgread || {})[u]) || 0;
 const lastRp = uid => ((S.rp[uid] || {}).m || []).slice(-1)[0];
 const orgUnreadL = () => Object.keys(S.rp).filter(u => { const l = lastRp(u); return l && l.at > orgSeenAt(u); });
@@ -2156,7 +2302,7 @@ function avisosCard(){
 }
 function viewAtv(){
   const blind = cfg().hide && !S.admin, me = myAid(), out = [];
-  out.push(h('h2',{}, 'Atividades'), h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'As últimas atividades carregadas. Reage a cada atividade com 🥴 👍 💪, comenta e avisa que vais buscar o bordão.'));
+  out.push(h('h2',{}, 'Atividades'), h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'Os bordões que mudaram de mãos aparecem em grande. Toca numa linha para reagir ou comentar.'));
   if (!S.segs.length) return out.concat(h('div',{class:'card empty'}, 'Ainda não há caminhos publicados.'));
   const L = effList(), valid = y => !y.rj && !y.out && (!y.fl || y.ap), bySeg = {};
   for (const d of L) (bySeg[d.s] = bySeg[d.s] || []).push(d);
@@ -2174,20 +2320,19 @@ function viewAtv(){
   if (blind) out.push(h('div',{class:'notice f'}, 'Quinzena Cega: só vês as tuas atividades. As dos outros aparecem quando acabar.'));
   if (!GA.length){ out.push(h('div',{class:'card empty'}, blind ? 'Ainda não carregaste nenhuma atividade.' : 'Ainda ninguém carregou atividades.')); return out; }
   const N = S.atvN || ATV_PAGE, feed = h('div',{class:'feed'});
-  for (const g of GA.slice(0, N)){ const a = g.a, mineG = a.id === me, items = g.items;
-    const card = h('article',{class:'fc' + (mineG ? ' mine' : '')},
-      h('div',{class:'fc-h'}, avatar(a, 'sm'), h('div',{class:'stack', style:'gap:0;min-width:0;flex:1'}, h('strong',{}, mineG ? 'Tu, ' + athName(a) : athName(a)), h('span',{class:'small muted'}, [a.esc ? escName(a.esc, a.g) : '', a.loc || ''].filter(Boolean).join(' · ') || ' ')), h('span',{class:'small muted', style:'white-space:nowrap'}, agoTxt(g.up))));
-    const hero = h('div',{class:'fc-hero'});
-    for (const {d, x} of items){ const sg = segByN(d.s), stt = status(x), ok = valid(x), r = sg && ok ? rankAt(sg, a, x) : null, tags = [];
-      if (stt) tags.push(h('span',{class:'tag ' + stt[0]}, stt[1]));
-      if (r && !blind){ if (r.pos === 1) tags.push(h('span',{class:'tag ok'}, r.first && r.n === 1 ? 'Primeiro bordão' : r.ledBy === a.id ? 'Melhorou o bordão' : r.n === 1 ? 'Primeiro bordão' : 'Roubou o bordão')); else if (r.pb) tags.push(h('span',{class:'tag'}, 'Melhor tempo pessoal')); else if (r.first) tags.push(h('span',{class:'tag'}, 'Primeira vez')); }
-      hero.append(h('div',{class:'fc-seg'},
-        h('button',{class:'fc-ph', 'aria-label':'Abrir o caminho ' + (sg ? sg.nome : ''), onclick:()=>{ S.segSel = d.s; S.segOpen = true; S.segKeep = true; goTab('seg'); }},
-          segRun(sg),
-          h('span',{class:'fc-cap'}, h('span',{class:'fc-k'}, h('b',{class:'fc-num num'}, pad2(d.s)), (sg && sg.localidade) || ''))),
-        h('div',{class:'fc-m'}, h('strong',{class:'fc-time num'}, C.fmtTime(x.t)), h('span',{class:'small muted num'}, [sg ? km(sg.dist) : '', sg ? kmh(sg.dist, x.t) : '', fmtDT(x.st)].filter(Boolean).join(' · '))),
-        r && !blind ? h('div',{class:'fc-tags'}, h('span',{class:'atv-pos', title:'Posição entre ' + (gOf(a) === 'F' ? 'as guardiãs' : 'os guardiões') + ' na altura'}, r.pos + '.º de ' + r.n), ...tags) : (tags.length ? h('div',{class:'fc-tags'}, ...tags) : null))); }
-    card.append(...[hero, blind ? null : thumbsBar(g, mineG, me), commentsBox(g, me)].filter(Boolean)); feed.append(card); }
+  let plain = null;
+  for (const g of GA.slice(0, N)){ const a = g.a, mineG = a.id === me, {d, x} = g.items[0], sg = segByN(d.s), stt = status(x), r = sg && valid(x) && !blind ? rankAt(sg, a, x) : null;
+    const kind = !r || r.pos !== 1 ? '' : r.n === 1 && r.first ? 'novo' : r.ledBy === a.id ? (r.pb ? 'melhor' : '') : 'roubo', who = mineG ? 'Tu' : nm1(a), camN = sg ? sg.nome : 'Caminho ' + d.s;
+    const open = !!(S.atvO || {})[g.rk], tog = () => { S.atvO = Object.assign({}, S.atvO, {[g.rk]: !open}); doRender(); }, nc = cmOf(g.rk, uidAth()).length;
+    if (kind === 'novo' || kind === 'roubo'){ plain = null;
+      const prev = kind === 'roubo' && athById(r.ledBy);
+      feed.append(h('article',{class:'fbig'}, photo(sg, kind === 'roubo' ? 210 : 150, [h('span',{class:'tag2 g'}, kind === 'roubo' ? 'Bordão roubado' : 'Primeiro bordão'), h('span',{class:'pht-t', style:'font-size:' + (kind === 'roubo' ? '2.1rem' : '1.7rem')}, who + (kind === 'roubo' ? ' ' + (mineG ? 'ficaste' : 'ficou') + ' com o ' : ' ' + (mineG ? 'abriste' : 'abriu') + ' o ') + pad2(d.s)), h('span',{class:'pht-s'}, camN + (prev ? '. Era ' + (prev.id === me ? 'teu' : doN(prev)) : '') + ', ' + agoTxt(g.up))], ()=>openSeg(d.s)),
+        rxBar(g, mineG, h('strong',{class:'dsp num'}, C.fmtTime(x.t)), nc, open, tog), open ? commentsBox(g, me) : null));
+      continue; }
+    if (!plain){ plain = h('div',{class:'fl'}); feed.append(plain); }
+    const tag = stt ? h('span',{class:'tag2 ' + (stt[0] === 'ok' ? 's' : 'w')}, stt[1]) : r ? h('span',{class:'tag2' + (kind === 'melhor' || r.pb ? ' s' : '')}, kind === 'melhor' ? 'Bordão' : r.pos + '.º') : null, rx = rxOf(g.rk), nr = rx.em.reduce((p, q) => p + q, 0);
+    plain.append(h('button',{class:'flr frow', 'aria-expanded':String(open), onclick:tog}, avatar(a, 'sm'), h('span',{class:'f'}, h('strong',{}, who + ', ' + C.fmtTime(x.t)), h('small',{}, pad2(d.s) + ' ' + camN), h('small',{}, [agoTxt(g.up), kind === 'melhor' ? 'melhorou o bordão' : r && r.pb ? 'melhor tempo pessoal' : r && r.first ? 'primeira vez' : '', nr ? plural(nr, 'reação', 'reações') : '', nc ? plural(nc, 'comentário', 'comentários') : ''].filter(Boolean).join(' · '))), tag),
+      ...(open ? [h('div',{class:'fdet'}, rxBar(g, mineG, h('button',{class:'linkb', style:'min-height:44px', onclick:()=>openSeg(d.s)}, 'Ver o caminho'), 0, true, null), commentsBox(g, me))] : [])); }
   out.push(feed);
   if (GA.length > N) out.push(h('button',{class:'b o fc-more', onclick:()=>{ S.atvN = N + ATV_PAGE; doRender(); }}, 'Carregar mais · faltam ' + (GA.length - N)));
   else if (GA.length > ATV_PAGE) out.push(h('p',{class:'small muted', style:'text-align:center;margin:0'}, 'Chegaste à primeira atividade.'), h('button',{class:'linkb', style:'justify-self:center', onclick:()=>{ S.atvN = ATV_PAGE; doRender(); window.scrollTo({top:0, behavior:'smooth'}); }}, 'Voltar às últimas ' + ATV_PAGE));
@@ -2230,35 +2375,26 @@ function viewEu(){
     if (reg && reg.estado === 'pendente') out.push(h('div',{class:'card notice f'}, h('strong',{}, 'Inscrição enviada. '), 'Quando a organização aprovar, esta área mostra os teus tempos, pontos e bordões.'));
     else out.push(h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'Entra com o teu nome e PIN para veres os teus tempos, pontos e bordões.'), whoCard(),
       h('div',{class:'card row', style:'justify-content:space-between'}, h('span',{}, 'Ainda não te inscreveste?'), h('button',{class:'b t', onclick:()=>goTab('reg')}, 'Fazer a inscrição')));
-    out.push(quickActions()); return out;
+    return out;
   }
-  const a = athById(aid), st = myStats(aid), blind = cfg().hide && !S.admin, N = S.segs.length, F = st.g === 'F';
-  const title = !blind && st.r.wins ? (F ? 'Guardiã' : 'Guardião') + ' de ' + st.r.wins + ' caminho' + (st.r.wins === 1 ? '' : 's') : F ? 'Aspirante a Guardiã' : 'Aspirante a Guardião';
-  const EU_TABS = [['res','Resumo'],['not','Notificações'],['cx','Caixa de entrada'],['tem','Tempos'],['evo','Evolução'],['his','Histórico']];
-  const cur = SEC.eu === 'def' || EU_TABS.some(t => t[0] === SEC.eu) ? SEC.eu : 'res', setEu = k => { SEC.eu = k; doRender(); window.scrollTo(0, 0); };
+  if (SEC.eu === 'evo' || SEC.eu === 'his'){ S.open[SEC.eu === 'evo' ? 'tmEvo' : 'tmHis'] = true; SEC.eu = 'tem'; }
+  const a = athById(aid), blind = cfg().hide && !S.admin;
+  const EU_TABS = [['res','Resumo','Resumo'],['not','Notificações','Notificações'],['cx','Mensagens','Caixa de entrada'],['tem','Tempos','Os meus tempos']];
+  const cur = SEC.eu === 'def' || EU_TABS.some(t => t[0] === SEC.eu) ? SEC.eu : 'res', setEu = k => { SEC.eu = k; S.cxChat = null; S.cxNew = false; doRender(); window.scrollTo(0, 0); };
+  if (cur === 'cx' && S.cxChat) return [chatView(S.cxChat)];
   const signOut = async () => { await S.user.signOut(); location.reload(); }, nN = unreadN(), nM = msgUnread() + dmUnread();
-  out.push(h('section',{class:'eu-hero'}, avatar(a, 'lg'), h('div',{class:'stack', style:'gap:6px;min-width:0;flex:1'}, h('span',{class:'nc-k'}, title), h('h2',{}, 'Olá, ' + String(a.nome||'').split(' ')[0]),
-    h('span',{class:'muted'}, [a.loc, a.esc ? escName(a.esc, a.g) : '', 'Época 2027'].filter(Boolean).join(' · '))),
-    h('button',{class:'gear' + (cur === 'def' ? ' on' : ''), 'aria-label':'Definições', 'aria-pressed':String(cur === 'def'), onclick:()=>setEu(cur === 'def' ? 'res' : 'def')}, navIcon(ICON_GEAR))));
-  out.unshift(areaBar(false, cur === 'def' ? 'Definições' : EU_TABS.find(t => t[0] === cur)[1]));
+  const right = cur === 'cx' ? h('button',{class:'b t', style:'margin-left:auto;min-height:44px', onclick:()=>{ S.cxNew = !S.cxNew; doRender(); }}, S.cxNew ? 'Cancelar' : '+ Nova') : h('button',{class:'gear' + (cur === 'def' ? ' on' : ''), 'aria-label':cur === 'def' ? 'Fechar definições' : 'Definições', onclick:()=>setEu(cur === 'def' ? 'res' : 'def')}, navIcon(cur === 'def' ? 'M6 6l12 12 M18 6L6 18' : ICON_GEAR));
+  out.push(areaBar(false, cur === 'def' ? 'Definições' : EU_TABS.find(t => t[0] === cur)[2], right));
   if (cur === 'def'){
-    out.push(h('div',{}, h('button',{class:'b o s', onclick:()=>setEu('res')}, '← A minha área')), h('h3',{}, 'Definições'), pinCard(aid, true), pushCard(),
-      h('div',{class:'row', style:'justify-content:center;padding:8px 0 4px'}, h('button',{class:'b o', onclick:signOut}, 'Sair desta conta'), h('span',{class:'small muted'}, 'Para voltar a entrar precisas do nome e do PIN.')));
-  } else {
-    out.push(h('div',{class:'utabs', role:'tablist'}, EU_TABS.map(([k, l]) => h('button',{role:'tab', class:k === cur ? 'on' : '', 'aria-selected':String(k === cur), onclick:()=>setEu(k)}, l, (k === 'not' ? nN : k === 'cx' ? nM : 0) ? h('span',{class:'n'}, String(k === 'not' ? nN : nM)) : null))));
-    if (cur === 'res'){
-      const done = Math.min(st.r.done || 0, N), bar = h('div',{class:'bar'}, h('i',{style:`width:${N ? done / N * 100 : 0}%`}));
-      out.push(h('div',{class:'tiles'}, tile('Pontos', blind ? '—' : String(st.r.total||0), 'na época'), tile('Posição', blind || !st.pos ? '—' : st.pos + '.º', blind ? 'Quinzena Cega' : st.pos ? 'de ' + st.of + (F ? ' guardiãs' : ' guardiões') + (st.posEsc ? ' · ' + st.posEsc + '.º em ' + escName(a.esc, a.g) : '') : 'ainda sem pontos'),
-        tile('Bordões', blind ? '—' : String(st.r.wins||0), 'caminhos que guardas'), tile('Caminhos', done + '/' + N, nextMilestone(done, N), bar)));
-      out.push(...resultCards(aid, st, blind), quickActions());
-    }
-    else if (cur === 'not') out.push(notifCard(), pushCard());
-    else if (cur === 'cx') out.push(...inboxView());
-    else if (cur === 'tem') out.push(myTimes({kind:'u', uid:S.uid, aid}));
-    else if (cur === 'evo') out.push(evolution(aid, st, blind));
-    else if (cur === 'his') out.push(uploadHistory(aid));
+    out.push(pinCard(aid, true), pushCard(),
+      h('div',{class:'row', style:'padding:8px 0 4px'}, h('button',{class:'b o', style:'min-height:46px', onclick:signOut}, 'Sair desta conta'), h('span',{class:'small muted'}, 'Para voltar a entrar precisas do nome e do PIN.')));
+    return out;
   }
-  out.push(h('div',{class:'sticky-up'}, h('button',{class:'b t', onclick:()=>goTab('sub')}, 'Carregar atividade')));
+  out.push(h('div',{class:'utabs', role:'tablist'}, EU_TABS.map(([k, l]) => h('button',{role:'tab', class:k === cur ? 'on' : '', 'aria-selected':String(k === cur), onclick:()=>setEu(k)}, l, (k === 'not' ? nN : k === 'cx' ? nM : 0) ? h('span',{class:'n'}, String(k === 'not' ? nN : nM)) : null))));
+  if (cur === 'res') out.push(...resumo(a, aid, blind));
+  else if (cur === 'not') out.push(...notifView());
+  else if (cur === 'cx') out.push(...inboxView());
+  else out.push(...timesView(aid, blind));
   return out;
 }
 
@@ -2280,12 +2416,10 @@ function standings(month){ const c = cfg();
   const save = S.month; S.month = 'all'; const ef = effPeriod(); S.month = save;
   return C.computePoints(ef, S.segs, ath, cf, 'all', month || 'all'); }
 function viewCls(){
-  const out = [h('h2',{},'Classificação')];
-  if (cfg().hide && !S.admin) return out.concat(hiddenNotice());
-  const mode = S.clsMode || 'seg';
-  out.push(h('div',{class:'seg', role:'group', 'aria-label':'Tipo de classificação', style:'justify-self:start'}, [['seg','Caminhos · mês'],['geral','Geral da época']].map(([k, l]) => h('button',{'aria-pressed':String(mode===k), onclick:()=>{ S.clsMode = k; doRender(); }}, l))));
-  out.push(plusBox('how', 'Como se ganham pontos', howList()));
-  return out.concat(mode === 'seg' ? clsBySeg() : clsGeral());
+  if (cfg().hide && !S.admin) return [h('h2',{},'Classificação'), hiddenNotice()];
+  const mode = S.clsMode || 'geral';
+  return [h('div',{class:'row', style:'justify-content:space-between'}, h('h2',{},'Classificação'), h('div',{class:'seg', role:'group', 'aria-label':'Tipo de classificação'}, [['geral','Época'],['seg','Por caminho']].map(([k, l]) => h('button',{'aria-pressed':String(mode===k), onclick:()=>{ S.clsMode = k; doRender(); }}, l)))),
+    ...(mode === 'seg' ? clsBySeg() : clsGeral()), plusBox('how', 'Como se ganham pontos', howList())];
 }
 function plusBox(key, title, body){
   const open = !!S.open[key];
@@ -2331,22 +2465,35 @@ function clsGeral(){
   const sel = pick('Categoria', h('select',{onchange:e=>{ S.clsCat = e.target.value; doRender(); }}, CATS.map(x => h('option',{value:x[0], selected:x[0]===cat[0]}, x[1]))));
   const esc = S.clsEsc || 'all';
   const selE = pick('Escalão', h('select',{onchange:e=>{ S.clsEsc = e.target.value; doRender(); }}, h('option',{value:'all', selected:esc==='all'}, 'Todos os escalões'), ...C.ESCALOES.map(x => h('option',{value:x.k, selected:x.k===esc}, C.escOptLabel(x) + ' · ' + x.min + '–' + x.max + ' anos'))));
-  const g = h('div',{class:'seg', role:'group', 'aria-label':'Género'}, [['M','Masculina'],['F','Feminina'],['all','Todos']].map(([k,l]) => h('button',{'aria-pressed':String(S.clsG===k), onclick:()=>{ S.clsG = k; doRender(); }}, l)));
-  out.push(h('div',{class:'row picks'}, monthPicker(), sel, selE), h('div',{class:'row'}, g, h('button',{class:'b o s', onclick:exportCSV, style:'margin-left:auto'}, 'Exportar CSV')));
-  out.push(h('p',{class:'small muted', style:'margin:0'}, S.month === 'all' ? cat[3] + '.' : `Pontos ganhos em ${monthLbl(S.month)}: pódio do mês, check-in e roubos.`));
+  const me = myAid(), meA = me && athById(me); if (!S.clsGset){ S.clsG = meA ? gOf(meA) : 'M'; if (meA) S.clsGset = true; }
+  const nF = (S.month !== 'all') + (cat[0] !== 'geral') + (esc !== 'all');
+  out.push(h('div',{class:'chips2', role:'group', 'aria-label':'Género'}, [['M','Guardiões'],['F','Guardiãs'],['all','Todos']].map(([k,l]) => h('button',{'aria-pressed':String(S.clsG===k), onclick:()=>{ S.clsG = k; S.clsGset = true; doRender(); }}, l)),
+    h('button',{'aria-expanded':String(!!S.open.clsf), style:nF ? 'border-color:var(--terra);color:var(--terra-txt)' : null, onclick:()=>{ S.open.clsf = !S.open.clsf; doRender(); }}, 'Filtros' + (nF ? ' (' + nF + ')' : ''))));
+  if (S.open.clsf) out.push(h('div',{class:'row picks'}, monthPicker(), sel, selE), h('div',{}, h('button',{class:'b o s', onclick:exportCSV}, 'Exportar CSV')));
+  if (nF) out.push(h('p',{class:'small muted', style:'margin:0'}, S.month === 'all' ? cat[1] + (esc !== 'all' ? ', ' + C.escOptLabel(C.ESCALOES.find(x => x.k === esc) || {}) : '') + '. ' + cat[3] + '.' : `Pontos ganhos em ${monthLbl(S.month)}: pódio do mês, check-in e roubos.`));
   let rows = standings(S.month).filter(r => { const a = athById(r.id); if (!a) return false; if (S.clsG !== 'all' && (a.g||'M') !== S.clsG) return false; if (esc !== 'all' && a.esc !== esc) return false; return true; });
   rows = C.rankRows(rows, cat[2]).filter(r => r.done > 0 || r.total > 0);
   if (!rows.length){ out.push(h('div',{class:'card empty'}, (esc !== 'all' ? 'Ainda sem pontos neste escalão. ' : 'Ainda sem pontos nesta categoria. ') + 'A época corre de ' + FMT_D(cfg().from) + ' a ' + FMT_D(cfg().to) + '.')); return out; }
   const unit = cat[0]==='coroas' ? 'bordões' : cat[0]==='explorer' ? 'caminhos' : cat[0]==='lenda' ? 'caminhos' : 'pts';
+  const val = r => cat[2](r), nmT = r => r.id === me ? 'Tu' : nm1(athById(r.id)), P3 = rows.slice(0, 3);
+  const pcol = (r, p, ht, st) => r ? h('div',{}, h('b',{class:r.id === me || p === 1 ? 'g' : ''}, nmT(r)), h('small',{class:'num'}, String(val(r))), h('u',{class:'dsp', style:`height:${ht}px;${st}`}, String(p))) : h('div');
+  out.push(h('div',{class:'pod3', 'aria-label':'Pódio'}, pcol(P3[1], 2, 66, 'background:var(--light);color:var(--on-light)'), pcol(P3[0], 1, 96, 'background:var(--terra);color:var(--on-terra)'), pcol(P3[2], 3, 48, 'background:var(--surface2)')));
+  const mi = rows.findIndex(r => r.id === me);
+  if (me && meA && (S.clsG === 'all' || S.clsG === gOf(meA)) && (esc === 'all' || meA.esc === esc)){
+    const up = rows[mi - 1], dn = rows[mi + 1], dif = up ? val(up) - val(rows[mi]) : 0;
+    out.push(h('div',{class:'notice f'}, mi < 0 ? [h('strong',{}, 'Ainda não estás na tabela. '), 'O teu primeiro caminho põe-te cá.'] : mi === 0 ? [h('strong',{}, 'Estás em 1.º. '), dn ? cap(oN(athById(dn.id))) + ' está a ' + (val(rows[0]) - val(dn)) + ' ' + unit + ' de ti.' : ''] : [h('strong',{}, 'Estás em ' + (mi + 1) + '.º. '), dif ? 'Faltam-te ' + dif + ' ' + unit + ' para apanhares ' + oN(athById(up.id)) + '.' : 'Tens os mesmos ' + unit + ' que ' + oN(athById(up.id)) + ', que ganha no desempate.']));
+  }
+  const allR = S.open.clsAll || rows.length <= 8, showR = i => allR || i < 5 || (mi >= 0 && Math.abs(i - mi) <= 1); let gapd = false;
   const body = h('div',{class:'rk-b'});
-  rows.forEach((r, i) => { const k = 'g' + r.id, open = !!S.open[k], mine = r.id === myAid();
+  rows.forEach((r, i) => { if (!showR(i)){ if (!gapd){ gapd = true; body.append(h('div',{class:'muted', style:'text-align:center;padding:4px', 'aria-hidden':'true'}, '⋯')); } return; } gapd = false; const k = 'g' + r.id, open = !!S.open[k], mine = r.id === myAid();
     const a = athById(r.id) || {};
     body.append(h('div',{class:'rk-r click' + (i===0 ? ' pod1' : '') + (mine ? ' me' : ''), role:'button', tabindex:'0', 'aria-expanded':String(open), onclick:()=>{ S.open[k] = !open; doRender(); }},
       h('span',{class:'pos num'}, String(i+1)), h('span',{class:'rk-n'}, h('strong',{}, athName(a)), a.esc ? h('span',{class:'small muted'}, escName(a.esc, a.g)) : null), h('span',{class:'rk-p num'}, h('strong',{}, String(cat[2](r))), h('span',{class:'small muted'}, ' ' + unit)), h('span',{class:'pm sm', 'aria-hidden':'true'}, open ? '−' : '+')));
     if (open) body.append(h('div',{class:'rk-h'}, h('div',{class:'chips'}, ...[['Pódios', r.pod], ['Check-in', r.chk], ['Roubos', r.stl], ['Primeiro Guardião', r.lendas||0], ['Completismo', r.bonus], ['Dias de Ataque', r.trn], ['Ajuste', r.extra||0], ['Bordões', r.wins], ['Caminhos', r.done]].map(([a, b]) => h('span',{class:'chip'}, h('b',{}, String(b)), ' ' + a)))));
   });
   out.push(h('div',{class:'rk'}, h('div',{class:'rk-hd'}, h('span',{},'#'), h('span',{},'Atleta'), h('span',{class:'r'}, cat[1] === 'Geral' ? 'Pontos' : cat[1]), h('span',{})), body));
-  out.push(h('p',{class:'small muted'}, 'Toca no + de um atleta para ver de onde vêm os pontos. Desempate (Art. 11.4): caminhos concluídos, bordões guardados, presenças em Dias de Ataque.'));
+  if (rows.length > 8) out.push(h('button',{class:'b o', style:'min-height:46px;justify-self:start', onclick:()=>{ S.open.clsAll = !S.open.clsAll; doRender(); }}, S.open.clsAll ? 'Mostrar menos' : 'Ver os ' + rows.length + ' atletas'));
+  out.push(h('p',{class:'small muted', style:'margin:0'}, 'Toca no + de um atleta para ver de onde vêm os pontos. Desempate (Art. 11.4): caminhos concluídos, bordões guardados, presenças em Dias de Ataque.'));
   return out;
 }
 async function exportCSV(){
@@ -2374,7 +2521,7 @@ function orgChecks(){
   const semGpx = segs.filter(sg => !sg.gpxLink); if (semGpx.length && segs.length) A('info', `${semGpx.length} caminho(s) sem link para descarregar o GPX.`, 'seg');
   const curtos = segs.filter(sg => sg.dist && sg.dist < 1000); if (curtos.length) A('warn', 'Caminhos com menos de 1 km: o erro do GPS pesa muito no tempo. ' + curtos.map(x => pad2(x.n)).join(', '), 'seg');
   // dificuldade guardada vs calculada
-  for (const sg of segs){ const calc = C.nivelSub(sg.tipo, sg.dist, sg.desn); if (calc != null && sg.nivel && Math.abs(calc - sg.nivel) >= 1)
+  for (const sg of segs){ const calc = C.nivelSub(sg.tipo, sg.dist, sg.desn); if (calc != null && sg.nivel && Math.abs(calc - sg.nivel) >= 1 && (c.difOk || {})[sg.n] !== calc)
     A(Math.abs(calc - sg.nivel) >= 2 ? 'bad' : 'warn', `Caminho ${nm(sg)}: dificuldade guardada “${NIVEIS[sg.nivel - 1]}”, mas pela distância e desnível (${km(sg.dist)}, ${Math.round(sg.desn)} m, ${Math.round((sg.incl||0)*100)}%) seria “${NIVEIS[calc - 1]}”.`, {fix:sg.n, nivel:calc}); }
   // pares com o mesmo GPX
   const bySrc = {}; segs.forEach(sg => { if (sg.traceSrc) (bySrc[sg.traceSrc] = bySrc[sg.traceSrc] || []).push(sg); });
@@ -2398,20 +2545,26 @@ function orgChecks(){
   const semNasc = S.ath.filter(a => !a.ex && !(S.priv[a.id] && S.priv[a.id].nasc)).length; if (semNasc) A('info', `${semNasc} atleta(s) sem data de nascimento (ficam sem escalão).`, 'ath');
   return out;
 }
+function goCheck(act){ if (act === 'ped' || act === 'ath'){ SEC.ins = act; SEC.adm = 'ins'; } else SEC.adm = act; doRender(); window.scrollTo(0, 0); }
+const segDoc = n => S.db.doc('segments/s' + pad2(n));
 function checksCard(){
-  const L = orgChecks(), card = h('div',{class:'card stack'}, h('h3',{}, 'Verificações'), h('p',{class:'small muted', style:'margin:0'}, 'Alertas sobre dados em falta ou que não batem certo. Resolve os vermelhos primeiro.'));
-  if (!L.length){ card.append(h('div',{class:'notice f'}, 'Tudo em ordem.')); return card; }
-  const order = {bad:0, warn:1, info:2}; L.sort((a, b) => order[a.lvl] - order[b.lvl]);
-  card.append(h('ul',{class:'chk'}, L.map(it => h('li',{class:it.lvl}, h('span',{class:'dot'}), h('span',{class:'t small'}, it.txt),
-    it.act && it.act.fix ? h('button',{class:'b o s', onclick:()=>safe(()=>S.db.doc('segments/s' + pad2(it.act.fix)).update({nivel:it.act.nivel, dif:NIVEIS[it.act.nivel - 1]}), 'Dificuldade atualizada.')}, 'Aplicar cálculo')
-    : typeof it.act === 'string' ? h('button',{class:'b o s', onclick:()=>{ if (it.act === 'ped' || it.act === 'ath'){ SEC.ins = it.act; SEC.adm = 'ins'; goTab('adm'); } else { SEC.adm = it.act; doRender(); window.scrollTo(0,0); } }}, 'Ver') : null)))); 
-  return card;
+  const L = orgChecks(), dif = L.filter(x => x.act && x.act.fix), rest = L.filter(x => !(x.act && x.act.fix) && x.act !== 'ped'), out = [], order = {bad:0, warn:1, info:2};
+  const keep = it => safe(()=>S.db.doc('config/main').set(Object.assign({}, cfg(), {difOk:Object.assign({}, cfg().difOk || {}, {[it.act.fix]:it.act.nivel})})), 'Fica como está.');
+  const apply = async (A) => { const old = A.map(it => { const sg = segByN(it.act.fix); return {n:sg.n, nivel:sg.nivel, dif:sg.dif || NIVEIS[sg.nivel - 1]}; }); S.difAsk = false;
+    const ok = await safe(async()=>{ for (const it of A) await segDoc(it.act.fix).update({nivel:it.act.nivel, dif:NIVEIS[it.act.nivel - 1]}); }, A.length === 1 ? 'Dificuldade atualizada.' : A.length + ' dificuldades atualizadas.'); if (ok) S.difUndo = old; doRender(); };
+  if (S.difUndo) out.push(h('div',{class:'notice f row', style:'justify-content:space-between'}, h('span',{}, plural(S.difUndo.length, 'dificuldade atualizada.', 'dificuldades atualizadas.')), h('button',{class:'b o', onclick:async()=>{ const A = S.difUndo; if (await safe(async()=>{ for (const x of A) await segDoc(x.n).update({nivel:x.nivel, dif:x.dif}); }, 'Reposto como estava.')) S.difUndo = null; doRender(); }}, 'Anular')));
+  if (!dif.length && !rest.length) out.push(h('div',{class:'notice f'}, 'Tudo em ordem.'));
+  if (dif.length){ const all = S.open.difAll || dif.length <= 4, show = all ? dif : dif.slice(0, 3);
+    out.push(h('section',{class:'card stack', style:'gap:10px'}, h('div',{class:'sec-h'}, h('h3',{}, 'Dificuldade não bate certo'), h('span',{class:'tag2 w'}, String(dif.length))), h('p',{class:'small muted', style:'margin:0'}, 'A dificuldade guardada é diferente da calculada pela distância e pelo desnível.'),
+      h('div',{class:'fl'}, show.map(it => { const sg = segByN(it.act.fix); return h('div',{class:'flr', style:'flex-wrap:wrap'}, h('span',{class:'nb'}, pad2(sg.n)), h('span',{class:'f', style:'flex:1 1 180px'}, h('strong',{}, sg.nome), h('small',{}, h('s',{}, NIVEIS[sg.nivel - 1]), ' ', h('b',{class:'am'}, NIVEIS[it.act.nivel - 1]))), h('span',{style:'display:flex;gap:8px;margin-left:auto'}, h('button',{class:'b o s', style:'min-height:44px', onclick:()=>keep(it)}, 'Manter'), h('button',{class:'b a s', style:'min-height:44px', onclick:()=>apply([it])}, 'Mudar'))); })),
+      dif.length > show.length || S.open.difAll ? h('button',{class:'linkb', style:'justify-self:start', onclick:()=>{ S.open.difAll = !S.open.difAll; doRender(); }}, all ? 'Mostrar menos' : 'Ver os outros ' + (dif.length - show.length)) : null,
+      dif.length > 1 ? (S.difAsk ? h('div',{class:'g2b'}, h('button',{class:'b o', onclick:()=>{ S.difAsk = false; doRender(); }}, 'Cancelar'), h('button',{class:'b a', onclick:()=>apply(dif)}, 'Sim, mudar as ' + dif.length)) : h('button',{class:'b a', style:'min-height:48px', onclick:()=>{ S.difAsk = true; doRender(); }}, 'Mudar as ' + dif.length + ' para o valor calculado')) : null)); }
+  rest.sort((a, b) => order[a.lvl] - order[b.lvl]);
+  if (rest.length) out.push(h('section',{class:'card', style:'padding:4px 14px'}, h('div',{class:'fl'}, rest.map(it => h(typeof it.act === 'string' ? 'button' : 'div',{class:'flr', onclick:typeof it.act === 'string' ? ()=>goCheck(it.act) : null}, h('span',{'aria-hidden':'true', style:'flex:none;width:10px;height:10px;border-radius:50%;background:' + ({bad:'var(--bad)', warn:'var(--warn)', info:'var(--track)'})[it.lvl]}), h('span',{class:'f'}, h('span',{style:'font-size:.95rem'}, (it.lvl === 'bad' ? 'Importante: ' : '') + it.txt)), typeof it.act === 'string' ? h('span',{class:'e', 'aria-hidden':'true'}, '›') : null)))));
+  return out;
 }
-const SEC = {adm:'chk', ins:'ped'};
-function alertBar(){
-  const n = orgChecks().filter(x => x.lvl !== 'info').length; if (!n) return null;
-  return h('div',{class:'alertbar', role:'status'}, h('span',{}, h('strong',{}, n + (n === 1 ? ' alerta' : ' alertas')), ' por resolver na Organização'), h('button',{class:'b o s', onclick:()=>{ SEC.adm = 'chk'; goTab('adm'); }}, 'Ver verificações'));
-}
+const SEC = {adm:'home', ins:'ped'};
+
 function subNav(key, items){
   const cur = items.some(i => i[0] === SEC[key]) ? SEC[key] : items[0][0];
   return [h('div',{class:'subnav', role:'tablist'}, items.map(([id,l,n]) => h('button',{role:'tab', class:id===cur?'on':'', 'aria-selected':String(id===cur), onclick:()=>{ SEC[key] = id; doRender(); }}, l, n ? h('span',{class:'n'}, String(n)) : null))), cur];
@@ -2432,41 +2585,41 @@ function viewIns(){
   const pend = Object.entries(S.regs).filter(([u,r]) => r.estado === 'pendente').sort((a,b)=>a[1].at-b[1].at);
   const real = S.ath.filter(a => !a.ex), nasc = a => (S.priv[a.id]||{}).nasc;
   const vet = a => nasc(a) ? isVet(nasc(a)) : !!a.vet;
-  out.push(h('div',{class:'card kv'},
-    h('div',{}, h('span',{class:'lbl'},'Inscritos'), h('span',{class:'big num'}, String(real.length))),
-    h('div',{}, h('span',{class:'lbl'},'Masculino'), h('span',{class:'big num'}, String(real.filter(a => (a.g||'M')==='M').length))),
-    h('div',{}, h('span',{class:'lbl'},'Feminino'), h('span',{class:'big num'}, String(real.filter(a => a.g==='F').length))),
-    h('div',{}, h('span',{class:'lbl'},'Pedidos pendentes'), h('span',{class:'big num', style:pend.length ? 'color:var(--terra-txt)' : ''}, String(pend.length))),
-    h('div',{}, h('span',{class:'lbl'},'Com conta associada'), h('span',{class:'big num'}, String(real.filter(a => ownerOf(a.id)).length)))));
+  const stt = h('p',{class:'small muted', style:'margin:0'}, `${plural(real.length, 'inscrito', 'inscritos')}: ${real.filter(a => (a.g||'M')==='M').length} masculinos e ${real.filter(a => a.g==='F').length} femininos. ${real.filter(a => ownerOf(a.id)).length} já com conta.`);
   const pc = h('div',{class:'card stack'}, h('h3',{},'Pedidos de inscrição'));
   if (!pend.length) pc.append(h('p',{class:'muted', style:'margin:0'}, 'Sem pedidos por aprovar. Os atletas inscrevem-se no separador Inscrição.'));
-  else pc.append(h('div',{class:'tw'}, h('table',{}, h('thead',{}, h('tr',{}, h('th',{},'Nome'), h('th',{},'Género'), h('th',{},'Nascimento'), h('th',{class:'r'},'Idade 2027'), h('th',{},'Escalão'), h('th',{},'Contacto'), h('th',{},'Pedido'), h('th',{},''))),
-    h('tbody',{}, pend.map(([u,r]) => { const age = ageIn2027(r.nasc);
-      return h('tr',{}, h('td',{}, h('strong',{}, r.nome), r.loc ? h('div',{class:'small muted'}, r.loc) : null), h('td',{}, r.g === 'F' ? 'Feminino' : 'Masculino'), h('td',{class:'num'}, fmtNasc(r.nasc)), h('td',{class:'r num'}, age != null ? String(age) : '—'),
-        h('td',{}, h('span',{class:'tag'}, escOf(r.nasc) ? escName(escOf(r.nasc), r.g) : 'sem escalão')), h('td',{class:'small'}, r.contacto || '—'), h('td',{class:'small num'}, fmtDate(Math.round(r.at/1000))),
-        h('td',{}, h('div',{class:'row', style:'flex-wrap:nowrap;gap:6px'},
-          h('button',{class:'b s', onclick:()=>safe(async()=>{ const id = 'a' + Date.now().toString(36);
+  else pc.append(h('div',{class:'fl'}, pend.map(([u,r]) => { const age = ageIn2027(r.nasc);
+      return h('div',{class:'flr', style:'flex-wrap:wrap;padding:14px 0'}, h('span',{class:'f', style:'flex:1 1 230px;gap:3px'}, h('strong',{style:'font-size:1.08rem'}, r.nome), h('small',{}, [r.g === 'F' ? 'Feminino' : 'Masculino', r.loc].filter(Boolean).join(' · ')), h('small',{class:'num'}, fmtNasc(r.nasc) + (age != null ? ', ' + age + ' anos em 2027' : '') + ', ' + (escOf(r.nasc) ? escName(escOf(r.nasc), r.g) : 'sem escalão')), h('small',{}, (r.contacto || 'sem contacto') + ' · pedido a ' + fmtDate(Math.round(r.at/1000)))),
+        h('div',{class:'g2b', style:'flex:1 1 230px'}, h('button',{class:'b o', onclick:()=>{ if (confirm('Rejeitar o pedido de ' + r.nome + '?')) safe(()=>S.db.doc('regs/'+u).update({estado:'rejeitada'}), 'Pedido rejeitado.'); }}, 'Rejeitar'),
+          h('button',{class:'b t', onclick:e=>{ e.currentTarget.disabled = true; safe(async()=>{ const id = 'a' + Date.now().toString(36);
               await S.db.doc('athletes/'+id).set({nome:r.nome, g:r.g||'M', loc:r.loc||'', vet:isVet(r.nasc), esc:escOf(r.nasc), uid:u, treinos:0, extra:0});
               await S.db.doc('private/'+id).set({nasc:r.nasc||'', contacto:r.contacto||''});
-              await S.db.doc('regs/'+u).update({estado:'aprovada', aid:id}); }, 'Inscrição aprovada: ' + r.nome + '.')}, 'Aprovar'),
-          h('button',{class:'b o s', onclick:()=>safe(()=>S.db.doc('regs/'+u).update({estado:'rejeitada'}), 'Pedido rejeitado.')}, 'Rejeitar')))); })))));
+              await S.db.doc('regs/'+u).update({estado:'aprovada', aid:id}); }, 'Inscrição aprovada: ' + r.nome + '.').then(ok => { if (!ok) doRender(); }); }}, 'Aprovar'))); })));
   if (S.codeShown) out.push(h('div',{class:'card stack code'}, h('h3',{}, 'Novo código de ' + S.codeShown.nome), h('div',{class:'codebox num'}, S.codeShown.code), h('p',{class:'small muted', style:'margin:0'}, 'O código antigo deixou de funcionar. Envia este código ao atleta; só é mostrado agora.'), h('div',{class:'row'}, h('button',{class:'b t', onclick:()=>copyText(S.codeShown.code, 'Código copiado.')}, 'Copiar'), h('button',{class:'b o', onclick:()=>{ S.codeShown = null; doRender(); }}, 'Fechar'))));
   const [nav, cur] = subNav('ins', [['ped','Pedidos', pend.length], ['ath','Atletas inscritos', real.length]]);
-  out.push(nav, cur === 'ped' ? pc : athCard());
+  out.unshift(nav, stt); out.push(cur === 'ped' ? pc : athCard());
   return out;
 }
 function defAdminCard(){
-  const aid = myAid(), box = h('div',{class:'stack'}, h('h3',{}, 'Definições'));
+  const aid = myAid(), box = h('div',{class:'stack'});
   if (aid){ box.append(pinCard(aid, true), pushCard(), h('div',{}, h('button',{class:'b o', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair desta conta'))); }
   else box.append(h('div',{class:'card notice'}, 'O PIN é o dos atletas. Para o alterares, entra primeiro na tua área de atleta.'));
   return box;
 }
+const ADM = {chk:'Verificações', ins:'Inscrições', cfg:'Configuração', seg:'Caminhos', rev:'Revisão', avs:'Mensagens', dat:'Dados', def:'Definições'};
 function viewAdm(){
-  const items = [['chk','Verificações', orgChecks().filter(x => x.lvl !== 'info').length], ['ins','Inscrições', Object.values(S.regs).filter(r => r.estado === 'pendente').length], ['cfg','Configuração'], ['seg','Caminhos'], ['rev','Revisão'], ['avs','Mensagens', orgUnread()], ['dat','Dados'], ['def','Definições']];
-  const [nav, cur] = subNav('adm', items);
-  const out = [areaBar(true, (items.find(i => i[0] === cur) || items[0])[1], h('span',{class:'v'}, 'v.' + APP_V)), h('p',{class:'muted', style:'margin:0;max-width:70ch'}, 'Só quem pode editar esta página vê este separador. As alterações ficam visíveis para todos de imediato.')];
-  out.push(cur === 'chk' ? null : alertBar(), nav, {chk:checksCard, ins:viewIns, cfg:cfgCard, seg:segAdminCard, gtt:gttAdminCard, rev:reviewCard, avs:avisosCard, dat:dataCard, def:defAdminCard}[cur]());
-  return out;
+  const go = (k, sub) => () => { SEC.adm = k; if (sub) SEC.ins = sub; doRender(); window.scrollTo(0, 0); }, v = h('span',{class:'v'}, 'v.' + APP_V), cur = ADM[SEC.adm] ? SEC.adm : 'home';
+  if (cur !== 'home'){ const bar = areaBar(true, ADM[cur], v); bar.prepend(h('button',{class:'bk2', 'aria-label':'Voltar à Organização', onclick:go('home')}, navIcon('M15 18l-6-6 6-6')));
+    return [bar, {chk:checksCard, ins:viewIns, cfg:cfgCard, seg:segAdminCard, rev:reviewCard, avs:avisosCard, dat:dataCard, def:defAdminCard}[cur]()]; }
+  const ped = Object.values(S.regs).filter(r => r.estado === 'pendente'), un = orgUnreadL(), byUid = uidAth(), rv = effList().flatMap(d => d.all.filter(x => x.fl && !x.ap && !x.rj).map(x => ({d, x}))), ck = orgChecks().filter(x => x.lvl !== 'info' && x.act !== 'ped'), dif = ck.filter(x => x.act && x.act.fix).length;
+  const names = A => A.slice(0, 2).join(' e ') + (A.length > 2 ? ' e mais ' + (A.length - 2) : ''), row = (ic, t, s, n, f) => n ? h('button',{class:'flr', onclick:f}, (()=>{ const s0 = navIcon(ic); s0.setAttribute('class', 'sig'); return s0; })(), h('span',{class:'f'}, h('strong',{}, t), h('small',{}, s)), h('span',{class:'tag2 w num'}, String(n))) : null;
+  const rows = [row(NAVI.reg[1], plural(ped.length, 'inscrição por aprovar', 'inscrições por aprovar'), names(ped.map(r => nm1(r))), ped.length, go('ins', 'ped')),
+    row('M4 5h16v11H9l-5 4z', plural(un.length, 'mensagem por responder', 'mensagens por responder'), un.length ? nm1(byUid[un[0]]) + ': ' + String((lastRp(un[0]) || {}).b || '').slice(0, 60) : '', un.length, go('avs')),
+    row(NAVI.atv[1], plural(rv.length, 'tempo suspeito', 'tempos suspeitos'), names([...new Set(rv.map(y => nm1(athById(y.d.a))))]), rv.length, go('rev')),
+    row('M12 4l9 16H3z M12 10v4 M12 17h.01', plural(ck.length, 'verificação a fazer', 'verificações a fazer'), dif ? plural(dif, 'dificuldade não bate certo', 'dificuldades não batem certo') : 'Dados em falta ou que não batem certo', ck.length, go('chk'))].filter(Boolean);
+  const tl = (k, l, ic, n, sub) => h('button',{onclick:go(k, sub)}, (()=>{ const s0 = navIcon(ic); s0.setAttribute('class', 'sig'); return s0; })(), l, n != null ? h('span',{class:'num'}, String(n)) : null);
+  return [areaBar(true, 'Por tratar', v), rows.length ? h('section',{class:'wbox'}, h('div',{class:'fl'}, rows)) : h('div',{class:'notice f'}, 'Está tudo tratado.'),
+    h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Gerir'), h('div',{class:'ogrid'}, tl('seg', 'Caminhos', NAVI.seg[1], S.segs.length), tl('ins', 'Atletas', NAVI.reg[1], S.ath.filter(a => !a.ex).length, 'ath'), tl('avs', 'Mensagens', 'M4 5h16v11H9l-5 4z'), tl('cfg', 'Configuração', 'M4 7h10 M18 7h2 M16 5v4 M4 17h2 M10 17h10 M8 15v4'), tl('chk', 'Verificações', 'M5 12l5 5L20 7'), tl('rev', 'Revisão', NAVI.atv[1]), tl('dat', 'Cópia de dados', 'M12 4v12 M7 11l5 5 5-5 M4 20h16'), tl('def', 'O meu PIN', ICON_GEAR)))];
 }
 function field(label, input, hint){ return h('label',{class:'stack', style:'gap:4px'}, h('span',{class:'lbl'}, label), input, hint ? h('span',{class:'small muted'}, hint) : null); }
 const PERFIS = ['Subida','Descida','Cumeada','Loop'], NIVEIS = ['Fácil','Moderado','Difícil','Muito difícil','Extremo'];
@@ -2634,30 +2787,31 @@ function gttAdminCard(){
     h('tbody',{}, S.segs.map(sg => h('tr',{}, h('td',{class:'small'}, pad2(sg.n) + ' · ' + sg.nome), h('td',{}, cell(sg,'M','nome')), h('td',{}, cell(sg,'M','t')), h('td',{}, cell(sg,'F','nome')), h('td',{}, cell(sg,'F','t'))))))));
   return card;
 }
-function cfgCard(){
-  const c = cfg(); const save = patch => safe(()=>S.db.doc('config/main').set(Object.assign({}, c, patch)), 'Configuração guardada.');
-  const tog = (k, l) => h('label',{class:'row', style:'gap:8px'}, h('input',{type:'checkbox', checked:!!c[k], onchange:e=>save({[k]:e.target.checked})}), l);
-  const num = (k, step) => h('input',{type:'number', value:c[k], step:step||1, onchange:e=>save({[k]:+e.target.value})});
-  return h('div',{class:'card stack'}, h('h3',{},'Configuração'),
-    h('div',{class:'stack', style:'gap:8px'}, tog('open','Submissões abertas'), tog('periodOn','Aplicar período oficial (tentativas fora dele não contam)'), tog('hide','Quinzena Cega: ocultar classificações a quem não é da organização (1–15 dez)')),
-    h('div',{class:'grid2'},
-      h('div',{class:'row'}, field('Início', h('input',{type:'date', value:c.from, onchange:e=>save({from:e.target.value})})), field('Fim', h('input',{type:'date', value:c.to, onchange:e=>save({to:e.target.value})}))),
-      h('div',{class:'row'}, field('Pódio', h('select',{onchange:e=>save({podiumBy:e.target.value})}, h('option',{value:'genero', selected:c.podiumBy==='genero'}, 'Por género (Guardião/Guardiã)'), h('option',{value:'todos', selected:c.podiumBy==='todos'}, 'Único')))),
-      h('div',{class:'row'}, field('Tolerância GPS (m)', num('R')), field('Velocidade média máx. (m/s)', num('maxRun', .1), (c.maxRun*3.6).toFixed(1) + ' km/h'))),
-    h('div',{class:'row'}, field('Contacto da organização', h('input',{type:'text', value:c.contacto||'', placeholder:'email ou telefone', style:'min-width:260px', onchange:e=>save({contacto:e.target.value.trim().slice(0,80)})}), 'Aparece em “A minha área”, nas Ações rápidas.')),
-    h('h3',{style:'font-size:1rem;margin:0'},'Datas e canais do Regulamento'),
-    h('div',{class:'row'}, field('Fecho das inscrições', h('input',{type:'text', value:c.dtInscr||'', placeholder:'ex.: 31 de janeiro de 2027', style:'min-width:240px', onchange:e=>save({dtInscr:e.target.value.trim().slice(0,60)})}), 'Art. 2.3'),
-      field('Noite dos Guardiões', h('input',{type:'text', value:c.dtNoite||'', placeholder:'ex.: 18 de dezembro de 2027, Fundão', style:'min-width:240px', onchange:e=>save({dtNoite:e.target.value.trim().slice(0,80)})}), 'Art. 9.1'),
-      field('Dúvidas e reclamações', h('input',{type:'text', value:c.canal||'', placeholder:'ex.: grupo WhatsApp ou e-mail', style:'min-width:240px', onchange:e=>save({canal:e.target.value.trim().slice(0,120)})}), 'Art. 12.4 (se vazio, usa o contacto acima)')),
-    h('div',{class:'row'}, field('Animação do “Como funciona” (link https para MP4, WebM ou GIF)', h('input',{type:'text', value:c.animUrl||'', placeholder:'https://…/animacao.mp4', style:'min-width:300px', onchange:e=>save({animUrl:e.target.value.trim().slice(0,300)})}), 'Vazio: aparece a animação dos Guardiões, feita para o site.')),
-    h('h3',{style:'font-size:1rem;margin:0'},'Pontuação'),
-    h('div',{class:'stack', style:'gap:10px'},
-      h('div',{class:'row'}, field('Pódio do mês 1.º/2.º/3.º', h('input',{type:'text', value:c.podium.join('/'), size:8, onchange:e=>{ const p = e.target.value.split(/[\/,; ]+/).map(Number).filter(isFinite); if (p.length) save({podium:p}); }})), field('Check-in', num('checkin')), field('máx. por caminho/mês', num('checkinMax'))),
-      h('div',{class:'row'}, field('Roubo: líder do mês', num('stealMonth')), field('Guardião da época', num('stealSeason'))),
-      h('div',{class:'row'}, field('Metade: n.º (0 = automático)', num('halfAt')), field('pontos', num('halfBonus')), field('Todos: n.º (0 = todos)', num('allAt')), field('pontos', num('allBonus'))),
-      h('div',{class:'row'}, field('Dia de Ataque: pontos', num('treinoPts')), field('máximo', num('treinoMax')))
-    ),
-    h('p',{class:'small muted', style:'margin:0'}, 'Só contam atividades de corrida. Tentativas acima da velocidade máxima (sinal de bicicleta ou carro) ou com saltos de GPS vão para revisão em vez de contarem logo.'));
+function cfgCard(){ // as regras lêem-se como texto; nada muda para ninguém até carregares em Guardar
+  const c = cfg(), D = S.cfgD = S.cfgD || {}, V = k => k in D ? D[k] : c[k], same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const prev = h('div',{class:'small muted'}), bar = h('div',{class:'cfsave'});
+  const top = cf => { const sv = S.cfg; S.cfg = Object.assign({}, sv, cf); try { return C.rankRows(standings('all')).filter(r => r.total > 0).slice(0, 3).map(r => nm1(athById(r.id)) + ' ' + r.total).join(', '); } finally { S.cfg = sv; } };
+  const now = top({}), upd = () => { const n = Object.keys(D).length; bar.hidden = !n; const t = n ? top(D) : now; prev.textContent = !now && !t ? 'Ainda não há pontos na época.' : t === now ? 'Com estas regras, os primeiros são: ' + now + '.' : 'Hoje: ' + now + '. Com as novas regras: ' + t + '.'; };
+  const set = (k, v) => { if (same(v, c[k]) || (v === '' && c[k] == null)) delete D[k]; else D[k] = v; upd(); };
+  const mk = (val, dflt, lbl, on, step) => { const i = h('input',{type:'number', class:'nin' + (val !== dflt ? ' ch' : ''), value:val, min:0, step:step || 1, inputmode:'decimal', 'aria-label':lbl, oninput:e=>{ const v = parseFloat(e.target.value); if (!isFinite(v) || v < 0) return; i.classList.toggle('ch', v !== dflt); on(v); }}); return i; };
+  const n = (k, lbl, step) => mk(V(k), c[k], lbl, v => set(k, v), step), pd = i => mk(V('podium')[i] || 0, c.podium[i] || 0, 'Pontos do ' + (i + 1) + '.º lugar do mês', v => { const p = V('podium').slice(); p[i] = v; set('podium', p); });
+  const txt = (k, ph, max) => h('input',{type:'text', value:V(k) || '', placeholder:ph, maxlength:max, oninput:e=>set(k, e.target.value.trim())}), date = k => h('input',{type:'date', value:V(k), onchange:e=>{ if (e.target.value) set(k, e.target.value); }});
+  const tog = (k, l, s) => h('label',{class:'tgl'}, h('input',{type:'checkbox', checked:!!V(k), onchange:e=>set(k, e.target.checked)}), h('span',{class:'stack', style:'gap:0'}, h('strong',{}, l), s ? h('small',{class:'small muted'}, s) : null));
+  const p = (...k) => h('p',{class:'cft'}, ...k), sec = (t, ...k) => h('section',{class:'card stack', style:'gap:10px'}, h('h3',{}, t), ...k);
+  const kmh1 = v => Math.round(v * 36) / 10;
+  bar.append(h('button',{class:'b o', onclick:()=>{ S.cfgD = {}; doRender(); }}, 'Repor'), h('button',{class:'b a', onclick:async()=>{ const patch = Object.assign({}, D); if (patch.from && patch.to && patch.from > patch.to) return toast('O fim da época é antes do início.');
+    if (await safe(()=>S.db.doc('config/main').set(Object.assign({}, cfg(), patch)), 'Configuração guardada.')){ S.cfgD = {}; doRender(); } }}, 'Guardar'));
+  upd();
+  return [
+    sec('Pontuação', p('No fim do mês, o 1.º de cada caminho ganha ', pd(0), ' pontos, o 2.º ', pd(1), ' e o 3.º ', pd(2), '.'), p('Roubar a liderança do mês vale ', n('stealMonth', 'Pontos por roubar a liderança do mês'), ' pontos. Roubar o bordão da época vale ', n('stealSeason', 'Pontos por roubar o bordão da época'), '.'),
+      p('Cada passagem num caminho dá ', n('checkin', 'Pontos por passagem'), ' ponto, até ', n('checkinMax', 'Máximo de passagens por caminho e mês'), ' vezes por caminho e mês.'), p('Fazer metade dos caminhos vale ', n('halfBonus', 'Pontos por metade dos caminhos'), ' pontos. Fazer todos vale ', n('allBonus', 'Pontos por todos os caminhos'), '.'),
+      p('Um Dia de Ataque vale ', n('treinoPts', 'Pontos por Dia de Ataque'), ' pontos, até ', n('treinoMax', 'Máximo de pontos em Dias de Ataque'), ' na época.'),
+      field('O pódio é', h('select',{onchange:e=>set('podiumBy', e.target.value)}, h('option',{value:'genero', selected:V('podiumBy')==='genero'}, 'Por género (Guardião e Guardiã)'), h('option',{value:'todos', selected:V('podiumBy')==='todos'}, 'Único, todos juntos'))),
+      h('details',{}, h('summary',{class:'small'}, 'Quantos caminhos são «metade» e «todos»'), p('Metade conta a partir de ', n('halfAt', 'Caminhos para metade'), ' caminhos e todos a partir de ', n('allAt', 'Caminhos para todos'), '. Com 0, a conta é automática.')), h('div',{class:'notice f'}, prev)),
+    sec('Época', tog('open', 'Submissões abertas', 'Os atletas podem carregar atividades'), tog('periodOn', 'Só contar tempos dentro da época', 'O que for corrido antes ou depois não conta'), tog('hide', 'Quinzena Cega', 'Esconde as classificações a todos menos à organização, de 1 a 15 de dezembro'), h('div',{class:'g2b'}, field('Início', date('from')), field('Fim', date('to')))),
+    sec('Deteção no GPS', p('Uma corrida conta se passar a menos de ', n('R', 'Tolerância do GPS em metros'), ' metros do traçado.'), p('Acima de ', mk(kmh1(V('maxRun')), kmh1(c.maxRun), 'Velocidade média máxima em km/h', v => set('maxRun', kmh1(c.maxRun) === v ? c.maxRun : Math.round(v / 3.6 * 1000) / 1000), .1), ' km/h de média, o tempo vai para revisão em vez de contar logo.')),
+    sec('Regulamento e contactos', h('div',{class:'cfg-f'}, field('Fecho das inscrições (art. 2.3)', txt('dtInscr', 'ex.: 31 de janeiro de 2027', 60)), field('Noite dos Guardiões (art. 9.1)', txt('dtNoite', 'ex.: 18 de dezembro de 2027, Fundão', 80)), field('Contacto da organização', txt('contacto', 'email ou telefone', 80)), field('Dúvidas e reclamações (art. 12.4)', txt('canal', 'ex.: grupo WhatsApp ou e-mail', 120), 'Se ficar vazio, usa o contacto da organização.'), field('Animação do «Como funciona»', txt('animUrl', 'https://…/animacao.mp4', 300), 'Link para MP4, WebM ou GIF. Vazio: aparece a animação dos Guardiões.'))),
+    bar];
 }
 /* --- ferramenta de traçados --- */
 function prepCut(act){
