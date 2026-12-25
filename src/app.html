@@ -510,7 +510,15 @@ button.b,label.b{justify-content:center;text-align:center} .tw{position:relative
 .duel{display:grid;gap:0;border:1px solid var(--terra);border-radius:16px;padding:4px 14px;background:var(--glass)} .duo{display:flex;justify-content:space-between;gap:12px} .duo .dsp{font-size:1.7rem}
 .actbar{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:10px;background:var(--bg);padding:10px 20px;margin-inline:-20px;border-top:1px solid var(--line)} .actbar .b{min-height:48px} .actbar .b.t{flex:1} @media (min-width:1000px){.actbar{position:static;border:0;padding:0;margin:0} .actbar .b.t{flex:0 1 auto;padding-inline:28px}} @media (max-width:560px){.actbar{margin-inline:-16px;padding-inline:16px}}
 @media (max-width:640px){ .t10 .dk{display:none} } @media (min-width:641px){ .t10 .mbd{display:none} }
+/* lista densa */
+.dl{display:grid} @media (min-width:1000px){.dl{grid-template-columns:1fr 1fr;column-gap:40px} .dl>.b{grid-column:1/-1}} .dlr{min-height:60px;gap:11px;padding:8px 0} .dlr:hover strong{color:var(--terra)} .dlr:focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-radius:8px} .dls{flex:none;width:66px;text-align:right;font-size:.82rem;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis} .dls.g{color:var(--terra)}
+.sln{width:62px;height:30px;flex:none;display:block;overflow:visible} .sln path{fill:none;stroke:var(--terra);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round} .sln path.a{fill:var(--terra-soft);stroke:none} .sln circle{fill:var(--ink)} .sln.big{width:100%;height:130px} .sln.big path{stroke-width:2.6} .chk1 .sln path{stroke:var(--warn)} .chk1 .sln path.a{fill:var(--warn-soft)}
+.osel{width:auto!important;max-width:62%;min-height:44px;background-color:transparent;border:0!important;font-weight:700;text-align:right;padding-left:0;font-size:.92rem} .pstep.am i{background:var(--warn)}
+/* carregar: passos */
+.umap .tmap.big{height:220px;min-height:0;aspect-ratio:auto} .umap .tmapw>.small{display:none}
+.ustp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px} .ustp li{border-top:6px solid var(--line2);border-radius:3px;padding-top:8px;font-size:.88rem;color:var(--muted)} .ustp .ok,.ustp .on{border-color:var(--terra)} .ustp .on{color:var(--ink);font-weight:700} .ubar{display:flex;gap:10px}
 /* resumo */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media (min-width:760px){.doors{grid-template-columns:repeat(3,1fr)}} .door{display:grid;justify-items:start;gap:1px;min-height:96px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer} .door svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px} .door small{color:var(--muted);font-size:.84rem} .door.on{background:var(--terra-soft);border-color:var(--accent-line)} .door.on small{color:var(--terra);font-weight:700} .door:hover{border-color:var(--terra)} .door:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .st4{display:grid;grid-template-columns:repeat(4,1fr);text-align:center} .st4 .dsp{font-size:1.75rem} .st4 small{display:block;color:var(--muted);font-size:.82rem;margin-top:3px} .cm10{grid-template-columns:repeat(10,1fr);gap:5px} .cm10 button{min-height:0;aspect-ratio:1;font-size:.76rem;border-radius:7px;padding:0} @media (min-width:1000px){.cm10{max-width:640px}}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px} .mspk{width:58px;height:26px;flex:none;overflow:visible} .mspk path{fill:none;stroke:var(--terra);stroke-width:2} .trn{width:100%;height:84px;overflow:visible;display:block} .trn path{fill:none;stroke:var(--terra);stroke-width:2.5;vector-effect:non-scaling-stroke}
 /* conversa */
@@ -1180,10 +1188,10 @@ function aspirantes(){
 function viewSub(){
   const c = cfg(), out = [], aid = myAid(), withTrace = S.segs.filter(hasTrace).length;
   out.push(h('h2',{},'Carregar atividade'));
-  if (S.upDone) out.push(upDoneCard());
+  if (S.upDone) out.push(upDoneCard()); else out.push(upSteps());
   if (withTrace < S.segs.length && !S.upDone) out.push(h('div',{class:'card notice w'}, h('strong',{}, `${withTrace} de ${S.segs.length} caminhos têm traçado de referência. `), withTrace ? 'Só esses são detetados nos teus GPX.' : 'A organização ainda está a preparar os traçados.'));
   if (S.admin){
-    const sel = h('select',{onchange:e=>{ S.target = e.target.value; S.pending = []; doRender(); }},
+    const sel = h('select',{onchange:e=>{ S.target = e.target.value; S.pending = []; S.upStep = 0; doRender(); }},
       h('option',{value:'self', selected:S.target==='self'}, 'A minha própria inscrição'),
       S.ath.map(a => h('option',{value:'m:'+a.id, selected:S.target==='m:'+a.id}, 'Em nome de: ' + athLabel(a))));
     out.push(h('div',{class:'card stack'}, h('div',{class:'row'}, h('span',{class:'lbl'},'Organização · carregar para'), sel), h('p',{class:'small muted', style:'margin:0'}, 'Em nome de um atleta serve para quem não consegue carregar por si: os tempos ficam associados a essa inscrição.')));
@@ -1205,7 +1213,7 @@ function viewSub(){
     pend ? null : (()=>{ const i = navIcon(NAVI.sub[1]); i.setAttribute('class', 'sig g'); i.style.cssText = 'width:44px;height:44px'; return i; })(),
     h('label',{class:'b ' + (pend ? 'o' : 't'), for:'gpxin', style:'min-height:52px;padding-inline:28px'}, S.busy ? 'A analisar…' : pend ? 'Juntar outro ficheiro' : 'Escolher o ficheiro da corrida'), inp,
     pend ? null : h('div',{class:'small muted'}, 'GPX, FIT, TCX ou o ZIP do Garmin. O ficheiro não fica guardado, só os tempos.'));
-  if (pend) out.push(pendingView(target), drop);
+  if (pend) out.push(pendingView(target), S.upStep === 2 ? null : drop);
   else { const D = devicePick(); out.push(drop, plusBox('expo', 'Onde encontro o ficheiro?', h('div',{class:'stack', style:'gap:12px'}, D.el, exportSteps(D.cur)))); }
   if (target && target.kind === 'm') out.push(myTimes(target));
   return out;
@@ -1302,7 +1310,7 @@ async function handleFiles(files){
     } catch(e){ console.error(e); item.err = e && e.message && /ZIP|navegador|FIT|compressão/.test(e.message) ? e.message : 'Ficheiro inválido.'; }
     res.push(item);
   }
-  S.pending = res.concat(S.pending); S.busy = false; doRender();
+  S.pending = res.concat(S.pending); S.busy = false; S.upStep = 1; doRender(); window.scrollTo(0, 0);
 }
 function pendingView(target){
   if (!S.pending.length) return null;
@@ -1311,25 +1319,37 @@ function pendingView(target){
   // se o mesmo caminho aparece duas vezes, só o melhor tempo é destaque
   const res = new Map(); for (const r of all) res.set(r, aid ? outcome(r, aid) : {k:r.fl || r.out ? 'no' : 'pb', tag:r.out ? 'Fora do período' : r.fl ? 'Vai para revisão' : 'Detetado', c:r.fl || r.out ? 'w' : 's', t:r.fl || ''});
   const top = aid ? all.filter(r => r.use && ['b','pb'].includes(res.get(r).k)).sort((x, y) => outRank[res.get(x).k] - outRank[res.get(y).k] || x.t - y.t)[0] : null;
-  for (const it of S.pending){
-    const head = h('div',{class:'row', style:'justify-content:space-between'}, h('strong',{style:'overflow-wrap:anywhere;min-width:0'}, it.f), it.rows.length ? h('span',{class:'tag2 s'}, plural(it.rows.length, 'caminho detetado', 'caminhos detetados')) : it.date ? h('span',{class:'muted small'}, fmtDT(it.date)) : null);
-    if (it.err){ box.append(h('div',{class:'notice'}, head, h('div',{}, it.err))); continue; }
-    if (!it.rows.length){ box.append(h('div',{class:'notice w'}, head, h('div',{}, 'Nenhum caminho detetado neste percurso.'))); continue; }
-    box.append(head);
-    if (it.rows.includes(top)) box.append(heroRes(top, res.get(top)));
-    box.append(h('div',{class:'card', style:'padding:4px 14px'}, h('div',{class:'fl'}, it.rows.map(r => { const sg = segByN(r.s), o = res.get(r);
-      return h('label',{class:'flr', style:r.out ? null : 'cursor:pointer'}, h('input',{type:'checkbox', checked:r.use, disabled:r.out, 'aria-label':'Incluir o caminho ' + r.s, style:'width:22px;height:22px;flex:none', onchange:e=>{ r.use = e.target.checked; doRender(); }}),
-        h('span',{class:'f'}, h('strong',{}, pad2(r.s) + ' ' + (sg ? sg.nome : '')), h('small',{}, r === top ? fmtDT(r.st) + ', ' + kmh(r.len, r.t) : [o.tag + (o.t ? '.' : ''), o.t].filter(Boolean).join(' '))), h('strong',{class:'num'}, C.fmtTime(r.t))); }))));
-  }
-  const clear = h('button',{class:'b o', style:'min-height:50px', onclick:()=>{ S.pending = []; doRender(); }}, 'Limpar');
-  if (!target){ box.append(h('div',{class:'notice w'}, h('strong',{}, 'Pré-visualização. '), 'Estes tempos só podem ser guardados depois de a tua inscrição estar aprovada. ', h('button',{class:'linkb', onclick:()=>goTab('reg')}, 'Ir para a Inscrição')), h('div',{}, clear)); return box; }
-  box.append(h('div',{style:'display:flex;gap:10px'}, clear, !total ? null : h('button',{class:'b t', style:'min-height:50px;flex:1', onclick:async e=>{
-      const btn = e.currentTarget; btn.disabled = true;
-      const rows = all.filter(r => r.use), sum = rows.map(r => ({r, o:res.get(r)}));
+  const reset = () => { S.pending = []; S.upStep = 0; doRender(); window.scrollTo(0, 0); }, step = n => { S.upStep = n; doRender(); window.scrollTo(0, 0); };
+  const bar = (back, bl, next) => h('div',{class:'ubar'}, h('button',{class:'b o', style:'min-height:50px', onclick:back}, bl), next);
+  const prevT = r => { const m = aid && segStand(r.s, aid, gOf(athById(aid))).me; return m ? m.t : null; };
+  if (S.upStep === 2 && target && total){ // confirmar
+    const rows = all.filter(r => r.use), rest = rows.filter(r => r !== top);
+    if (top) box.append(heroRes(top, res.get(top)));
+    if (rest.length) box.append(h('div',{class:'card', style:'padding:4px 14px'}, h('div',{class:'fl'}, rest.map(r => { const sg = segByN(r.s), o = res.get(r); return h('div',{class:'flr'}, h('span',{class:'nb'}, pad2(r.s)), h('span',{class:'f'}, h('strong',{}, sg ? sg.nome : ''), h('small',{}, [o.tag + '.', o.t].filter(Boolean).join(' '))), h('strong',{class:'num'}, C.fmtTime(r.t))); }))));
+    box.append(h('p',{class:'small muted', style:'margin:0'}, 'Os tempos ficam em nome de ' + athName(athById(aid)) + ' e aparecem nas Atividades.'));
+    box.append(bar(() => step(1), 'Voltar', h('button',{class:'b t', style:'min-height:50px;flex:1', onclick:async e=>{
+      const btn = e.currentTarget; btn.disabled = true; const sum = rows.map(r => ({r, o:res.get(r)}));
       let n = 0; const ok = await safe(async()=>{ n = await saveAttempts(target, rows); }); btn.disabled = false;
-      if (ok){ if (!n) toast('Esses tempos já estavam registados.'); else S.upDone = sum.sort((x, y) => outRank[x.o.k] - outRank[y.o.k]); S.pending = []; doRender(); window.scrollTo(0, 0); } }}, total === 1 ? 'Confirmar e publicar' : `Publicar ${total} tempos`)));
+      if (ok){ if (!n) toast('Esses tempos já estavam registados.'); else S.upDone = sum.sort((x, y) => outRank[x.o.k] - outRank[y.o.k]); reset(); } }}, total === 1 ? 'Publicar o tempo' : `Publicar ${total} tempos`)));
+    return box;
+  }
+  box.append(h('h3',{}, all.length ? 'Encontrámos ' + plural(all.length, 'caminho', 'caminhos') : 'Não encontrámos caminhos'));
+  for (const it of S.pending){
+    if (it.err || !it.rows.length){ box.append(h('div',{class:it.err ? 'notice' : 'notice w'}, h('strong',{style:'overflow-wrap:anywhere'}, it.f), h('div',{}, it.err || 'Nenhum caminho detetado neste percurso.'))); continue; }
+    if (S.pending.length > 1) box.append(h('strong',{class:'small', style:'overflow-wrap:anywhere'}, it.f));
+    box.append(h('div',{class:'card', style:'padding:4px 14px'}, h('div',{class:'fl'}, it.rows.map(r => { const sg = segByN(r.s), o = res.get(r), pt = prevT(r);
+      return h('label',{class:'flr', style:r.out ? null : 'cursor:pointer'}, h('input',{type:'checkbox', checked:r.use, disabled:r.out, 'aria-label':'Incluir o caminho ' + r.s, style:'width:22px;height:22px;flex:none', onchange:e=>{ r.use = e.target.checked; doRender(); }}),
+        h('span',{class:'f'}, h('strong',{}, pad2(r.s) + ' ' + (sg ? sg.nome : '')), h('small',{class:'num'}, C.fmtTime(r.t) + (pt != null ? ', contra ' + C.fmtTime(pt) : ', ' + kmh(r.len, r.t)))), h('span',{class:'tag2 ' + o.c}, UTAG[o.tag] || o.tag)); }))));
+  }
+  const marc = [...new Set(all.filter(r => r.use).map(r => r.s))].map(segByN).filter(x => x && hasTrace(x));
+  if (marc.length) box.append(h('div',{class:'umap'}, tileMap(null, {items:marc.map(sg => ({sg, st:'perto'})), sel:()=>null, onPick:()=>{}})));
+  if (all.length) box.append(h('p',{class:'small muted', style:'margin:0'}, 'Tira o visto ao que não queres guardar.'));
+  if (!target) box.append(h('div',{class:'notice w'}, h('strong',{}, 'Pré-visualização. '), 'Estes tempos só podem ser guardados depois de a tua inscrição estar aprovada. ', h('button',{class:'linkb', onclick:()=>goTab('reg')}, 'Ir para a Inscrição')));
+  box.append(bar(reset, 'Voltar', target && all.length ? h('button',{class:'b t', style:'min-height:50px;flex:1', disabled:!total, onclick:()=>step(2)}, 'Continuar') : null));
   return box;
 }
+const UTAG = {'Roubas o bordão':'Bordão', 'Melhoras o teu bordão':'Bordão', 'Melhor tempo teu':'Recorde teu', 'Conta como passagem':'Passagem', 'Vai para revisão':'Revisão', 'Fora do período':'Fora'};
+function upSteps(){ const n = S.pending.length ? S.upStep || 1 : 0; return h('ol',{class:'ustp', 'aria-label':'Passos'}, ['Ficheiro','Caminhos','Confirmar'].map((l, i) => h('li',{class:i < n ? 'ok' : i === n ? 'on' : '', 'aria-current':i === n ? 'step' : null}, l))); }
 function myTimes(target){
   const L = effList().filter(d => d.a === target.aid).sort((x, y) => x.s - y.s);
   const g = gOf(athById(target.aid)), blind = cfg().hide && !S.admin;
@@ -1451,7 +1471,7 @@ function viewSeg(){
   if (!S.segF || !Array.isArray(S.segF.perfil)) S.segF = defF();
   const F = S.segF; F.d = [Math.min(F.d[0], dMax), Math.min(F.d[1], dMax)]; F.hh = [Math.min(F.hh[0], hMax), Math.min(F.hh[1], hMax)];
   const PERFIS_F = ['Subida','Descida','Cumeada','Loop'];
-  const ORD = [['desn-d','Desnível: maior para menor'], ['desn-a','Desnível: menor para maior'], ['dist-d','Distância: maior para menor'], ['dist-a','Distância: menor para maior'], ['nivel-d','Dificuldade: maior para menor'], ['nivel-a','Dificuldade: menor para maior']];
+  const ORD = [['desn-d','Maior desnível'], ['desn-a','Menor desnível'], ['dist-d','Mais longos'], ['dist-a','Mais curtos'], ['nivel-d','Mais difíceis'], ['nivel-a','Mais fáceis']];
   const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const locs = [...new Set(S.segs.map(x => x.localidade).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
   const nFmt = n => n.toLocaleString('pt-PT', {maximumFractionDigits:1});
@@ -1517,15 +1537,16 @@ function viewSeg(){
     tagsEl.replaceChildren(...tg.map(([t, fn, clr]) => h('button',{class:'ftag' + (clr ? ' clr' : ''), 'aria-label':(clr ? '' : 'Remover filtro ') + t, onclick:()=>{ fn(); rows(); pills(); showPanel(); }}, t, clr ? null : h('i',{'aria-hidden':'true'}, '✕'))));
     tagsEl.hidden = !tg.length;
     if (vMapa){ list.className = 'stack'; list.removeAttribute('role'); list.replaceChildren(...mapaView()); return; }
-    const N1 = S.segN || 12, tagOf = x => { const e = est1(x), ld = e.ss ? e.ss.lead : e.L && e.L[0], la = ld && athById(ld.a), who = ld && nm1(la);
-      if (e.k === 'holder') return ['g', gM === 'F' ? 'És a Guardiã' : 'És o Guardião']; if (e.gap) return ['s', 'A ' + gapTxt(e.gap) + ' ' + doN(la)]; if (e.k === 'done') return ['s', 'Feito'];
-      if (blindM) return ['', aidM ? 'Por fazer' : x.tipo]; return ld ? ['', who + ', ' + C.fmtTime(ld.t)] : ['s', 'Bordão livre']; };
-    list.replaceChildren(...(L.length ? L.slice(0, N1).map(x => { const [tc, tt] = tagOf(x);
-        return h('button',{class:'ck', role:'listitem', 'aria-label':'Abrir o caminho ' + x.nome, onclick:()=>{ S.segSel = x.n; S.segOpen = true; doRender(); window.scrollTo(0, 0); }},
-          photo(x, 118, [h('span',{class:'pht-t'}, pad2(x.n) + ' ' + x.nome)]),
-          h('span',{class:'ck-b'}, h('span',{class:'num', style:'white-space:nowrap'}, km(x.dist) + ', ' + Math.round(x.desn || 0) + ' m ' + (x.tipo === 'Descida' ? '↓' : '↑')), h('span',{class:'tag2 ' + tc}, tt))); })
-      : [h('div',{class:'card empty', style:'grid-column:1/-1'}, 'Nenhum caminho com estes filtros.')]),
-      ...(L.length > N1 ? [h('button',{class:'b o', style:'grid-column:1/-1;min-height:48px', onclick:()=>{ S.segN = N1 + 12; rows(); }}, 'Mostrar mais ' + Math.min(12, L.length - N1) + ' (faltam ' + (L.length - N1) + ')')] : []));
+    const N1 = S.segN || 20, tagOf = x => { const e = est1(x), ld = e.ss ? e.ss.lead : e.L && e.L[0], who = ld && nm1(athById(ld.a));
+      if (e.k === 'holder') return ['g', 'Guardas', 1]; if (e.gap) return ['g', 'A ' + gapTxt(e.gap)]; if (e.k === 'done') return ['g', 'Feito'];
+      if (blindM) return ['', aidM ? 'Por fazer' : '']; return !ld ? ['g', 'Livre'] : aidM ? ['', 'Por fazer'] : ['', who]; };
+    list.className = 'dl';
+    list.replaceChildren(...(L.length ? L.slice(0, N1).map(x => { const [tc, tt, dono] = tagOf(x);
+        return h('button',{class:'flr dlr', role:'listitem', 'aria-label':'Abrir o caminho ' + x.n + ', ' + x.nome + '. ' + tt, onclick:()=>{ S.segSel = x.n; S.segOpen = true; doRender(); window.scrollTo(0, 0); }},
+          h('span',{class:'nb' + (dono ? ' g' : '')}, pad2(x.n)), h('span',{class:'f'}, h('strong',{}, x.nome), h('small',{class:'num'}, km(x.dist) + ', ' + Math.round(x.desn || 0) + ' m ' + (x.tipo === 'Descida' ? '↓' : '↑'))),
+          segLine(x), h('span',{class:'dls ' + tc}, tt)); })
+      : [h('div',{class:'card empty'}, 'Nenhum caminho com estes filtros.')]),
+      ...(L.length > N1 ? [h('button',{class:'b o', style:'min-height:48px;margin-top:12px', onclick:()=>{ S.segN = N1 + 20; rows(); }}, 'Mostrar mais ' + Math.min(20, L.length - N1) + ' (faltam ' + (L.length - N1) + ')')] : []));
   };
   const IC_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   const icon = svg => { const sp = h('span',{class:'fico'}); sp.innerHTML = svg; return sp; };
@@ -1552,7 +1573,7 @@ function viewSeg(){
     d: () => [dual('d', dMax, .5, 'km', 'Distância')],
     hh: () => [dual('hh', hMax, 10, 'm', 'Desnível')]
   };
-  const PILLS = [['ord', null], ['perfil', 'Perfil'], ['loc', 'Localidade'], ['dif', 'Dificuldade'], ['d', 'Distância'], ['hh', 'Desnível']];
+  const PILLS = [['perfil', 'Perfil'], ['loc', 'Localidade'], ['dif', 'Dificuldade'], ['d', 'Distância'], ['hh', 'Desnível']];
   const ordShort = () => { const [a, d] = F.ord.split('-'); return ({desn:'Desnível', dist:'Distância', nivel:'Dificuldade'})[a] + (d === 'a' ? ' ↑' : ' ↓'); };
   const pillVal = k => k === 'ord' ? (ORD.find(o => o[0] === F.ord) || ORD[0])[1] : k === 'd' ? (dChanged(F) ? nFmt(F.d[0]) + '–' + nFmt(F.d[1]) + ' km' : '') : k === 'hh' ? (hChanged(F) ? F.hh[0] + '–' + F.hh[1] + ' m' : '') : (F[k].length ? String(F[k].length) : '');
   const showPanel = () => { panel.hidden = !openK; if (openK) { panel.replaceChildren(...[].concat(BODY[openK]()).flat()); } };
@@ -1565,17 +1586,18 @@ function viewSeg(){
   };
   const onDoc = e => { if (!e.target.isConnected) return; if (openK && !e.target.closest('.fbar,.fdd')) { openK = null; showPanel(); pills(); } };
   document.removeEventListener('click', window.__fddDoc || (()=>{})); window.__fddDoc = onDoc; document.addEventListener('click', onDoc);
-  const q = h('input',{type:'search', value:F.q, placeholder:'Procurar caminho', 'aria-label':'Procurar caminho por nome ou localidade', autocomplete:'off', style:'flex:1;min-height:46px', oninput:e=>{ F.q = e.target.value; S.segN = 12; rows(); }});
+  const q = h('input',{type:'search', value:F.q, placeholder:'Procurar caminho', 'aria-label':'Procurar caminho por nome ou localidade', autocomplete:'off', style:'flex:1;min-height:46px', oninput:e=>{ F.q = e.target.value; S.segN = 20; rows(); }});
   const fbox = h('div',{class:'stack', style:'gap:10px', hidden:!S.segFil}, pillsEl, panel), nF = nAct(F);
-  const fb = h('button',{class:'icb' + (S.segFil ? ' on' : ''), 'aria-label':'Filtros e ordem', 'aria-expanded':String(!!S.segFil), onclick:()=>{ S.segFil = !S.segFil; fbox.hidden = !S.segFil; fb.classList.toggle('on', S.segFil); fb.setAttribute('aria-expanded', String(S.segFil)); }}, navIcon('M4 7h16 M7 12h10 M10 17h4'), nF ? h('em',{class:'num'}, String(nF)) : null);
+  const fb = h('button',{class:'icb' + (S.segFil ? ' on' : ''), 'aria-label':'Filtros', 'aria-expanded':String(!!S.segFil), onclick:()=>{ S.segFil = !S.segFil; fbox.hidden = !S.segFil; fb.classList.toggle('on', S.segFil); fb.setAttribute('aria-expanded', String(S.segFil)); }}, navIcon('M4 7h16 M7 12h10 M10 17h4'), nF ? h('em',{class:'num'}, String(nF)) : null);
   const mb = h('button',{class:'icb', 'aria-label':vMapa ? 'Ver em lista' : 'Ver no mapa', onclick:()=>{ S.segView = vMapa ? 'lista' : 'mapa'; doRender(); }}, navIcon(vMapa ? 'M8 6h12 M8 12h12 M8 18h12 M4 6h.01 M4 12h.01 M4 18h.01' : 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14'));
   const cn = v => S.segs.filter(x => estOK(x, v)).length;
   const E = orgM ? [] : aidM ? [['','Todos'],['todo','Por fazer'], ...(blindM ? [] : [['meu','Guardo'],['perto','Ao alcance'],['livre','Livres']])] : blindM ? [] : [['','Todos'],['livre','Livres'],['com','Com Guardião']];
   if (F.est && !E.some(e => e[0] === F.est)) F.est = '';
-  const chipsE = E.length ? h('div',{class:'chips2', role:'group', 'aria-label':'Estado'}, E.map(([v, l]) => h('button',{'aria-pressed':String(F.est === v), onclick:()=>{ F.est = v; S.segN = 12; doRender(); }}, l + ' ' + cn(v)))) : null;
+  const chipsE = E.length ? h('div',{class:'chips2', role:'group', 'aria-label':'Estado'}, E.map(([v, l]) => h('button',{'aria-pressed':String(F.est === v), onclick:()=>{ F.est = v; S.segN = 20; doRender(); }}, l + ' ' + cn(v)))) : null;
   rows(); pills();
   const orgSw = vMapa && S.admin ? h('div',{class:'seg', role:'group', 'aria-label':'Ver como', style:'justify-self:start'}, h('button',{'aria-pressed':String(!orgM), onclick:()=>{ S.mapOrg = false; doRender(); }}, 'Participante'), h('button',{'aria-pressed':String(orgM), onclick:()=>{ S.mapOrg = true; doRender(); }}, 'Organização')) : null;
-  return [h('div',{class:'stack', style:'gap:12px'}, h('div',{class:'sec-h'}, h('h2',{},'Caminhos'), count), h('div',{style:'display:flex;gap:9px'}, q, fb, mb), fbox, chipsE, tagsEl, orgSw), list];
+  const ord = vMapa ? null : h('select',{class:'osel', 'aria-label':'Ordenar', onchange:e=>{ F.ord = e.target.value; rows(); pills(); }}, ORD.map(([v, l]) => h('option',{value:v, selected:F.ord === v}, l)));
+  return [h('div',{class:'stack', style:'gap:12px'}, h('h2',{},'Caminhos'), h('div',{style:'display:flex;gap:9px'}, q, fb, mb), fbox, chipsE, tagsEl, orgSw, h('div',{class:'row', style:'justify-content:space-between;flex-wrap:nowrap'}, count, ord)), list];
 }
 function segDetail(sg, nav){
   const out = [], aidD = myAid(), blindD = cfg().hide && !S.admin, ELd = effList();
@@ -1666,6 +1688,16 @@ function viewComo(){
       st(4, 'Rouba o bordão', 'Se fores o mais rápido, o caminho passa a ser teu.', null, true)),
     h('div',{class:'row'}, h('button',{class:'b t', style:'min-height:48px', onclick:()=>goTab(aid ? 'sub' : 'reg')}, aid ? 'Carregar atividade' : 'Inscrever-me'), h('button',{class:'b o', style:'min-height:48px', onclick:()=>{ goTab('reg'); setTimeout(openReg, 60); }}, 'Ler o Regulamento')),
     h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Em imagens'), animSlot())];
+}
+/* desenho pequeno de cada caminho: o perfil da subida ou, enquanto não houver altitude, o traçado visto de cima */
+function segLine(sg, big){
+  const W = big ? 300 : 62, H = big ? 110 : 30, p = big ? 6 : 3, P = segProfile(sg);
+  if (P){ const lo = Math.min(...P.e), sp = Math.max(Math.max(...P.e) - lo, 20), d = P.e.map((v, i) => (i ? 'L' : 'M') + (P.d[i] / P.L * W).toFixed(1) + ' ' + (H - 2 - (v - lo) / sp * (H - 6)).toFixed(1)).join('');
+    return sv('svg',{viewBox:`0 0 ${W} ${H}`, class:'sln' + (big ? ' big' : ''), 'aria-hidden':'true'}, sv('path',{d:d + `L${W} ${H}L0 ${H}Z`, class:'a'}), sv('path',{d})); }
+  if (!hasTrace(sg)) return h('span',{class:'sln'});
+  const Q = segXY(sg), xs = Q.map(q => q[0]), ys = Q.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), k = Math.min((W - 2 * p) / Math.max(x1 - x0, 1), (H - 2 * p) / Math.max(y1 - y0, 1)), ox = (W - (x1 - x0) * k) / 2, oy = (H - (y1 - y0) * k) / 2;
+  const F2 = Q.map(q => [ox + (q[0] - x0) * k, H - oy - (q[1] - y0) * k]), z = F2[F2.length - 1];
+  return sv('svg',{viewBox:`0 0 ${W} ${H}`, class:'sln' + (big ? ' big' : ''), 'aria-hidden':'true'}, sv('path',{d:F2.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('')}), sv('circle',{cx:z[0].toFixed(1), cy:z[1].toFixed(1), r:big ? 5 : 2.6}));
 }
 /* ===== Perfil de altitude ===== */
 function segProfile(sg){
@@ -1783,21 +1815,30 @@ function resumo(a, aid, blind){
   const st = myStats(aid), g = st.g, F = g === 'F', N = S.segs.length, R = myStanding(aid, g), done = new Set(effList().filter(d => d.a === aid && d.h.length).map(d => d.s)), out = [];
   const title = !blind && st.r.wins ? (F ? 'Guardiã' : 'Guardião') + ' de ' + plural(st.r.wins, 'caminho', 'caminhos') : F ? 'Aspirante a Guardiã' : 'Aspirante a Guardião';
   out.push(h('div',{class:'row', style:'flex-wrap:nowrap;gap:12px'}, avatar(a), h('div',{class:'stack', style:'gap:0;min-width:0'}, h('strong',{style:'font-size:1.1rem'}, 'Olá, ' + nm1(a)), h('span',{class:'small muted'}, [title, a.esc ? escName(a.esc, a.g) : ''].filter(Boolean).join(' · ')))));
+  const nN = unreadN() + (passTodo() ? 1 : 0), nM = msgUnread() + dmUnread(), risco = R.mine.filter(x => x.margin != null && x.margin < 30).length;
+  const door = (k, l, ic, s0, on) => h('button',{class:'door' + (on ? ' on' : ''), onclick:()=>setEu(k)}, navIcon(ic), h('strong',{}, l), h('small',{}, s0));
   const m = mission(aid, g, blind);
   if (m) out.push(photo(m.s, 210, [h('span',{class:'tag2 g'}, 'A tua próxima missão'), h('span',{class:'pht-t'}, m.s.nome), h('span',{class:'pht-s'}, m.txt)], ()=>openSeg(m.s.n)));
   const k = (v, l) => h('div',{}, h('div',{class:'dsp num'}, v), h('small',{}, l));
   out.push(h('div',{class:'st4'}, k(blind ? '—' : String(st.r.total||0), 'pontos'), k(blind || !st.pos ? '—' : st.pos + '.º', st.pos && !blind ? 'de ' + st.of : 'lugar'), k(blind ? '—' : String(st.r.wins||0), st.r.wins === 1 ? 'bordão' : 'bordões'), k(done.size + '/' + N, 'caminhos')));
+  out.splice(m ? 2 : 1, 0, h('div',{class:'doors', role:'navigation', 'aria-label':'A minha área'},
+    door('not', 'Notificações', ICON_BELL, nN ? plural(nN, 'nova', 'novas') : 'Nada de novo', nN), door('cx', 'Mensagens', 'M4 5h16v11H9l-5 4z', nM ? nM + ' por ler' : 'Tudo lido', nM),
+    door('tem', 'Os meus tempos', 'M12 8v5l3 2 M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M9 2h6', plural(done.size, 'caminho', 'caminhos')), door('evo', 'Evolução', NAVI.atv[1], 'Pontos por mês'),
+    door('bor', 'Os meus bordões', ICON_FLAG, blind ? 'Escondido por agora' : risco ? risco + ' em risco' : R.mine.length ? 'Guardas ' + R.mine.length : 'Ainda nenhum', !blind && risco), door('def', 'Definições', ICON_GEAR, 'Password e telemóvel', passTodo())));
   if (N){ const mineSet = new Set(blind ? [] : R.mine.map(x => x.sg.n)), d2 = [...done].filter(n => !mineSet.has(n)).length;
     out.push(h('section',{class:'stack', style:'gap:10px'}, h('div',{class:'sec-h'}, h('h3',{}, 'Mapa de conquistas'), h('span',{class:'small muted', style:'text-align:right'}, nextMilestone(done.size, N))),
       h('div',{class:'cmap cm10'}, S.segs.map(sg => h('button',{class:mineSet.has(sg.n) ? 'g' : done.has(sg.n) ? 'd' : '', 'aria-label':'Caminho ' + sg.n + ', ' + sg.nome + (mineSet.has(sg.n) ? ', guardas' : done.has(sg.n) ? ', concluído' : ', por fazer'), onclick:()=>openSeg(sg.n)}, pad2(sg.n)))),
       h('div',{class:'cmap-k'}, blind ? null : h('span',{}, h('i',{class:'g'}), mineSet.size + (F ? ' guardas' : ' guardas')), h('span',{}, h('i',{class:'d'}), plural(d2, 'concluído', 'concluídos')), h('span',{}, h('i',{}), (N - done.size) + ' por fazer')))); }
-  if (!blind){
-    const row = (x, sub, e) => h('button',{class:'flr', onclick:()=>openSeg(x.sg.n)}, h('span',{class:'nb' + (x.t != null ? ' g' : '')}, pad2(x.sg.n)), h('span',{class:'f'}, h('strong',{}, x.sg.nome), h('small',{}, sub)), e);
-    const risk = R.mine.filter(x => x.rival).slice(0, 3), near = R.reach.slice(0, 3);
-    if (risk.length) out.push(h('section',{class:'stack', style:'gap:4px'}, h('div',{class:'sec-h'}, h('h3',{}, 'A defender'), R.mine.length > risk.length ? h('button',{class:'linkb', onclick:()=>{ S.tmF = 'meu'; SEC.eu = 'tem'; doRender(); window.scrollTo(0, 0); }}, 'Ver as ' + R.mine.length + ' guardas') : null), h('div',{class:'fl'}, risk.map(x => row(x, x.rival + ' está logo atrás', h('strong',{class:'num ' + (x.margin < 30 ? 'am' : '')}, gapTxt(x.margin)))))));
-    if (near.length) out.push(h('section',{class:'stack', style:'gap:4px'}, h('h3',{}, 'Ao teu alcance'), h('div',{class:'fl'}, near.map(x => row(x, 'Guarda: ' + x.lead + '. Estás em ' + x.pos + '.º', h('strong',{class:'num g'}, gapTxt(x.gap)))))));
-  }
   return out;
+}
+/* bordões: o que guardas, do mais ameaçado para o mais seguro, e o que tens ao alcance */
+function bordoes(aid, blind){
+  if (blind) return [h('div',{class:'notice f'}, 'Quinzena Cega: os bordões aparecem quando acabar.')];
+  const R = myStanding(aid, gOf(athById(aid))), near = R.reach.slice(0, S.borN ? 99 : 5);
+  const row = (x, sub, e) => h('button',{class:'flr', onclick:()=>openSeg(x.sg.n)}, h('span',{class:'nb' + (x.pos ? '' : ' g')}, pad2(x.sg.n)), h('span',{class:'f'}, h('strong',{}, x.sg.nome), h('small',{}, sub)), e);
+  return [h('section',{class:'stack', style:'gap:4px'}, h('div',{class:'sec-h'}, h('h3',{}, 'A defender'), h('span',{class:'small muted'}, plural(R.mine.length, 'bordão', 'bordões'))),
+      R.mine.length ? h('div',{class:'fl'}, R.mine.map(x => row(x, x.rival ? x.rival + ' está logo atrás' : 'Sem rivais por agora', x.rival ? h('strong',{class:'num ' + (x.margin < 30 ? 'am' : '')}, gapTxt(x.margin)) : null))) : h('p',{class:'muted', style:'margin:0'}, 'Ainda não guardas nenhum bordão.')),
+    R.reach.length ? h('section',{class:'stack', style:'gap:4px'}, h('h3',{}, 'Ao teu alcance'), h('div',{class:'fl'}, near.map(x => row(x, 'Guarda: ' + x.lead + '. Estás em ' + x.pos + '.º', h('strong',{class:'num g'}, gapTxt(x.gap))))), R.reach.length > near.length ? h('button',{class:'linkb', style:'justify-self:start;min-height:44px', onclick:()=>{ S.borN = 1; doRender(); }}, 'Ver os outros ' + (R.reach.length - near.length)) : null) : null];
 }
 /* ===== Os meus tempos: tudo num separador ===== */
 function miniLine(A, big){ // tempos por tentativa, do mais antigo para o mais recente (mais baixo = mais rápido)
@@ -1808,7 +1849,7 @@ function miniLine(A, big){ // tempos por tentativa, do mais antigo para o mais r
 function timesView(aid, blind){
   const g = gOf(athById(aid)), EL = effList(), L = EL.filter(d => d.a === aid).map(d => { const val = d.all.filter(x => !x.rj && !x.out && (!x.fl || x.ap)).sort((x, y) => x.st - y.st), best = val.slice().sort((x, y) => x.t - y.t)[0], ss = segStand(d.s, aid, g, EL), nx = ss.i === 0 ? ss.L[1] : null;
     return {d, sg:segByN(d.s), val, best, ss, lead:!blind && best && ss.i === 0, gap:!blind && ss.i > 0 ? ss.me.t - ss.lead.t : null, marg:nx ? nx.t - ss.me.t : null, last:Math.max(...d.all.map(x => x.st))}; });
-  const extra = [plusBox('tmEvo', 'Pontos por mês', evolution(aid, null, blind)), plusBox('tmHis', 'Histórico de carregamentos', uploadHistory(aid))];
+  const extra = [plusBox('tmHis', 'Histórico de carregamentos', uploadHistory(aid))];
   if (!L.length) return [h('div',{class:'card empty'}, 'Ainda sem tempos. Corre um caminho e carrega a atividade.')];
   const near = x => x.gap != null && x.gap / x.ss.lead.t < .15, FS = [['','Todos', L.length], ...(blind ? [] : [['meu','Guardo', L.filter(x => x.lead).length], ['perto','Ao alcance', L.filter(near).length]])];
   const f = FS.some(x => x[0] === S.tmF) ? S.tmF : '', ORDS = [...(blind ? [] : [['risco','Mais ameaçados']]), ['rec','Mais recentes'], ['n','Número do caminho']], o = ORDS.some(x => x[0] === S.tmO) ? S.tmO : ORDS[0][0];
@@ -2093,6 +2134,18 @@ function pushCard(){
     : 'Este navegador não recebe notificações. Experimenta o Chrome no Android ou a app no ecrã principal do iPhone.'));
   return box;
 }
+/* o que pede ação: quem disse que vem buscar um bordão que guardas e quem te roubou um nos últimos 30 dias */
+function alertas(aid){
+  const g = gOf(athById(aid)), EL = effList(), out = [], vis = new Set();
+  for (const n of myNotifs()){ const s = n.s[0], k = n.uid + '/' + s; if (!n.d || !s || vis.has(k)) continue; vis.add(k);
+    const ss = segStand(s, aid, g, EL); if (ss.i !== 0) continue; const r = n.who && ss.L.find(x => x.a === n.who.id);
+    out.push({k:'quer', uid:n.uid, who:n.who, s, m:r ? r.t - ss.me.t : 1e8, t:r ? 'Está a ' + gapTxt(r.t - ss.me.t) + ' de ti' : n.who && gOf(n.who) !== g ? 'Corre na outra classificação' : 'Ainda não fez tempo'}); }
+  const ok = x => !x.fl || x.ap, lim = Date.now() / 1000 - 30 * 86400;
+  for (const sg of S.segs){ const ss = segStand(sg.n, aid, g, EL); if (!ss.me || ss.i < 1) continue;
+    const B = EL.filter(d => d.s === sg.n && d.a !== aid && gOf(athById(d.a)) === g).flatMap(d => d.h.filter(x => ok(x) && x.t < ss.me.t).map(x => ({a:d.a, st:x.st}))).sort((p, q) => p.st - q.st)[0];
+    if (B && B.st > ss.me.st && B.st > lim) out.push({k:'roubo', uid:ownerOf(B.a), who:athById(B.a), s:sg.n, m:-B.st, t:'Estás a ' + gapTxt(ss.me.t - ss.lead.t) + ' do bordão, ' + agoTxt(B.st)}); }
+  return out.sort((p, q) => (p.k === 'quer' ? 0 : 1) - (q.k === 'quer' ? 0 : 1) || p.m - q.m).slice(0, 8);
+}
 function notifView(){
   const L = myNotifs(), seen = S.nSnap != null ? S.nSnap : (S.nSnap = myRx().seen || 0), N = S.nN || 8, out = [], G = new Map();
   if (L.length && L[0].at > (myRx().seen || 0) && !document.hidden){ clearTimeout(S.nTimer); S.nTimer = setTimeout(() => { if (S.tab === 'eu' && SEC.eu === 'not') markSeen().then(render); }, 2500); }
@@ -2100,15 +2153,18 @@ function notifView(){
   if (S.push == null){ S.push = '?'; pushCheck(); }
   if (S.push === 'off') out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:10px 14px'}, h('span',{class:'g'}, (()=>{ const s0 = navIcon(ICON_BELL); s0.setAttribute('class', 'sig'); return s0; })()), h('span',{class:'small', style:'flex:1'}, 'Recebe isto no telemóvel'), h('button',{class:'b t', disabled:!!S.pushBusy, onclick:pushOn}, S.pushBusy ? 'A ligar…' : 'Ligar')));
   if (passTodo()) out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:12px 14px;border-color:var(--warn)'}, h('span',{class:'stack', style:'gap:0;flex:1'}, h('strong',{}, 'Troca o PIN por uma password'), h('span',{class:'small muted'}, pinFim() ? 'O PIN de 5 algarismos já acabou.' : 'O PIN só funciona até 31 de janeiro.')), h('button',{class:'b t', style:'flex:none', onclick:()=>passPop()}, 'Trocar')));
-  if (!G.size){ out.push(h('div',{class:'card empty'}, 'Ainda sem notificações. Quando alguém reagir, comentar ou for buscar um bordão teu, aparece aqui.')); return out; }
-  const lista = P => { const u = [...new Set(P)]; return u.length < 2 ? u[0] : u.length === 2 ? u.join(' e ') : u[0] + ', ' + u[1] + ' e mais ' + (u.length - 2); };
-  out.push(h('div',{class:'stack', style:'gap:10px'}, ...[...G.values()].slice(0, N).map(A => {
-    const s0 = (A.find(n => n.s.length) || {s:[]}).s[0], sg = s0 && segByN(s0), novo = A.some(n => n.at > seen), re = A.filter(n => n.r.length), cs = A.filter(n => n.c != null).sort((p, q) => p.at - q.at), des = A.filter(n => n.d), em = [...new Set(re.flatMap(n => n.r))].sort();
-    return h('button',{class:'card stack', style:'gap:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%' + (novo ? ';border-color:var(--terra)' : ''), onclick:()=>{ if (s0) openSeg(s0); }},
-      h('span',{class:'row', style:'flex-wrap:nowrap;gap:12px'}, h('span',{class:'nb' + (novo ? ' g' : '')}, s0 ? pad2(s0) : '?'), h('span',{class:'stack', style:'gap:0;flex:1'}, h('strong',{}, sg ? sg.nome : 'Uma corrida tua'), h('small',{class:'small muted'}, (re.length ? lista(re.map(n => nm1(n.who))) + (new Set(re.map(n => n.uid)).size > 1 ? ' reagiram' : ' reagiu') + ', ' : '') + agoTxt(A[0].at))), em.length ? h('span',{'aria-hidden':'true'}, em.map(i => EMO[i][0]).join(' ')) : null, novo ? h('i',{class:'ndot', 'aria-label':'nova'}) : null),
-      ...cs.slice(-2).map(n => h('span',{}, h('strong',{}, nm1(n.who) + ': '), '«' + (n.c.length > 110 ? n.c.slice(0, 109) + '…' : n.c) + '»')), cs.length > 2 ? h('small',{class:'small muted'}, 'e mais ' + plural(cs.length - 2, 'comentário', 'comentários')) : null,
-      des.length ? h('span',{class:'am', style:'display:flex;gap:8px;align-items:center;font-weight:700'}, (()=>{ const s1 = navIcon(ICON_FLAG); s1.setAttribute('class', 'sig'); s1.style.cssText = 'width:18px;height:18px'; return s1; })(), lista(des.map(n => nm1(n.who))) + (new Set(des.map(n => n.uid)).size > 1 ? ' vão' : ' vai') + ' buscar o teu bordão') : null); })));
-  if (G.size > N) out.push(h('button',{class:'b o', style:'min-height:46px', onclick:()=>{ S.nN = N + 8; doRender(); }}, 'Ver mais'));
+  const aid = myAid(), al = cfg().hide && !S.admin ? [] : alertas(aid);
+  if (al.length) out.push(h('section',{class:'stack', style:'gap:8px'}, h('h3',{class:'am'}, al.some(x => x.k === 'quer') ? 'Querem o teu bordão' : 'Bordões roubados'), h('div',{class:'wbox'}, h('div',{class:'fl'}, al.map(x => h('div',{class:'flr'}, avatar(x.who || null, 'sm'),
+    h('span',{class:'f'}, h('strong',{}, (x.who ? nm1(x.who) : 'Alguém') + (x.k === 'quer' ? ' quer o ' : ' roubou-te o ') + pad2(x.s)), h('small',{}, x.t)), h('button',{class:'b a s', style:'min-height:44px;flex:none', onclick:()=>openSeg(x.s)}, x.k === 'quer' ? 'Defender' : 'Recuperar')))))));
+  const it = []; // comentários um a um; reações juntas por corrida
+  for (const [k, A] of G){ for (const n of A) if (n.c != null) it.push({at:n.at, who:n.who, s:n.s[0], t:'«' + (n.c.length > 110 ? n.c.slice(0, 109) + '…' : n.c) + '»', p:nm1(n.who)});
+    const re = A.filter(n => n.r.length); if (re.length){ const u = [...new Map(re.map(n => [n.uid, n])).values()]; it.push({at:re[0].at, who:u[0].who, s:re[0].s[0], t:nm1(u[0].who) + (u.length === 2 ? ' e ' + nm1(u[1].who) : u.length > 2 ? ' e mais ' + (u.length - 1) : '') + (u.length > 1 ? ' reagiram ' : ' reagiu ') + [...new Set(re.flatMap(n => n.r))].sort().map(e => EMO[e][0]).join(' '), p:''}); }
+    for (const n of A) if (n.d && !al.some(x => x.uid === n.uid && x.s === n.s[0])) it.push({at:n.at, who:n.who, s:n.s[0], t:nm1(n.who) + ' lançou-te um desafio', p:''}); }
+  it.sort((p, q) => q.at - p.at);
+  if (!it.length && !al.length){ out.push(h('div',{class:'card empty'}, 'Ainda sem notificações. Quando alguém reagir, comentar ou for buscar um bordão teu, aparece aqui.')); return out; }
+  if (it.length) out.push(h('section',{class:'stack', style:'gap:4px'}, h('h3',{}, 'Reações e comentários'), h('div',{class:'fl'}, it.slice(0, N).map(x => { const sg = x.s && segByN(x.s);
+    return h('button',{class:'flr', onclick:()=>{ if (x.s) openSeg(x.s); }}, avatar(x.who || null, 'sm'), h('span',{class:'f'}, h('strong',{}, x.t), h('small',{}, [x.p, sg ? pad2(x.s) + ' ' + sg.nome : '', agoTxt(x.at)].filter(Boolean).join(', '))), x.at > seen ? h('i',{class:'ndot', 'aria-label':'nova'}) : null); }))));
+  if (it.length > N) out.push(h('button',{class:'b o', style:'min-height:46px', onclick:()=>{ S.nN = N + 8; doRender(); }}, 'Ver mais'));
   if (S.push === 'na' || S.push === 'denied') out.push(h('button',{class:'linkb', style:'justify-self:start', onclick:()=>{ SEC.eu = 'def'; doRender(); window.scrollTo(0, 0); }}, 'Como receber isto no telemóvel'));
   return out;
 }
@@ -2411,26 +2467,24 @@ function viewEu(){
       h('div',{class:'card row', style:'justify-content:space-between'}, h('span',{}, 'Ainda não te inscreveste?'), h('button',{class:'b t', onclick:()=>goTab('reg')}, 'Fazer a inscrição')));
     return out;
   }
-  if (SEC.eu === 'evo' || SEC.eu === 'his'){ S.open[SEC.eu === 'evo' ? 'tmEvo' : 'tmHis'] = true; SEC.eu = 'tem'; }
-  const a = athById(aid), blind = cfg().hide && !S.admin;
-  const EU_TABS = [['res','Resumo','Resumo'],['not','Notificações','Notificações'],['cx','Mensagens','Caixa de entrada'],['tem','Tempos','Os meus tempos']];
-  const cur = SEC.eu === 'def' || EU_TABS.some(t => t[0] === SEC.eu) ? SEC.eu : 'res', setEu = k => { SEC.eu = k; S.cxChat = null; S.cxNew = false; doRender(); window.scrollTo(0, 0); };
+  if (SEC.eu === 'his'){ S.open.tmHis = true; SEC.eu = 'tem'; }
+  const a = athById(aid), blind = cfg().hide && !S.admin, NM = {res:'Resumo', not:'Notificações', cx:'Caixa de entrada', tem:'Os meus tempos', evo:'Evolução', bor:'Os meus bordões', def:'Definições'};
+  const cur = NM[SEC.eu] ? SEC.eu : 'res';
   if (cur === 'cx' && S.cxChat) return [chatView(S.cxChat)];
-  const signOut = async () => { await S.user.signOut(); location.reload(); }, nN = unreadN(), nM = msgUnread() + dmUnread();
-  const right = cur === 'cx' ? h('button',{class:'b t', style:'margin-left:auto;min-height:44px', onclick:()=>{ S.cxNew = !S.cxNew; doRender(); }}, S.cxNew ? 'Cancelar' : '+ Nova') : h('button',{class:'gear' + (cur === 'def' ? ' on' : ''), 'aria-label':cur === 'def' ? 'Fechar definições' : 'Definições', onclick:()=>setEu(cur === 'def' ? 'res' : 'def')}, navIcon(cur === 'def' ? 'M6 6l12 12 M18 6L6 18' : ICON_GEAR));
-  out.push(areaBar(false, cur === 'def' ? 'Definições' : EU_TABS.find(t => t[0] === cur)[2], right));
-  if (cur === 'def'){
-    out.push(passCard(aid), pushCard(),
-      h('div',{class:'row', style:'padding:8px 0 4px'}, h('button',{class:'b o', style:'min-height:46px', onclick:signOut}, 'Sair desta conta'), h('span',{class:'small muted'}, 'Para voltar a entrar precisas do nome e da password.')));
-    return out;
-  }
-  out.push(h('div',{class:'utabs', role:'tablist'}, EU_TABS.map(([k, l]) => h('button',{role:'tab', class:k === cur ? 'on' : '', 'aria-selected':String(k === cur), onclick:()=>setEu(k)}, l, (k === 'not' ? nN : k === 'cx' ? nM : 0) ? h('span',{class:'n'}, String(k === 'not' ? nN : nM)) : null))));
-  if (cur === 'res') out.push(...resumo(a, aid, blind));
+  const bar = areaBar(false, NM[cur], cur === 'cx' ? h('button',{class:'b t', style:'margin-left:auto;min-height:44px', onclick:()=>{ S.cxNew = !S.cxNew; doRender(); }}, S.cxNew ? 'Cancelar' : '+ Nova') : null);
+  if (cur !== 'res') bar.prepend(h('button',{class:'bk2', 'aria-label':'Voltar ao Resumo', onclick:()=>setEu('res')}, navIcon('M15 18l-6-6 6-6')));
+  out.push(bar);
+  if (cur === 'def') out.push(passCard(aid), pushCard(),
+      h('div',{class:'row', style:'padding:8px 0 4px'}, h('button',{class:'b o', style:'min-height:46px', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair desta conta'), h('span',{class:'small muted'}, 'Para voltar a entrar precisas do nome e da password.')));
+  else if (cur === 'res') out.push(...resumo(a, aid, blind));
   else if (cur === 'not') out.push(...notifView());
   else if (cur === 'cx') out.push(...inboxView());
+  else if (cur === 'evo') out.push(evolution(aid, null, blind));
+  else if (cur === 'bor') out.push(...bordoes(aid, blind));
   else out.push(...timesView(aid, blind));
   return out;
 }
+const setEu = k => { SEC.eu = k; S.cxChat = null; S.cxNew = false; if (k === 'not') S.nSnap = myRx().seen || 0; doRender(); window.scrollTo(0, 0); };
 
 /* ===== Classificação ===== */
 const CATS = [
@@ -2588,11 +2642,16 @@ function checksCard(){
     const ok = await safe(async()=>{ for (const it of A) await segDoc(it.act.fix).update({nivel:it.act.nivel, dif:NIVEIS[it.act.nivel - 1]}); }, A.length === 1 ? 'Dificuldade atualizada.' : A.length + ' dificuldades atualizadas.'); if (ok) S.difUndo = old; doRender(); };
   if (S.difUndo) out.push(h('div',{class:'notice f row', style:'justify-content:space-between'}, h('span',{}, plural(S.difUndo.length, 'dificuldade atualizada.', 'dificuldades atualizadas.')), h('button',{class:'b o', onclick:async()=>{ const A = S.difUndo; if (await safe(async()=>{ for (const x of A) await segDoc(x.n).update({nivel:x.nivel, dif:x.dif}); }, 'Reposto como estava.')) S.difUndo = null; doRender(); }}, 'Anular')));
   if (!dif.length && !rest.length) out.push(h('div',{class:'notice f'}, 'Tudo em ordem.'));
-  if (dif.length){ const all = S.open.difAll || dif.length <= 4, show = all ? dif : dif.slice(0, 3);
-    out.push(h('section',{class:'card stack', style:'gap:10px'}, h('div',{class:'sec-h'}, h('h3',{}, 'Dificuldade não bate certo'), h('span',{class:'tag2 w'}, String(dif.length))), h('p',{class:'small muted', style:'margin:0'}, 'A dificuldade guardada é diferente da calculada pela distância e pelo desnível.'),
-      h('div',{class:'fl'}, show.map(it => { const sg = segByN(it.act.fix); return h('div',{class:'flr', style:'flex-wrap:wrap'}, h('span',{class:'nb'}, pad2(sg.n)), h('span',{class:'f', style:'flex:1 1 180px'}, h('strong',{}, sg.nome), h('small',{}, h('s',{}, NIVEIS[sg.nivel - 1]), ' ', h('b',{class:'am'}, NIVEIS[it.act.nivel - 1]))), h('span',{style:'display:flex;gap:8px;margin-left:auto'}, h('button',{class:'b o s', style:'min-height:44px', onclick:()=>keep(it)}, 'Manter'), h('button',{class:'b a s', style:'min-height:44px', onclick:()=>apply([it])}, 'Mudar'))); })),
-      dif.length > show.length || S.open.difAll ? h('button',{class:'linkb', style:'justify-self:start', onclick:()=>{ S.open.difAll = !S.open.difAll; doRender(); }}, all ? 'Mostrar menos' : 'Ver os outros ' + (dif.length - show.length)) : null,
-      dif.length > 1 ? (S.difAsk ? h('div',{class:'g2b'}, h('button',{class:'b o', onclick:()=>{ S.difAsk = false; doRender(); }}, 'Cancelar'), h('button',{class:'b a', onclick:()=>apply(dif)}, 'Sim, mudar as ' + dif.length)) : h('button',{class:'b a', style:'min-height:48px', onclick:()=>{ S.difAsk = true; doRender(); }}, 'Mudar as ' + dif.length + ' para o valor calculado')) : null)); }
+  if (dif.length){ // um caminho de cada vez; «Ver depois» passa-o para o fim
+    S.chkSk = (S.chkSk || []).filter(n => dif.some(d => d.act.fix === n)); S.chkTot = Math.max(S.chkTot || 0, dif.length);
+    const q = dif.slice().sort((a, b) => S.chkSk.indexOf(a.act.fix) - S.chkSk.indexOf(b.act.fix)), it = q[0], sg = segByN(it.act.fix), de = NIVEIS[sg.nivel - 1], pa = NIVEIS[it.act.nivel - 1], feitos = S.chkTot - dif.length;
+    out.push(h('section',{class:'stack', style:'gap:12px'}, h('div',{class:'sec-h'}, h('strong',{}, (feitos + 1) + ' de ' + S.chkTot), S.difAsk || dif.length < 2 ? null : h('button',{class:'linkb', style:'min-height:44px', onclick:()=>{ S.difAsk = true; doRender(); }}, 'Aplicar a todos')),
+      h('div',{class:'pstep am', role:'progressbar', 'aria-label':'Verificações feitas', 'aria-valuemin':0, 'aria-valuemax':S.chkTot, 'aria-valuenow':feitos}, h('i',{style:'width:' + Math.round((feitos + 1) / S.chkTot * 100) + '%'})),
+      S.difAsk ? h('div',{class:'notice w stack', style:'gap:10px'}, h('span',{}, 'Mudar as ' + dif.length + ' dificuldades para o valor calculado?'), h('div',{class:'g2b'}, h('button',{class:'b o', onclick:()=>{ S.difAsk = false; doRender(); }}, 'Cancelar'), h('button',{class:'b a', onclick:()=>apply(dif)}, 'Sim, mudar as ' + dif.length))) : null,
+      h('div',{class:'card stack chk1', style:'gap:12px'}, h('div',{}, h('h3',{style:'font-size:1.7rem;margin:0'}, pad2(sg.n) + ' ' + sg.nome), h('span',{class:'muted'}, km(sg.dist) + ', ' + Math.round(sg.desn || 0) + ' m a ' + (sg.tipo === 'Descida' ? 'descer' : 'subir') + (sg.dist ? ', ' + Math.round((sg.desn || 0) / sg.dist * 100) + '%' : ''))), segLine(sg, true),
+        h('div',{style:'display:flex;justify-content:space-between;align-items:flex-end;gap:10px'}, h('div',{}, h('span',{class:'small muted'}, 'Guardada'), h('div',{class:'dsp', style:'font-size:1.45rem'}, de)), h('div',{style:'text-align:right'}, h('span',{class:'small muted'}, 'Calculada'), h('div',{class:'dsp am', style:'font-size:1.45rem'}, pa)))),
+      h('div',{class:'g2b'}, h('button',{class:'b o', style:'min-height:52px', onclick:()=>keep(it)}, 'Manter ' + de), h('button',{class:'b a', style:'min-height:52px', onclick:()=>apply([it])}, 'Usar ' + pa)),
+      dif.length > 1 ? h('button',{class:'linkb', style:'justify-self:center;min-height:44px', onclick:()=>{ S.chkSk = S.chkSk.filter(n => n !== sg.n).concat(sg.n); doRender(); }}, 'Ver depois') : null)); } else S.chkTot = 0;
   rest.sort((a, b) => order[a.lvl] - order[b.lvl]);
   if (rest.length) out.push(h('section',{class:'card', style:'padding:4px 14px'}, h('div',{class:'fl'}, rest.map(it => h(typeof it.act === 'string' ? 'button' : 'div',{class:'flr', onclick:typeof it.act === 'string' ? ()=>goCheck(it.act) : null}, h('span',{'aria-hidden':'true', style:'flex:none;width:10px;height:10px;border-radius:50%;background:' + ({bad:'var(--bad)', warn:'var(--warn)', info:'var(--track)'})[it.lvl]}), h('span',{class:'f'}, h('span',{style:'font-size:.95rem'}, (it.lvl === 'bad' ? 'Importante: ' : '') + it.txt)), typeof it.act === 'string' ? h('span',{class:'e', 'aria-hidden':'true'}, '›') : null)))));
   return out;
