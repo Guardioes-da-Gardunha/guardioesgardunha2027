@@ -509,8 +509,12 @@ button.b,label.b{justify-content:center;text-align:center} .tw{position:relative
 @media (max-width:420px){ .utabs button{padding:14px 6px;font-size:.86rem;gap:5px} .utabs{gap:0;justify-content:space-between} .utabs .n{padding:2px 6px;font-size:.7rem} }
 /* lenda */
 .cnt{font-size:1.5rem;font-variant-numeric:tabular-nums} .tease{font-family:var(--serif);font-size:1.24rem;line-height:1.6;color:var(--soft-text);margin:0;max-width:60ch}
-/* pin */
-.pinb{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:340px} .pinb input{position:absolute;inset:0;width:100%!important;height:100%;opacity:.011;border:0;padding:0;z-index:1;font-size:16px;letter-spacing:2.4em;cursor:pointer} .pinb i{height:56px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:1.5rem} .pinb i.k{border-color:var(--terra)} .pinb:focus-within i.n{outline:3px solid var(--terra);outline-offset:1px}
+/* password */
+.plb{font-weight:700;font-size:.95rem} .pwf{position:relative} .pwf input{width:100%!important;min-height:50px;padding-right:100px;font-size:1rem} .pwf button{position:absolute;right:4px;top:3px;height:44px;padding:0 12px;background:none;border:0;color:var(--terra);font:700 .88rem var(--body);cursor:pointer}
+.prl{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px;color:var(--muted);font-size:.9rem} .prl li{display:flex;align-items:center;gap:8px} .prl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round} .prl .ok{color:var(--terra)}
+.pform{gap:14px;max-width:460px;width:100%} .perr{margin:0;color:var(--warn);font-weight:600}
+#passp{position:fixed;inset:0;z-index:60;display:grid;place-items:end center} .pbk{position:absolute;inset:0;background:rgba(8,10,8,.78)} .psh{position:relative;width:min(500px,100%);max-height:94dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--line2);border-radius:20px 20px 0 0;padding:22px 20px calc(16px + env(safe-area-inset-bottom,0px));gap:14px} .psh h2{margin:0;outline:none} @media (min-width:640px){#passp{place-items:center} .psh{border-radius:20px;padding:28px}}
+.tmpp{display:grid;gap:6px;min-width:210px} .tmpp code{white-space:nowrap} .tmpp code{font:700 1.15rem var(--mono);letter-spacing:.04em;user-select:all}
 .g2b{display:grid;grid-template-columns:1fr 1fr;gap:10px} .g2b .b{min-height:48px} .pstep{height:6px;border-radius:3px;background:var(--line2);overflow:hidden} .pstep i{display:block;height:100%;background:var(--terra);transition:width .25s} .form2 .lbl{font-family:var(--body);font-size:.95rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)} .form2 input:not([type=checkbox]){width:100%;min-height:48px}
 .devs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px} .devs button{display:grid;justify-items:center;gap:8px;padding:18px 8px;border-radius:16px;border:1px solid var(--line2);background:var(--surface);color:var(--muted);font:700 1rem var(--body);cursor:pointer} .devs button[aria-pressed=true]{border-color:var(--terra);color:var(--ink);background:var(--terra-soft)} .devs svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 /* caminhos */
@@ -961,7 +965,7 @@ return { nivelSub, ESCALOES, idadeEpoca, escalaoOf, escLabel, escOptLabel, trace
 <script>
 (function(){
 'use strict';
-const APP_V = '261225.0228';
+const APP_V = '261225.0234';
 const DEF = {open:true, periodOn:false, from:'2027-01-01', to:'2027-12-15', hide:false, R:25, podium:[8,5,3], checkin:1, checkinMax:3, halfAt:0, halfBonus:25, allAt:0, allBonus:75, treinoPts:8, treinoMax:40, stealMonth:3, stealSeason:5, stealLegend:8, podiumBy:'genero', mod:'c', maxRun:6.5};
 const S = {db:null, user:null, dl:null, uid:null, admin:false, ready:false,
   segs:[], ath:[], claims:{}, rx:{}, cm:{}, ib:{}, rp:{}, dm:{}, dmseen:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
@@ -1154,6 +1158,7 @@ function doRender(){
   histTrack(); navSave(); try { updBadge(); } catch(e){ console.warn('badge', e); }
   const aid = myAid(), ma = aid && athById(aid), chat = S.tab === 'eu' && !!aid && SEC.eu === 'cx' && !!S.cxChat;
   document.body.classList.toggle('chat', chat);
+  if (aid && ma && !S.passAsked){ S.passAsked = true; setTimeout(passCheck, 0); }
   const bn = document.getElementById('bnav');
   if (bn){
     const L = aid ? [['eu','Início',NAVI.home[1]],['seg','Caminhos',NAVI.seg[1]],['sub','Carregar',NAVI.sub[1],1],['atv','Atividades',NAVI.atv[1]],['cls','Classif.',NAVI.cls[1]]]
@@ -1407,6 +1412,9 @@ function watchMyReg(){ if (!S.uid || S.admin || !S.db) return; if (myRegUnsub) m
 async function ensureMe(){ const id = await S.user.ensure(); if (id && S.uid !== id){ S.uid = id; watchMyReg(); } return id; }
 function errMsg(e, base){ const c = e && e.code; console.error(e);
   if (c === 'rate_limited') return 'Demasiadas tentativas. Espera uma hora.';
+  if (c === 'pass_weak') return 'Password demasiado fácil. Segue as regras e não uses o teu nome.';
+  if (c === 'pass_same') return 'Escolhe uma password diferente da atual.';
+  if (c === 'PGRST202') return 'As passwords ainda não estão ligadas. Avisa a organização.';
   if (c === 'anonymous_provider_disabled') return 'O login anónimo está desligado no Supabase (Authentication → Sign In / Providers → Allow anonymous sign-ins).';
   return base + ' (' + (c || (e && e.message) || 'erro') + ')'; }
 function copyText(t, msg){ const ok = () => toast(msg || 'Copiado.'); try { navigator.clipboard.writeText(t).then(ok, () => toast('Não foi possível copiar; seleciona o texto.')); } catch(e){ toast('Não foi possível copiar; seleciona o texto.'); } }
@@ -1464,13 +1472,57 @@ function orgFooter(){
 /* ===== Submeter ===== */
 function goTab(k, anim){ NAVY.y = 0; if (k === 'seg' && !S.segKeep) S.segOpen = false; S.segKeep = false; const from = PUB.indexOf(S.tab), to = PUB.indexOf(k); S.tab = k; try{ localStorage.setItem('g27tab',k); }catch(e){} doRender(); window.scrollTo(0,0);
   const m = document.getElementById('main'); if (from >= 0 && to >= 0 && from !== to){ m.classList.remove('in-l','in-r'); void m.offsetWidth; m.classList.add(to > from ? 'in-r' : 'in-l'); } }
-/* PIN de 5 algarismos, uma casa por algarismo */
-function pinBox(label, ac, value, on, full){
-  const box = h('div',{class:'pinb'}), inp = h('input',{type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:5, autocomplete:ac, 'aria-label':label, value:value || ''}), cells = [0,1,2,3,4].map(() => h('i',{'aria-hidden':'true'}));
-  const draw = () => cells.forEach((c, i) => { c.textContent = i < inp.value.length ? '●' : ''; c.className = i < inp.value.length ? 'k' : i === inp.value.length ? 'n' : ''; });
-  inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g,'').slice(0,5); draw(); if (on) on(inp.value); if (full && inp.value.length === 5) full(); });
-  box.append(inp, ...cells); box.inp = inp; box.clear = () => { inp.value = ''; draw(); if (on) on(''); }; draw(); return box;
+/* ===== Password (as regras são as mesmas do supabase/password.sql) ===== */
+const passRules = (p, nome) => { const l = p.toLowerCase(), w = String(nome || '').toLowerCase().split(/\s+/).filter(x => x.length >= 4);
+  return [[p.length >= 10 && p.length <= 128, '10 ou mais caracteres'], [p !== l && p !== p.toUpperCase(), 'Maiúsculas e minúsculas'], [/[0-9]/.test(p), 'Pelo menos um número'],
+    [!!p && !/(password|palavrapasse|gardunha|guardi|qwerty|abcdef|12345|54321|11111|00000)/.test(l) && !w.some(x => l.includes(x)), 'Sem o teu nome nem palavras óbvias']]; };
+const passOk = (p, nome) => passRules(p, nome).every(r => r[0]);
+function passField(label, ac, o){ // campo com «Mostrar» e, para uma password nova, a lista de regras a cumprir-se
+  o = o || {}; const inp = h('input',{type:'password', autocomplete:ac, maxlength:128, autocapitalize:'none', autocorrect:'off', spellcheck:false, 'aria-label':label, value:o.value || ''});
+  const eye = h('button',{type:'button', 'aria-pressed':'false', 'aria-label':'Mostrar ' + label.toLowerCase(), onclick:()=>{ const on = inp.type === 'password'; inp.type = on ? 'text' : 'password'; eye.textContent = on ? 'Esconder' : 'Mostrar'; eye.setAttribute('aria-pressed', String(on)); inp.focus(); }}, 'Mostrar');
+  const ul = o.rules ? h('ul',{class:'prl'}) : null, nome = () => typeof o.nome === 'function' ? o.nome() : o.nome;
+  const draw = () => { if (ul) ul.replaceChildren(...passRules(inp.value, nome()).map(([ok, t]) => h('li',{class:ok ? 'ok' : ''}, navIcon(ok ? 'M5 12l5 5L20 7' : 'M12 12h.01'), t, h('span',{class:'sr'}, ok ? ' (cumprido)' : ' (falta)')))); };
+  inp.addEventListener('input', () => { draw(); if (o.on) o.on(inp.value); }); draw();
+  const box = h('div',{class:'stack', style:'gap:6px'}, h('span',{class:'plb'}, label), h('div',{class:'pwf'}, inp, eye), o.hint ? h('span',{class:'small muted'}, o.hint) : null, ul); box.inp = inp; return box;
 }
+/* nome escondido, para o gestor de passwords do telemóvel guardar com a conta certa */
+const passUser = nome => h('input',{type:'text', class:'sr', name:'username', autocomplete:'username', value:nome || '', tabindex:-1, readonly:true, 'aria-hidden':'true'});
+/* formulário para escolher ou mudar a password. o: {nome, st, cur, ok, cta} */
+function passForm(o){
+  const temAtual = ['pin','temp','password'].includes(o.st) && o.cur == null, err = h('p',{class:'perr', role:'alert', hidden:true}), say = (t, f) => { err.textContent = t; err.hidden = !t; if (f) f.focus(); };
+  const cur = temAtual ? passField(o.st === 'pin' ? 'PIN atual' : o.st === 'temp' ? 'Password temporária' : 'Password atual', 'current-password', {hint:o.st === 'password' ? null : 'Esqueceste-te? Pede uma password temporária à organização.'}) : null;
+  const n1 = passField('Password nova', 'new-password', {rules:true, nome:o.nome}), n2 = passField('Repete a password nova', 'new-password');
+  const go = h('button',{type:'submit', class:'b t', style:'min-height:50px;width:100%'}, o.cta || 'Guardar password');
+  return h('form',{class:'stack pform', novalidate:true, onsubmit:async e=>{ e.preventDefault(); if (go.disabled) return; say('');
+      const c = cur ? cur.inp.value : o.cur || '', v = n1.inp.value;
+      if (cur && !c) return say(o.st === 'pin' ? 'Escreve o teu PIN atual.' : 'Escreve a password atual.', cur.inp);
+      if (!passOk(v, o.nome)) return say('A password nova ainda não cumpre todas as regras.', n1.inp);
+      if (v !== n2.inp.value) return say('As duas passwords não são iguais.', n2.inp);
+      go.disabled = true;
+      try { const r = await S.user.setPassword(c, v); if (r === 'errada'){ if (cur){ cur.inp.value = ''; } return say(o.st === 'pin' ? 'O PIN está errado.' : 'A password atual está errada.', cur && cur.inp); }
+        S.passSt = 'password'; toast('Password guardada.'); o.ok(); }
+      catch(x){ say(errMsg(x, 'Não foi possível guardar a password.')); } finally { go.disabled = false; } }},
+    passUser(o.nome), cur, n1, n2, err, go);
+}
+/* quem ainda tem PIN, ou uma password temporária, é chamado a escolher uma password */
+const passTodo = () => !!myAid() && ['pin','temp'].includes(S.passSt);
+async function passCheck(){ if (!myAid() || !S.user || !S.user.passState) return; try { S.passSt = await S.user.passState(); } catch(e){ console.warn('password', e); return; }
+  let later = null; try { later = sessionStorage.getItem('g27passLater'); } catch(e){} if (passTodo() && !(S.passSt === 'pin' && later)) passPop(); render(); }
+function passPop(cur, nome, done){ // cur: o que acabou de escrever para entrar (então não se volta a pedir)
+  const old = document.getElementById('passp'); if (old) old.remove();
+  const st = S.passSt, a = athById(myAid()), forced = cur != null || st === 'temp', bg = ['main','side','bnav'].map(i => document.getElementById(i)).concat(document.querySelector('header')).filter(Boolean);
+  const close = () => { const p = document.getElementById('passp'); if (p) p.remove(); bg.forEach(x => { x.inert = false; }); document.body.style.overflow = ''; };
+  const later = () => { try { sessionStorage.setItem('g27passLater', '1'); } catch(e){} close(); };
+  const p = h('div',{id:'passp', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'passp-t', onkeydown:e=>{ if (e.key === 'Escape' && !forced) later(); }}, h('div',{class:'pbk'}), h('div',{class:'psh stack'},
+    h('h2',{id:'passp-t', tabindex:-1}, 'Escolhe a tua password'),
+    h('p',{class:'muted', style:'margin:0'}, st === 'temp' ? 'A organização deu-te uma password temporária. Troca-a por uma que só tu saibas.' : 'O PIN de 5 algarismos vai acabar. A partir de agora entras com uma password, mais segura.'),
+    passForm({nome:nome || (a && a.nome), st, cur, ok:()=>{ close(); if (done) done(); else doRender(); }}),
+    forced ? h('button',{class:'linkb', style:'justify-self:center;min-height:44px', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair e fazer isto depois') : h('button',{class:'linkb', style:'justify-self:center;min-height:44px', onclick:later}, 'Agora não')));
+  document.body.append(p); bg.forEach(x => { x.inert = true; }); document.body.style.overflow = 'hidden'; setTimeout(() => { const t = document.getElementById('passp-t'); if (t) t.focus(); }, 60);
+}
+/* password temporária, fácil de ditar: sem letras que se confundem */
+function tempPass(){ const L = 'abcdefghjkmnpqrstuvwxyz', U = 'ABCDEFGHJKMNPQRSTUVWXYZ', D = '23456789', r = s => { const m = 256 - 256 % s.length, b = new Uint8Array(1); do crypto.getRandomValues(b); while (b[0] >= m); return s[b[0] % s.length]; };
+  return [0,1,2].map(() => r(U) + r(L) + r(L) + r(D)).join('-'); }
 /* ===== Quem está a carregar: nome (com pesquisa) + PIN ===== */
 function whoCard(){
   const real = S.ath.filter(a => !a.ex && a.uid);
@@ -1485,30 +1537,24 @@ function whoCard(){
   inp.addEventListener('focus', () => { if (sel){ inp.select(); } show(); }); inp.addEventListener('input', () => { if (S.who){ S.who = null; } show(); });
   inp.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
   card.append(h('div',{class:'cmb'}, inp, h('span',{class:'cmb-ic', 'aria-hidden':'true'}, '⌕'), list));
-  const pinLbl = h('span',{style:'font-weight:700'}, 'PIN');
-  if (!sel){ const p = pinBox('PIN', 'current-password', '', null, null); p.inp.addEventListener('focus', () => { p.inp.blur(); toast('Escolhe primeiro o teu nome.'); inp.focus(); });
-    card.append(pinLbl, p, h('p',{class:'small muted', style:'margin:0'}, 'O telemóvel fica a lembrar-se de ti. Esqueceste-te do PIN? Pede um novo à organização.')); }
+  if (!sel){ const p = passField('Password', 'current-password'); p.inp.addEventListener('focus', () => { p.inp.blur(); toast('Escolhe primeiro o teu nome.'); inp.focus(); });
+    card.append(p, h('p',{class:'small muted', style:'margin:0'}, 'Ainda tens o PIN de 5 algarismos? Escreve-o aqui. O telemóvel fica a lembrar-se de ti.')); }
   if (sel){
     if (!S.whoSt){ S.whoSt = '…'; S.user.pinStatus(sel.id).then(v => { S.whoSt = v; doRender(); }).catch(() => { S.whoSt = 'erro'; doRender(); }); }
     const st = S.whoSt;
-    const pin = h('input',{type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:5, autocomplete:'current-password', placeholder:'•••••', style:'width:8em;letter-spacing:.3em', oninput:e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); }});
     if (st === 'definido'){
-      let busy = false;
-      const go = async () => { const v = pb.inp.value; if (!/^\d{5}$/.test(v)) return toast('O PIN tem 5 algarismos.'); if (busy) return; busy = true;
-        try { const ok = await S.user.pinLogin(sel.id, v); if (!ok){ pb.clear(); pb.inp.focus(); return toast('PIN errado.'); } toast('Olá, ' + nm1(sel) + '!'); setTimeout(() => location.reload(), 400); }
-        catch(e){ toast(errMsg(e, 'Não foi possível entrar.')); } finally { busy = false; } };
-      const pb = pinBox('PIN', 'current-password', '', null, go);
-      pb.inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-      card.append(pinLbl, pb, h('button',{class:'b t', style:'min-height:48px;max-width:340px', onclick:go}, 'Entrar'), h('p',{class:'small muted', style:'margin:0'}, 'Esqueceste-te do PIN? Pede um novo à organização.'));
-      if (S.whoFoc !== sel.id){ S.whoFoc = sel.id; setTimeout(() => pb.inp.focus(), 60); }
+      const pf = passField('Password', 'current-password', {hint:'Ainda tens o PIN de 5 algarismos? Escreve-o aqui.'}), err = h('p',{class:'perr', role:'alert', hidden:true}), bt = h('button',{type:'submit', class:'b t', style:'min-height:50px;width:100%'}, 'Entrar'), say = t => { err.textContent = t; err.hidden = !t; };
+      card.append(h('form',{class:'stack pform', novalidate:true, onsubmit:async e=>{ e.preventDefault(); const v = pf.inp.value; if (!v) return say('Escreve a tua password.'); if (bt.disabled) return; bt.disabled = true; say('');
+          try { const k = await S.user.loginPass(sel.id, v); if (!k){ pf.inp.value = ''; pf.inp.focus(); return say('Password errada. Ao fim de 5 erros tens de esperar uma hora.'); }
+            const fim = () => { toast('Olá, ' + nm1(sel) + '!'); setTimeout(() => location.reload(), 400); };
+            if (k === 'pin' || k === 'temp'){ S.passSt = k; passPop(v, sel.nome, fim); } else fim(); }
+          catch(x){ say(errMsg(x, 'Não foi possível entrar.')); } finally { bt.disabled = false; } }},
+        passUser(sel.nome), pf, err, bt), h('p',{class:'small muted', style:'margin:0'}, 'Esqueceste-te da password? Pede uma temporária à organização.'));
+      if (S.whoFoc !== sel.id){ S.whoFoc = sel.id; setTimeout(() => pf.inp.focus(), 60); }
     } else if (st === 'criar'){
-      pin.setAttribute('autocomplete', 'new-password');
-      const pin2 = h('input',{type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:5, autocomplete:'new-password', placeholder:'•••••', style:'width:8em;letter-spacing:.3em', oninput:e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); }});
-      card.append(h('div',{class:'notice f'}, 'Ainda não tens PIN. Escolhe agora 5 algarismos: vais usá-los sempre que carregares atividades.'),
-        h('div',{class:'row'}, field('PIN novo', pin), field('Repete', pin2), h('button',{class:'b t', style:'align-self:flex-end', onclick:async()=>{ if (!/^\d{5}$/.test(pin.value)) return toast('O PIN tem 5 algarismos.'); if (pin.value !== pin2.value) return toast('Os dois PIN não são iguais.');
-          await safe(async()=>{ await S.user.setPin(pin.value); await S.user.pinLogin(sel.id, pin.value); }, 'PIN guardado.'); setTimeout(() => location.reload(), 400); }}, 'Guardar PIN')));
+      card.append(h('div',{class:'notice f'}, 'Ainda não tens password. Escolhe-a agora: é com ela que entras noutros aparelhos.'), passForm({nome:sel.nome, st:'none', cur:'', ok:()=>setTimeout(() => location.reload(), 400)}));
     } else if (st === 'sem_pin' || st === 'sem_conta'){
-      card.append(h('div',{class:'notice w'}, 'Esta inscrição ainda não tem PIN. Abre a página no telemóvel onde te inscreveste para o criares, ou pede um PIN à organização.'));
+      card.append(h('div',{class:'notice w'}, 'Esta inscrição ainda não tem password. Abre a app no telemóvel onde te inscreveste para a criares, ou pede uma à organização.'));
     } else card.append(h('p',{class:'small muted', style:'margin:0'}, 'A verificar…'));
   }
   return card;
@@ -1605,11 +1651,11 @@ function regForm(){
       if (!f.nasc || ageIn2027(f.nasc) == null || ageIn2027(f.nasc) < 10) return toast('Indica a data de nascimento.');
       const loc = f.loc.trim(); if (loc.length < 2) return toast('Indica a tua localidade.');
       if (step === 0) return next();
-      if (!/^\d{5}$/.test(f.pin)) return toast('O PIN tem de ter 5 algarismos.'); if (f.pin !== f.pin2) return toast('Os dois PIN não são iguais.');
+      if (!passOk(f.pin, f.nome)) return toast('A password ainda não cumpre todas as regras.'); if (f.pin !== f.pin2) return toast('As duas passwords não são iguais.');
       if (step === 1) return next();
       if (!f.ok) return toast('Tens de aceitar o Regulamento.');
-      await safe(async()=>{ await ensureMe(); await S.db.doc('regs/' + S.uid).set({nome, g:f.g, nasc:f.nasc, loc:loc.slice(0,60), contacto:f.contacto.trim().slice(0,80), at:Date.now(), estado:'pendente'}); await S.user.setPin(f.pin); f.pin = f.pin2 = ''; S.regStep = 0; doRender(); }, 'Inscrição enviada. Guarda o teu PIN.'); }},
-    h('div',{class:'row', style:'justify-content:space-between'}, h('strong',{}, ['Quem és','O teu PIN','Confirmar'][step]), h('span',{class:'small muted'}, 'passo ' + (step + 1) + ' de 3')), h('div',{class:'pstep'}, h('i',{style:'width:' + Math.round((step + 1) / 3 * 100) + '%'})),
+      await safe(async()=>{ await ensureMe(); await S.db.doc('regs/' + S.uid).set({nome, g:f.g, nasc:f.nasc, loc:loc.slice(0,60), contacto:f.contacto.trim().slice(0,80), at:Date.now(), estado:'pendente'}); if (await S.user.setPassword('', f.pin) === 'errada') throw new Error('Já tens uma password nesta conta. Entra com ela.'); f.pin = f.pin2 = ''; S.regStep = 0; doRender(); }, 'Inscrição enviada. Guarda a tua password.'); }},
+    h('div',{class:'row', style:'justify-content:space-between'}, h('strong',{}, ['Quem és','A tua password','Confirmar'][step]), h('span',{class:'small muted'}, 'passo ' + (step + 1) + ' de 3')), h('div',{class:'pstep'}, h('i',{style:'width:' + Math.round((step + 1) / 3 * 100) + '%'})),
     ...(step === 0 ? [
       field('Nome completo', h('input',{type:'text', value:f.nome, maxlength:60, autocomplete:'name', oninput:set('nome')})),
       h('div',{class:'stack', style:'gap:6px'}, h('span',{class:'lbl'}, 'Vais correr como'), h('div',{class:'g2b', role:'group', 'aria-label':'Género'}, [['F','Guardiã'],['M','Guardião']].map(([k, l]) => h('button',{type:'button', class:'b ' + (f.g === k ? 't' : 'o'), 'aria-pressed':String(f.g === k), onclick:()=>{ f.g = k; doRender(); }}, l)))),
@@ -1617,8 +1663,8 @@ function regForm(){
       field('Localidade', h('input',{type:'text', value:f.loc, maxlength:60, list:'locs', autocomplete:'address-level2', placeholder:'ex.: Alpedrinha', oninput:set('loc')}), 'Aparece junto ao teu nome.'), h('datalist',{id:'locs'}, LOCS.map(v => h('option',{value:v})))]
     : step === 1 ? [
       field('Telemóvel ou e-mail', h('input',{type:'text', value:f.contacto, maxlength:80, oninput:set('contacto')}), 'Só a organização vê. Serve para te ajudar se houver algum problema.'),
-      h('span',{class:'lbl'}, 'Escolhe um PIN de 5 algarismos'), pinBox('PIN novo', 'new-password', f.pin, v => { f.pin = v; }),
-      h('span',{class:'lbl'}, 'Repete o PIN'), pinBox('Repete o PIN', 'new-password', f.pin2, v => { f.pin2 = v; }), h('span',{class:'small muted'}, 'Vais usá-lo para entrar e carregar atividades.')]
+      passUser(f.nome), passField('Password', 'new-password', {rules:true, nome:f.nome, value:f.pin, on:v => { f.pin = v; }, hint:'Vais usá-la para entrar e carregar atividades. Podes usar símbolos e espaços.'}),
+      passField('Repete a password', 'new-password', {value:f.pin2, on:v => { f.pin2 = v; }})]
     : [h('div',{class:'fl'}, ...[['Nome', f.nome], ['Corres como', f.g === 'F' ? 'Guardiã' : 'Guardião'], ['Nascimento', fmtNasc(f.nasc) + (escOf(f.nasc) ? ', ' + escName(escOf(f.nasc), f.g) : '')], ['Localidade', f.loc], ['Contacto', f.contacto || 'não indicado']].map(([a, b]) => h('div',{class:'flr', style:'min-height:46px'}, h('span',{class:'muted', style:'flex:none;width:7em'}, a), h('span',{class:'f'}, h('strong',{}, b))))),
       h('label',{class:'chk'}, h('input',{type:'checkbox', checked:f.ok, onchange:set('ok')}), h('span',{}, 'Li e aceito o ', h('button',{type:'button', class:'linkb inl', onclick:e=>{ e.preventDefault(); openReg(); }}, 'Regulamento'), ' do Desafio Guardiões da Gardunha 2027.'))]),
     h('div',{style:'display:flex;gap:10px'}, step ? h('button',{type:'button', class:'b o', style:'min-height:50px', onclick:()=>{ S.regStep = step - 1; doRender(); }}, 'Voltar') : null, h('button',{class:'b t', type:'submit', style:'min-height:50px;flex:1'}, step < 2 ? 'Continuar' : 'Enviar inscrição')));
@@ -2330,7 +2376,7 @@ const myRx = () => (S.uid && S.rx[S.uid]) || {t:{}, seen:0};
 function rxOf(key){ const em = [0, 0, 0]; let des = 0; for (const doc of Object.values(S.rx)){ const r = (doc.t || {})[key]; if (!r) continue; rIdx(r).forEach(i => { if (i >= 0 && i < 3) em[i]++; }); if (r.d) des++; } return {em, des, any:em.some(Boolean) || des > 0}; }
 const rxTxt = tot => [...EMO.map((e, i) => tot.em[i] ? e[0] + ' ' + tot.em[i] : ''), tot.des ? plural(tot.des, 'desafio', 'desafios') : ''].filter(Boolean).join(' · ');
 async function setRx(g, patch){
-  const aid = myAid(); if (!aid){ toast('Entra com o nome e o PIN para reagires.'); goTab('eu'); return; }
+  const aid = myAid(); if (!aid){ toast('Entra com o nome e a password para reagires.'); goTab('eu'); return; }
   if (!S.db || !S.uid) return;
   const cur = myRx(), prev = (cur.t || {})[g.rk] || {r:[], d:0};
   const nx = Object.assign({}, prev, patch, {n:undefined, a:g.a.id, s:g.items.map(i => i.d.s), at:Math.floor(Date.now() / 1000)});
@@ -2370,6 +2416,7 @@ function bellItems(){
   if (lm) out.push({k:'m', who:'Organização', ini:'G', txt:(lm.k === 'me' ? 'Tu: ' : '') + lm.b, at:lm.at, u:msgUnread() > 0, go:() => openChat('org')});
   for (const p of dmPeerIds()){ const L = dmMsgs(p), l = L[L.length - 1], a = peerOf(p); if (!l) continue;
     out.push({k:'m', who:a ? athName(a) : 'Atleta', ath:a, txt:(l.k === 'me' ? 'Tu: ' : '') + l.b, at:l.at, u:dmUnreadP(p) > 0, go:() => openChat(p)}); }
+  if (passTodo()) out.push({k:'n', nodes:[h('strong',{}, 'Troca o PIN por uma password.'), ' O PIN vai acabar.'], at:Date.now() / 1000, u:true, go:() => { S.bellOpen = false; bellRender(); passPop(); }});
   const seen = myRx().seen || 0;
   for (const n of myNotifs().slice(0, 15)) out.push({k:'n', ath:n.who, nodes:notifText(n), at:n.at, u:n.at > seen, go:() => { markSeen(); S.bellOpen = false; const s0 = n.s[0]; if (s0){ S.segSel = s0; S.segOpen = true; S.segKeep = true; goTab('seg'); } else { SEC.eu = 'not'; goTab('eu'); } }});
   return out.sort((x, y) => y.at - x.at);
@@ -2400,7 +2447,7 @@ function bellRender(){
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.bellOpen){ S.bellOpen = false; bellRender(); } });
 function bellBtn(cls){
-  const n = unreadN() + msgUnread() + dmUnread();
+  const n = unreadN() + msgUnread() + dmUnread() + (passTodo() ? 1 : 0);
   return h('button',{class:'bell' + (cls ? ' ' + cls : ''), 'aria-label': n ? n + (n === 1 ? ' notificação nova' : ' notificações novas') : 'Notificações', onclick:e => toggleBell(e.currentTarget)}, navIcon(ICON_BELL), n ? h('span',{class:'bell-n num'}, n > 9 ? '9+' : String(n)) : null);
 }
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
@@ -2453,7 +2500,7 @@ function pushCard(){
   if (st === 'off' || st === 'on') box.append(h('ul',{class:'small muted', style:'margin:0;padding-left:18px'}, ...['Quando te roubam um bordão', 'Quando perdes a liderança do mês num caminho', 'Quando fecha o mês e ficas no pódio', 'Mensagens da organização', 'Comentários nas tuas atividades'].map(t => h('li',{}, t))));
   else if (st === 'denied') box.append(h('p',{class:'small muted', style:'margin:0'}, 'As notificações estão bloqueadas neste aparelho. Para as ligar, permite as notificações deste site nas definições do navegador e volta aqui.'));
   else if (st === 'na') box.append(h('p',{class:'small muted', style:'margin:0'}, IS_IOS && !IS_APP
-    ? 'No iPhone, as notificações só funcionam com a app no ecrã principal: no Safari toca em Partilhar → Adicionar ao ecrã principal, abre a app a partir desse ícone, entra com o teu nome e PIN e volta aqui.'
+    ? 'No iPhone, as notificações só funcionam com a app no ecrã principal: no Safari toca em Partilhar → Adicionar ao ecrã principal, abre a app a partir desse ícone, entra com o teu nome e password e volta aqui.'
     : 'Este navegador não recebe notificações. Experimenta o Chrome no Android ou a app no ecrã principal do iPhone.'));
   return box;
 }
@@ -2463,6 +2510,7 @@ function notifView(){
   for (const n of L){ if (!G.has(n.k)) G.set(n.k, []); G.get(n.k).push(n); }
   if (S.push == null){ S.push = '?'; pushCheck(); }
   if (S.push === 'off') out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:10px 14px'}, h('span',{class:'g'}, (()=>{ const s0 = navIcon(ICON_BELL); s0.setAttribute('class', 'sig'); return s0; })()), h('span',{class:'small', style:'flex:1'}, 'Recebe isto no telemóvel'), h('button',{class:'b t', disabled:!!S.pushBusy, onclick:pushOn}, S.pushBusy ? 'A ligar…' : 'Ligar')));
+  if (passTodo()) out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:12px 14px;border-color:var(--warn)'}, h('span',{class:'stack', style:'gap:0;flex:1'}, h('strong',{}, 'Troca o PIN por uma password'), h('span',{class:'small muted'}, 'O PIN de 5 algarismos vai acabar.')), h('button',{class:'b t', style:'flex:none', onclick:()=>passPop()}, 'Trocar')));
   if (!G.size){ out.push(h('div',{class:'card empty'}, 'Ainda sem notificações. Quando alguém reagir, comentar ou for buscar um bordão teu, aparece aqui.')); return out; }
   const lista = P => { const u = [...new Set(P)]; return u.length < 2 ? u[0] : u.length === 2 ? u.join(' e ') : u[0] + ', ' + u[1] + ' e mais ' + (u.length - 2); };
   out.push(h('div',{class:'stack', style:'gap:10px'}, ...[...G.values()].slice(0, N).map(A => {
@@ -2509,7 +2557,7 @@ async function mutCm(uid, fn){
   catch(e){ S.cm = before; doRender(); toast(errMsg(e, 'Não foi possível guardar o comentário.')); return false; }
 }
 async function addCm(g, text){
-  const aid = myAid(); if (!aid){ toast('Entra com o nome e o PIN para comentares.'); goTab('eu'); return false; }
+  const aid = myAid(); if (!aid){ toast('Entra com o nome e a password para comentares.'); goTab('eu'); return false; }
   text = String(text || '').trim().slice(0, CM_MAX); if (!text) return false;
   const ok = await mutCm(S.uid, c => { const e = c[g.rk] || (c[g.rk] = {a:g.a.id, s:g.items.map(i => i.d.s), l:[]}); e.l.push({id:cmNid(), t:text, at:Math.floor(Date.now() / 1000)}); });
   if (ok && g.a.id !== aid && S.user && S.user.avisos) S.user.avisos({type:'comment', key:g.rk}).catch(e => console.warn('aviso', e));
@@ -2753,29 +2801,12 @@ function viewAtv(){
   out.push(h('p',{class:'small muted', style:'max-width:56ch'}, 'A posição é a que o atleta tinha entre o seu género no momento da atividade. Em revisão e rejeitadas só o próprio e a organização veem.'));
   return out;
 }
-/* ===== A minha área: alterar o PIN ===== */
-function pinCard(aid, fixed){
-  const box = h('section',{class:'card stack', style:'gap:10px'});
-  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center'}, h('div',{class:'stack', style:'gap:2px'}, h('h3',{style:'margin:0'}, 'Alterar PIN'), h('span',{class:'small muted'}, 'Os 5 algarismos que usas para entrar e carregar atividades.')),
-    fixed ? null : h('button',{class:'b o s', onclick:()=>{ S.open.pinEdit = false; doRender(); }}, 'Fechar')));
-  if (!S.user || !S.user.pinLogin || !S.user.setPin) return box;
-  const num = ac => h('input',{type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:5, autocomplete:ac, placeholder:'•••••', style:'width:8em;letter-spacing:.3em', oninput:e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); }});
-  const cur = num('current-password'), n1 = num('new-password'), n2 = num('new-password');
-  const go = async () => {
-    if (!/^\d{5}$/.test(cur.value)) return toast('Escreve o PIN atual (5 algarismos).');
-    if (!/^\d{5}$/.test(n1.value)) return toast('O PIN novo tem 5 algarismos.');
-    if (n1.value !== n2.value) return toast('Os dois PIN novos não são iguais.');
-    if (n1.value === cur.value) return toast('O PIN novo é igual ao atual.');
-    try {
-      const ok = await S.user.pinLogin(aid, cur.value);
-      if (!ok){ cur.value = ''; return toast('O PIN atual está errado.'); }
-      await S.user.setPin(n1.value);
-      S.open.pinEdit = false; toast('PIN alterado. Usa o novo da próxima vez.'); doRender();
-    } catch(e){ toast(errMsg(e, 'Não foi possível alterar o PIN.')); }
-  };
-  [cur, n1, n2].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
-  box.append(h('div',{class:'row'}, field('PIN atual', cur), field('PIN novo', n1), field('Repete o novo', n2), h('button',{class:'b t', style:'align-self:flex-end', onclick:go}, 'Guardar')),
-    h('p',{class:'small muted', style:'margin:0'}, 'Esqueceste-te do PIN atual? Pede um novo à organização.'));
+/* ===== A minha área: alterar a password ===== */
+function passCard(aid){
+  const a = athById(aid), st = S.passSt, on = S.open.passEdit, box = h('section',{class:'card stack', style:'gap:12px'});
+  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;flex-wrap:nowrap'}, h('div',{class:'stack', style:'gap:2px'}, h('h3',{style:'margin:0'}, 'Password'), h('span',{class:'small ' + (passTodo() ? 'am' : 'muted')}, st === 'pin' ? 'Ainda entras com o PIN de 5 algarismos.' : st === 'temp' ? 'Tens uma password temporária.' : 'É com ela que entras e carregas atividades.')),
+    st == null ? null : h('button',{class:'b ' + (on || !passTodo() ? 'o' : 't'), style:'min-height:44px;flex:none', onclick:()=>{ S.open.passEdit = !on; doRender(); }}, on ? 'Fechar' : st === 'pin' ? 'Trocar' : 'Alterar')));
+  if (on && st != null) box.append(passForm({nome:a && a.nome, st, ok:()=>{ S.open.passEdit = false; doRender(); }}), h('p',{class:'small muted', style:'margin:0'}, 'Os outros aparelhos onde entraste vão pedir a password nova.'));
   return box;
 }
 /* indicador «onde estou»: área (A minha área / Organização) + secção, com a cor da área */
@@ -2787,7 +2818,7 @@ function viewEu(){
   if (!aid){
     const reg = S.myReg; out.push(h('h2',{}, 'A minha área'));
     if (reg && reg.estado === 'pendente') out.push(h('div',{class:'card notice f'}, h('strong',{}, 'Inscrição enviada. '), 'Quando a organização aprovar, esta área mostra os teus tempos, pontos e bordões.'));
-    else out.push(h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'Entra com o teu nome e PIN para veres os teus tempos, pontos e bordões.'), whoCard(),
+    else out.push(h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'Entra com o teu nome e password para veres os teus tempos, pontos e bordões.'), whoCard(),
       h('div',{class:'card row', style:'justify-content:space-between'}, h('span',{}, 'Ainda não te inscreveste?'), h('button',{class:'b t', onclick:()=>goTab('reg')}, 'Fazer a inscrição')));
     return out;
   }
@@ -2800,8 +2831,8 @@ function viewEu(){
   const right = cur === 'cx' ? h('button',{class:'b t', style:'margin-left:auto;min-height:44px', onclick:()=>{ S.cxNew = !S.cxNew; doRender(); }}, S.cxNew ? 'Cancelar' : '+ Nova') : h('button',{class:'gear' + (cur === 'def' ? ' on' : ''), 'aria-label':cur === 'def' ? 'Fechar definições' : 'Definições', onclick:()=>setEu(cur === 'def' ? 'res' : 'def')}, navIcon(cur === 'def' ? 'M6 6l12 12 M18 6L6 18' : ICON_GEAR));
   out.push(areaBar(false, cur === 'def' ? 'Definições' : EU_TABS.find(t => t[0] === cur)[2], right));
   if (cur === 'def'){
-    out.push(pinCard(aid, true), pushCard(),
-      h('div',{class:'row', style:'padding:8px 0 4px'}, h('button',{class:'b o', style:'min-height:46px', onclick:signOut}, 'Sair desta conta'), h('span',{class:'small muted'}, 'Para voltar a entrar precisas do nome e do PIN.')));
+    out.push(passCard(aid), pushCard(),
+      h('div',{class:'row', style:'padding:8px 0 4px'}, h('button',{class:'b o', style:'min-height:46px', onclick:signOut}, 'Sair desta conta'), h('span',{class:'small muted'}, 'Para voltar a entrar precisas do nome e da password.')));
     return out;
   }
   out.push(h('div',{class:'utabs', role:'tablist'}, EU_TABS.map(([k, l]) => h('button',{role:'tab', class:k === cur ? 'on' : '', 'aria-selected':String(k === cur), onclick:()=>setEu(k)}, l, (k === 'not' ? nN : k === 'cx' ? nM : 0) ? h('span',{class:'n'}, String(k === 'not' ? nN : nM)) : null))));
@@ -3016,8 +3047,8 @@ function viewIns(){
 }
 function defAdminCard(){
   const aid = myAid(), box = h('div',{class:'stack'});
-  if (aid){ box.append(pinCard(aid, true), pushCard(), h('div',{}, h('button',{class:'b o', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair desta conta'))); }
-  else box.append(h('div',{class:'card notice'}, 'O PIN é o dos atletas. Para o alterares, entra primeiro na tua área de atleta.'));
+  if (aid){ box.append(passCard(aid), pushCard(), h('div',{}, h('button',{class:'b o', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair desta conta'))); }
+  else box.append(h('div',{class:'card notice'}, 'A password é a dos atletas. Para a alterares, entra primeiro na tua área de atleta.'));
   return box;
 }
 const ADM = {chk:'Verificações', ins:'Inscrições', cfg:'Configuração', seg:'Caminhos', rev:'Revisão', avs:'Mensagens', dat:'Dados', def:'Definições'};
@@ -3033,7 +3064,7 @@ function viewAdm(){
     row('M12 4l9 16H3z M12 10v4 M12 17h.01', plural(ck.length, 'verificação a fazer', 'verificações a fazer'), dif ? plural(dif, 'dificuldade não bate certo', 'dificuldades não batem certo') : 'Dados em falta ou que não batem certo', ck.length, go('chk'))].filter(Boolean);
   const tl = (k, l, ic, n, sub) => h('button',{onclick:go(k, sub)}, (()=>{ const s0 = navIcon(ic); s0.setAttribute('class', 'sig'); return s0; })(), l, n != null ? h('span',{class:'num'}, String(n)) : null);
   return [areaBar(true, 'Por tratar', v), rows.length ? h('section',{class:'wbox'}, h('div',{class:'fl'}, rows)) : h('div',{class:'notice f'}, 'Está tudo tratado.'),
-    h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Gerir'), h('div',{class:'ogrid'}, tl('seg', 'Caminhos', NAVI.seg[1], S.segs.length), tl('ins', 'Atletas', NAVI.reg[1], S.ath.filter(a => !a.ex).length, 'ath'), tl('avs', 'Mensagens', 'M4 5h16v11H9l-5 4z'), tl('cfg', 'Configuração', 'M4 7h10 M18 7h2 M16 5v4 M4 17h2 M10 17h10 M8 15v4'), tl('chk', 'Verificações', 'M5 12l5 5L20 7'), tl('rev', 'Revisão', NAVI.atv[1]), tl('dat', 'Cópia de dados', 'M12 4v12 M7 11l5 5 5-5 M4 20h16'), tl('def', 'O meu PIN', ICON_GEAR)))];
+    h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Gerir'), h('div',{class:'ogrid'}, tl('seg', 'Caminhos', NAVI.seg[1], S.segs.length), tl('ins', 'Atletas', NAVI.reg[1], S.ath.filter(a => !a.ex).length, 'ath'), tl('avs', 'Mensagens', 'M4 5h16v11H9l-5 4z'), tl('cfg', 'Configuração', 'M4 7h10 M18 7h2 M16 5v4 M4 17h2 M10 17h10 M8 15v4'), tl('chk', 'Verificações', 'M5 12l5 5L20 7'), tl('rev', 'Revisão', NAVI.atv[1]), tl('dat', 'Cópia de dados', 'M12 4v12 M7 11l5 5 5-5 M4 20h16'), tl('def', 'Password', ICON_GEAR)))];
 }
 function field(label, input, hint){ return h('label',{class:'stack', style:'gap:4px'}, h('span',{class:'lbl'}, label), input, hint ? h('span',{class:'small muted'}, hint) : null); }
 const PERFIS = ['Subida','Descida','Cumeada','Loop'], NIVEIS = ['Fácil','Moderado','Difícil','Muito difícil','Extremo'];
@@ -3316,7 +3347,9 @@ function athCard(){
       h('td',{}, h('input',{type:'text', value:contactoOf(a), maxlength:80, placeholder:'telemóvel ou e-mail', 'aria-label':'Contacto', style:'min-width:11em', onchange:e=>{ const v = e.target.value.trim().slice(0,80); safe(()=>S.db.doc('private/'+a.id).set(Object.assign({}, S.priv[a.id]||{}, {contacto:v})), 'Contacto guardado.'); }})),
       h('td',{}, h('input',{type:'number', min:0, max:5, value:a.treinos||0, 'aria-label':'Treinos', style:'width:4.5em', onchange:e=>upd(a,{treinos:+e.target.value})})),
       h('td',{}, h('input',{type:'number', value:a.extra||0, 'aria-label':'Ajuste', style:'width:5em', onchange:e=>upd(a,{extra:+e.target.value})})),
-      h('td',{}, own ? h('div',{}, h('span',{class:'tag ' + (a.uid ? 'ok' : 'warn')}, a.uid ? 'confirmada' : 'por confirmar'), ' ', h('span',{class:'small'}, who), a.uid ? h('div',{class:'row', style:'gap:6px;margin-top:4px;flex-wrap:nowrap'}, (()=>{ const i = h('input',{type:'text', inputmode:'numeric', maxlength:5, placeholder:'PIN novo', style:'width:7em', oninput:e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); }}); return [i, h('button',{class:'b o s', onclick:()=>{ if (!/^\d{5}$/.test(i.value)) return toast('O PIN tem 5 algarismos.'); safe(()=>S.user.adminSetPin(a.uid, i.value), 'PIN de ' + a.nome + ' alterado.'); }}, 'Definir PIN')]; })()) : null) : h('span',{class:'small muted'}, a.ex ? 'exemplo' : 'livre'),
+      h('td',{}, own ? h('div',{}, h('span',{class:'tag ' + (a.uid ? 'ok' : 'warn')}, a.uid ? 'confirmada' : 'por confirmar'), ' ', h('span',{class:'small'}, who), a.uid ? h('div',{class:'row', style:'gap:6px;margin-top:4px'}, S.tmpP && S.tmpP.u === a.uid ? h('div',{class:'tmpp'}, h('span',{class:'small'}, 'Password temporária de ' + nm1(a) + ':'), h('code',{}, S.tmpP.p), h('div',{class:'row', style:'gap:6px'}, h('button',{class:'b t s', onclick:()=>copyText(S.tmpP.p, 'Password copiada.')}, 'Copiar'), h('button',{class:'b o s', onclick:()=>{ S.tmpP = null; doRender(); }}, 'Fechar')), h('span',{class:'small muted'}, 'Só aparece agora. Quando entrar, vai ter de escolher outra.'))
+        : S.tmpAsk === a.uid ? h('div',{class:'row', style:'gap:6px'}, h('button',{class:'b a s', onclick:async()=>{ const p = tempPass(); S.tmpAsk = null; if (await safe(()=>S.user.adminSetPassword(a.uid, p), 'Password de ' + nm1(a) + ' trocada.')) S.tmpP = {u:a.uid, p}; doRender(); }}, 'Sim, trocar'), h('button',{class:'b o s', onclick:()=>{ S.tmpAsk = null; doRender(); }}, 'Cancelar'), h('span',{class:'small muted'}, 'A atual deixa de funcionar.'))
+        : h('button',{class:'b o s', onclick:()=>{ S.tmpAsk = a.uid; doRender(); }}, 'Dar password temporária')) : null) : h('span',{class:'small muted'}, a.ex ? 'exemplo' : 'livre'),
         reqs.length > 1 ? h('div',{class:'small muted'}, reqs.length + ' pedidos') : null),
       h('td',{}, h('div',{class:'row', style:'flex-wrap:nowrap;gap:6px'},
         own && !a.uid ? h('button',{class:'b s', onclick:()=>upd(a,{uid:own}, 'Inscrição confirmada.')}, 'Confirmar') : null,

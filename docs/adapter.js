@@ -67,7 +67,7 @@
     var r = await fetchT(BASE + '/rest/v1/' + path, { method: method, headers: h, body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined });
     var txt = await r.text(), j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
     if (!r.ok) {
-      var code = j && j.code === '42501' ? 'permission_denied' : j && j.message && /demasiadas_tentativas/.test(j.message) ? 'rate_limited' : j && j.message && /sem_inscricao/.test(j.message) ? 'no_registration' : j && j.message && /pin_invalido/.test(j.message) ? 'pin_invalid' : (j && j.code) || 'http_' + r.status;
+      var code = j && j.code === '42501' ? 'permission_denied' : j && j.message && /demasiadas_tentativas/.test(j.message) ? 'rate_limited' : j && j.message && /sem_inscricao/.test(j.message) ? 'no_registration' : j && j.message && /pin_invalido/.test(j.message) ? 'pin_invalid' : j && j.message && /password_fraca/.test(j.message) ? 'pass_weak' : j && j.message && /password_igual/.test(j.message) ? 'pass_same' : (j && j.code) || 'http_' + r.status;
       throw err(code, (j && (j.message || j.hint)) || ('Erro ' + r.status), j);
     }
     return j;
@@ -206,6 +206,16 @@
     pinStatus: async function (aid) { await user.ensure(); return rpc('pin_status', { p_aid: aid }); },
     setPin: async function (pin) { await user.ensure(); return rpc('set_pin', { p_pin: pin }); },
     pinLogin: async function (aid, pin) { await user.ensure(); var m = await rpc('pin_login', { p_aid: aid, p_pin: pin }); if (!m) return false; resetCache(); await loadWho(); return true; },
+    /* password: enquanto o Supabase não tiver o password.sql, entra-se pelo PIN antigo */
+    loginPass: async function (aid, pass) {
+      await user.ensure(); var r;
+      try { r = await rpc('login_password', { p_aid: aid, p_pass: pass }); }
+      catch (e) { if (e.code !== 'PGRST202') throw e; var m = await rpc('pin_login', { p_aid: aid, p_pin: pass }); r = m ? { member: m, kind: 'antigo' } : null; }
+      if (!r) return false; resetCache(); await loadWho(); return r.kind;
+    },
+    passState: async function () { try { return await rpc('pass_state'); } catch (e) { if (e.code === 'PGRST202') return null; throw e; } },
+    setPassword: async function (cur, pass) { await user.ensure(); return rpc('set_password', { p_current: cur || '', p_new: pass }); },
+    adminSetPassword: function (member, pass) { return rpc('admin_set_password', { p_member: member, p_pass: pass }); },
     adminSetPin: function (member, pin) { return rpc('admin_set_pin', { p_member: member, p_pin: pin }); },
     /* avisos no telemóvel (Web Push) */
     pushSave: async function (sub) { await user.ensure(); var j = sub.toJSON(); return rpc('push_subscribe', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }); },
