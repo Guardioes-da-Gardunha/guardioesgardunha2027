@@ -1443,7 +1443,7 @@ function viewLenda(){
   const clock = tStart != null && tStart > Date.now() ? live('Arranca a ' + semAno(cfg().from), tStart)
     : tEnd != null && tEnd > Date.now() ? live(dEnd === 0 ? 'Último dia' : 'Acaba a ' + semAno(cfg().to), tEnd) : h('div',{}, h('div',{class:'small muted'}, 'Época 2027'), h('strong',{class:'dsp cnt'}, 'Encerrada'));
   const mine = myAid(), lk = (t, s, ic, f) => h('button',{class:'flr', onclick:f}, h('span',{class:'qa-i'}, navIcon(ic)), h('span',{class:'f'}, h('strong',{}, t), h('small',{}, s)), h('span',{class:'e', 'aria-hidden':'true'}, '›'));
-  const hero = h('section',{class:'pht bleed', style:'height:min(58vh,460px)'}, h('div',{class:'fc-pic'}, h('img',{src:'caminhos/vigia-corrida.jpg', alt:'', style:'object-position:72% 40%'})),
+  const hero = h('section',{class:'pht bleed', style:'height:min(58vh,460px)'}, h('div',{class:'fc-pic'}, h('img',{src:'caminhos/serra-inicio.jpg', alt:'', style:'object-position:30% 45%'})),
     h('div',{class:'pht-b', style:'padding:20px;gap:8px'}, h('h2',{class:'crest-title', style:'font-size:clamp(3rem,13vw,5rem)'}, 'Rouba o bordão'), h('p',{style:'margin:0;max-width:44ch;font-size:1.05rem'}, (nS || 50) + ' caminhos na Gardunha. O mais rápido de cada um é o Guardião, ou a Guardiã.')));
   const out = [hero,
     h('section',{class:'row', style:'justify-content:space-between;gap:14px'}, clock, mine ? h('button',{class:'b t', style:'min-height:50px;padding-inline:24px', onclick:()=>{ SEC.eu = 'res'; goTab('eu'); }}, 'A minha área') : h('button',{class:'b t', style:'min-height:50px;padding-inline:24px', onclick:()=>goTab('reg')}, 'Inscrever-me')),
