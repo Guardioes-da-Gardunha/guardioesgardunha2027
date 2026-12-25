@@ -513,8 +513,10 @@ button.b,label.b{justify-content:center;text-align:center} .tw{position:relative
 body.chat .bnav,body.chat .site-foot{display:none} body.chat main.wrap{padding-bottom:0} .chatv{display:flex;flex-direction:column;min-height:calc(100dvh - 80px);gap:10px} .chat-h{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0 10px} .chat-l{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px} .chat-d{align-self:center;color:var(--muted);font-size:.82rem;padding:6px 0} .bub{max-width:82%;align-self:flex-start;background:var(--surface2);border-radius:18px 18px 18px 5px;padding:10px 14px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.4} .bub.me{align-self:flex-end;background:var(--terra);color:var(--on-terra);border-radius:18px 18px 5px 18px} .bub b{display:block} .bub small{display:block;font-size:.74rem;opacity:.75;margin-top:3px}
 .chat-f{position:sticky;bottom:0;display:flex;gap:10px;align-items:flex-end;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))} .chat-f textarea{min-height:48px;max-height:140px;resize:none;border-radius:24px;padding:12px 16px;flex:1} .chat-f button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--terra);color:var(--on-terra);display:grid;place-items:center;cursor:pointer} .chat-f button:disabled{opacity:.45} .chat-f svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round} @media (min-width:1000px){.chatv{min-height:calc(100dvh - 60px);max-width:720px}}
 /* atividades */
-.fbig{border:1px solid var(--line);border-radius:16px;background:var(--glass);overflow:hidden} .fbig .pht{border-radius:0} .fbig-b{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap} .fbig-b .dsp{font-size:1.6rem} .rxs{display:flex;gap:6px;margin-left:auto} .rxb{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;border-radius:22px;border:1px solid var(--line2);background:none;color:var(--muted);font:700 .86rem var(--body);cursor:pointer;padding:0 9px} .rxb.on{background:var(--terra-soft);border-color:var(--terra);color:var(--terra-txt)} .rxb span{font-size:1.15rem;line-height:1}
-.fdet{padding:0 0 14px;border-bottom:1px solid var(--line)} .frow[aria-expanded=true]{border-bottom:0} .fbig .cm{border-top:1px solid var(--line)} .fdet .cm{border:0;padding:8px 0 0} .fdet .fbig-b{padding:4px 0}
+.feed{gap:12px} .ac{border:1px solid var(--line);border-radius:16px;background:var(--glass);padding:12px 14px 4px;min-width:0} .ac-h{display:flex;align-items:center;gap:10px} .ac-h strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ac small{color:var(--muted);font-size:.84rem}
+.ac-m{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 0 8px;cursor:pointer} .ac-m:focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-radius:10px} .ac-m .pht{width:80px;flex:none;border-radius:10px} .ac-t{display:grid;gap:3px;min-width:0;flex:1} .ac-t>strong{font-size:.96rem;line-height:1.25} .ac-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .ac-l .dsp{font-size:1.6rem;line-height:1}
+.ac-b{display:flex;align-items:center;gap:2px;border-top:1px solid var(--line);margin:0 -4px} .ac-r{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:46px;padding:0 8px;background:none;border:0;border-radius:12px;color:var(--ink);font:inherit;font-size:1.1rem} button.ac-r{cursor:pointer} .ac-r b{font-size:.88rem;font-variant-numeric:tabular-nums} .ac-r.on{background:var(--terra-soft);color:var(--terra)} .ac-r .sig{width:20px;height:20px}
+.ac-d{margin-left:auto;min-height:46px;padding:0 6px;background:none;border:0;color:var(--terra);font:700 .93rem var(--body);white-space:nowrap} button.ac-d{cursor:pointer} span.ac-d{display:inline-flex;align-items:center} .ac-d.am{color:var(--warn)} .ac-d.on{color:var(--muted)} .ac .cm{border-top:1px solid var(--line);margin:0;padding:10px 0}
 /* classificação */
 .pod3{display:flex;align-items:flex-end;gap:8px;max-width:560px} .pod3>div{flex:1;min-width:0;text-align:center} .pod3 b{display:block;overflow:hidden;text-overflow:ellipsis} .pod3 small{color:var(--muted)} .pod3 u{display:grid;place-items:center;text-decoration:none;border-radius:12px 12px 0 0;margin-top:6px;font-size:1.8rem}
 /* organização */
@@ -2060,13 +2062,14 @@ function notifView(){
   if (S.push === 'na' || S.push === 'denied') out.push(h('button',{class:'linkb', style:'justify-self:start', onclick:()=>{ SEC.eu = 'def'; doRender(); window.scrollTo(0, 0); }}, 'Como receber isto no telemóvel'));
   return out;
 }
-function rxBar(g, mineG, lead, nc, open, tog){ // reações, «vou buscar» e comentários, numa linha
-  const blind = cfg().hide && !S.admin, r = ((S.rx[S.uid] || {}).t || {})[g.rk] || {r:[], d:0}, mine = rIdx(r), tot = rxOf(g.rk);
-  return h('div',{class:'fbig-b'}, lead, blind ? null : h('div',{class:'rxs', role:'group', 'aria-label':'Reações'}, ...EMO.map(([em, nm], i) => { const on = mine.includes(i);
-      return mineG ? (tot.em[i] ? h('span',{class:'rxb', title:nm}, h('span',{}, em), String(tot.em[i])) : null) : h('button',{class:'rxb' + (on ? ' on' : ''), 'aria-pressed':String(on), 'aria-label':nm + (tot.em[i] ? ', ' + tot.em[i] : ''), title:nm, onclick:()=>setRx(g, {r:on ? [] : [i]})}, h('span',{'aria-hidden':'true'}, em), tot.em[i] ? String(tot.em[i]) : null); }),
-      tog ? h('button',{class:'rxb' + (open ? ' on' : ''), 'aria-expanded':String(!!open), 'aria-label':'Comentários' + (nc ? ', ' + nc : ''), onclick:tog}, (()=>{ const s0 = navIcon('M4 5h16v11H9l-5 4z'); s0.setAttribute('class', 'sig'); s0.style.cssText = 'width:20px;height:20px'; return s0; })(), nc ? String(nc) : null) : null),
-    blind ? null : mineG ? (tot.des ? h('span',{class:'tag2 w', style:'white-space:normal'}, plural(tot.des, 'atleta vai', 'atletas vão') + ' buscar o teu bordão') : null)
-      : h('button',{class:'b ' + (r.d ? 'o' : 't'), style:'min-height:44px;flex:1 1 100%', 'aria-pressed':String(!!r.d), onclick:()=>setRx(g, {d:r.d ? 0 : 1})}, (r.d ? 'Desafio lançado' : 'Vou buscar') + (tot.des ? ' · ' + tot.des : '')));
+function acBar(g, mineG, nc, open, tog, canCm){ // reações, comentários e «vou buscar», numa linha
+  if (cfg().hide && !S.admin) return null;
+  const r = ((S.rx[S.uid] || {}).t || {})[g.rk] || {r:[], d:0}, mine = rIdx(r), tot = rxOf(g.rk), ic = navIcon('M4 5h16v11H9l-5 4z'); ic.setAttribute('class', 'sig');
+  const em = EMO.map(([e, nm], i) => { const on = mine.includes(i), n = tot.em[i];
+    return mineG ? (n ? h('span',{class:'ac-r', title:nm}, e, h('b',{}, String(n))) : null) : h('button',{class:'ac-r' + (on ? ' on' : ''), 'aria-pressed':String(on), 'aria-label':nm + (n ? ', ' + n : ''), title:nm, onclick:()=>setRx(g, {r:on ? [] : [i]})}, h('span',{'aria-hidden':'true'}, e), n ? h('b',{}, String(n)) : null); });
+  return h('div',{class:'ac-b'}, ...em, canCm ? h('button',{class:'ac-r' + (open ? ' on' : ''), 'aria-expanded':String(open), 'aria-label':'Comentários' + (nc ? ', ' + nc : ''), onclick:tog}, ic, nc ? h('b',{}, String(nc)) : null) : null,
+    mineG ? (tot.des ? h('span',{class:'ac-d am'}, plural(tot.des, 'atleta vai', 'atletas vão') + ' buscá-lo') : null)
+      : h('button',{class:'ac-d' + (r.d ? ' on' : ''), 'aria-pressed':String(!!r.d), onclick:()=>setRx(g, {d:r.d ? 0 : 1})}, (r.d ? 'Desafio lançado' : 'Vou buscar') + (tot.des ? ' · ' + tot.des : '')));
 }
 /* ===== comentários nas atividades =====
    coleção "comments", um documento por pessoa (id = o seu membro) → {c:{<atividade>:{a, s, l:[{id,t,at,ed?}]}}}
@@ -2302,7 +2305,7 @@ function avisosCard(){
 }
 function viewAtv(){
   const blind = cfg().hide && !S.admin, me = myAid(), out = [];
-  out.push(h('h2',{}, 'Atividades'), h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'Os bordões que mudaram de mãos aparecem em grande. Toca numa linha para reagir ou comentar.'));
+  out.push(h('h2',{}, 'Atividades'), h('p',{class:'muted', style:'margin:0;max-width:60ch'}, 'As corridas mais recentes. Reage, comenta ou vai buscar o bordão.'));
   if (!S.segs.length) return out.concat(h('div',{class:'card empty'}, 'Ainda não há caminhos publicados.'));
   const L = effList(), valid = y => !y.rj && !y.out && (!y.fl || y.ap), bySeg = {};
   for (const d of L) (bySeg[d.s] = bySeg[d.s] || []).push(d);
@@ -2320,19 +2323,17 @@ function viewAtv(){
   if (blind) out.push(h('div',{class:'notice f'}, 'Quinzena Cega: só vês as tuas atividades. As dos outros aparecem quando acabar.'));
   if (!GA.length){ out.push(h('div',{class:'card empty'}, blind ? 'Ainda não carregaste nenhuma atividade.' : 'Ainda ninguém carregou atividades.')); return out; }
   const N = S.atvN || ATV_PAGE, feed = h('div',{class:'feed'});
-  let plain = null;
   for (const g of GA.slice(0, N)){ const a = g.a, mineG = a.id === me, {d, x} = g.items[0], sg = segByN(d.s), stt = status(x), r = sg && valid(x) && !blind ? rankAt(sg, a, x) : null;
-    const kind = !r || r.pos !== 1 ? '' : r.n === 1 && r.first ? 'novo' : r.ledBy === a.id ? (r.pb ? 'melhor' : '') : 'roubo', who = mineG ? 'Tu' : nm1(a), camN = sg ? sg.nome : 'Caminho ' + d.s;
+    const kind = !r || r.pos !== 1 ? '' : r.n === 1 && r.first ? 'novo' : r.ledBy === a.id ? (r.pb ? 'melhor' : '') : 'roubo', prev = kind === 'roubo' && athById(r.ledBy);
     const open = !!(S.atvO || {})[g.rk], tog = () => { S.atvO = Object.assign({}, S.atvO, {[g.rk]: !open}); doRender(); }, nc = cmOf(g.rk, uidAth()).length;
-    if (kind === 'novo' || kind === 'roubo'){ plain = null;
-      const prev = kind === 'roubo' && athById(r.ledBy);
-      feed.append(h('article',{class:'fbig'}, photo(sg, kind === 'roubo' ? 210 : 150, [h('span',{class:'tag2 g'}, kind === 'roubo' ? 'Bordão roubado' : 'Primeiro bordão'), h('span',{class:'pht-t', style:'font-size:' + (kind === 'roubo' ? '2.1rem' : '1.7rem')}, who + (kind === 'roubo' ? ' ' + (mineG ? 'ficaste' : 'ficou') + ' com o ' : ' ' + (mineG ? 'abriste' : 'abriu') + ' o ') + pad2(d.s)), h('span',{class:'pht-s'}, camN + (prev ? '. Era ' + (prev.id === me ? 'teu' : doN(prev)) : '') + ', ' + agoTxt(g.up))], ()=>openSeg(d.s)),
-        rxBar(g, mineG, h('strong',{class:'dsp num'}, C.fmtTime(x.t)), nc, open, tog), open ? commentsBox(g, me) : null));
-      continue; }
-    if (!plain){ plain = h('div',{class:'fl'}); feed.append(plain); }
-    const tag = stt ? h('span',{class:'tag2 ' + (stt[0] === 'ok' ? 's' : 'w')}, stt[1]) : r ? h('span',{class:'tag2' + (kind === 'melhor' || r.pb ? ' s' : '')}, kind === 'melhor' ? 'Bordão' : r.pos + '.º') : null, rx = rxOf(g.rk), nr = rx.em.reduce((p, q) => p + q, 0);
-    plain.append(h('button',{class:'flr frow', 'aria-expanded':String(open), onclick:tog}, avatar(a, 'sm'), h('span',{class:'f'}, h('strong',{}, who + ', ' + C.fmtTime(x.t)), h('small',{}, pad2(d.s) + ' ' + camN), h('small',{}, [agoTxt(g.up), kind === 'melhor' ? 'melhorou o bordão' : r && r.pb ? 'melhor tempo pessoal' : r && r.first ? 'primeira vez' : '', nr ? plural(nr, 'reação', 'reações') : '', nc ? plural(nc, 'comentário', 'comentários') : ''].filter(Boolean).join(' · '))), tag),
-      ...(open ? [h('div',{class:'fdet'}, rxBar(g, mineG, h('button',{class:'linkb', style:'min-height:44px', onclick:()=>openSeg(d.s)}, 'Ver o caminho'), 0, true, null), commentsBox(g, me))] : [])); }
+    const tag = stt ? ['w', stt[1]] : kind === 'roubo' ? ['g', 'Roubou o bordão'] : kind === 'novo' ? ['g', 'Primeiro bordão'] : kind === 'melhor' ? ['g', 'Melhorou o bordão'] : r ? [r.pb ? 's' : '', r.n > 1 ? r.pos + '.º de ' + r.n : r.pos + '.º'] : null;
+    if (stt && stt[0] === 'ok') tag[0] = 's';
+    const nota = prev ? 'Era ' + (prev.id === me ? 'teu' : doN(prev)) : !kind && r && r.pb ? 'Melhor tempo pessoal' : !kind && r && r.first ? 'Primeira vez neste caminho' : '';
+    feed.append(h('article',{class:'ac'},
+      h('div',{class:'ac-h'}, avatar(a, 'sm'), h('strong',{}, mineG ? 'Tu' : athName(a)), h('small',{}, agoTxt(g.up))),
+      h('button',{class:'ac-m', 'aria-label':'Abrir o caminho ' + (sg ? sg.nome : d.s), onclick:()=>openSeg(d.s)}, sg ? photo(sg, 72, []) : null,
+        h('span',{class:'ac-t'}, h('strong',{}, pad2(d.s) + ' ' + (sg ? sg.nome : '')), h('span',{class:'ac-l'}, h('span',{class:'dsp num'}, C.fmtTime(x.t)), tag ? h('span',{class:'tag2 ' + tag[0]}, tag[1]) : null), nota ? h('small',{}, nota) : null)),
+      acBar(g, mineG, nc, open, tog, !!me || nc), open ? commentsBox(g, me) : null)); }
   out.push(feed);
   if (GA.length > N) out.push(h('button',{class:'b o fc-more', onclick:()=>{ S.atvN = N + ATV_PAGE; doRender(); }}, 'Carregar mais · faltam ' + (GA.length - N)));
   else if (GA.length > ATV_PAGE) out.push(h('p',{class:'small muted', style:'text-align:center;margin:0'}, 'Chegaste à primeira atividade.'), h('button',{class:'linkb', style:'justify-self:center', onclick:()=>{ S.atvN = ATV_PAGE; doRender(); window.scrollTo({top:0, behavior:'smooth'}); }}, 'Voltar às últimas ' + ATV_PAGE));
