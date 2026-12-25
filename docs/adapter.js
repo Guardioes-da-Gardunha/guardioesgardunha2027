@@ -256,11 +256,11 @@
 
   /* se algo falhar enquanto a página ainda diz "A carregar…", mostra o erro em vez de ficar parada */
   function showFatal(msg) {
-    var m = document.getElementById('main'); if (!m || !/A carregar/.test(m.textContent)) return;
+    var m = document.getElementById('main'); if (!m || !/^A carregar…$/.test(m.textContent.trim())) return;
     m.innerHTML = ''; var d = document.createElement('div'); d.className = 'card notice';
     var b = document.createElement('strong'); b.textContent = 'Não foi possível carregar a página. '; d.appendChild(b); d.appendChild(document.createTextNode(String(msg).slice(0, 300) + ' — Recarrega com Ctrl+Shift+R; se continuar, envia esta mensagem à organização.')); m.appendChild(d);
   }
   window.addEventListener('error', function (e) { showFatal(e.message || 'erro'); });
   window.addEventListener('unhandledrejection', function (e) { showFatal((e.reason && (e.reason.message || e.reason)) || 'erro'); });
-  setTimeout(function () { var m = document.getElementById('main'); if (m && /A carregar/.test(m.textContent)) showFatal('O servidor não respondeu a tempo (ligação lenta, rede bloqueada ou projeto Supabase em pausa).'); }, 12000);
+  setTimeout(function () { var m = document.getElementById('main'); if (m && /^A carregar…$/.test(m.textContent.trim())) showFatal('O servidor não respondeu a tempo (ligação lenta, rede bloqueada ou projeto Supabase em pausa).'); }, 12000);
 })();
