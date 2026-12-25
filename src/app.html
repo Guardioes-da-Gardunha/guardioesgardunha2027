@@ -1091,18 +1091,20 @@ function passForm(o){
       catch(x){ say(errMsg(x, 'Não foi possível guardar a password.')); } finally { go.disabled = false; } }},
     passUser(o.nome), cur, n1, n2, err, go);
 }
+/* último dia do PIN: 31 de janeiro de 2027, hora de Lisboa (o mesmo que em supabase/password.sql) */
+const PIN_FIM = Date.UTC(2027, 1, 1), pinFim = () => Date.now() >= PIN_FIM;
 /* quem ainda tem PIN, ou uma password temporária, é chamado a escolher uma password */
 const passTodo = () => !!myAid() && ['pin','temp'].includes(S.passSt);
 async function passCheck(){ if (!myAid() || !S.user || !S.user.passState) return; try { S.passSt = await S.user.passState(); } catch(e){ console.warn('password', e); return; }
-  let later = null; try { later = sessionStorage.getItem('g27passLater'); } catch(e){} if (passTodo() && !(S.passSt === 'pin' && later)) passPop(); render(); }
+  let later = null; try { later = sessionStorage.getItem('g27passLater'); } catch(e){} if (passTodo() && !(S.passSt === 'pin' && later && !pinFim())) passPop(); render(); }
 function passPop(cur, nome, done){ // cur: o que acabou de escrever para entrar (então não se volta a pedir)
   const old = document.getElementById('passp'); if (old) old.remove();
-  const st = S.passSt, a = athById(myAid()), forced = cur != null || st === 'temp', bg = ['main','side','bnav'].map(i => document.getElementById(i)).concat(document.querySelector('header')).filter(Boolean);
+  const st = S.passSt, a = athById(myAid()), forced = cur != null || st === 'temp' || pinFim(), bg = ['main','side','bnav'].map(i => document.getElementById(i)).concat(document.querySelector('header')).filter(Boolean);
   const close = () => { const p = document.getElementById('passp'); if (p) p.remove(); bg.forEach(x => { x.inert = false; }); document.body.style.overflow = ''; };
   const later = () => { try { sessionStorage.setItem('g27passLater', '1'); } catch(e){} close(); };
   const p = h('div',{id:'passp', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'passp-t', onkeydown:e=>{ if (e.key === 'Escape' && !forced) later(); }}, h('div',{class:'pbk'}), h('div',{class:'psh stack'},
     h('h2',{id:'passp-t', tabindex:-1}, 'Escolhe a tua password'),
-    h('p',{class:'muted', style:'margin:0'}, st === 'temp' ? 'A organização deu-te uma password temporária. Troca-a por uma que só tu saibas.' : 'O PIN de 5 algarismos vai acabar. A partir de agora entras com uma password, mais segura.'),
+    h('p',{class:'muted', style:'margin:0'}, st === 'temp' ? 'A organização deu-te uma password temporária. Troca-a por uma que só tu saibas.' : pinFim() ? 'O PIN de 5 algarismos acabou a 31 de janeiro. Agora entras com uma password, mais segura.' : 'O PIN de 5 algarismos só funciona até 31 de janeiro. Depois entras com uma password, mais segura.'),
     passForm({nome:nome || (a && a.nome), st, cur, ok:()=>{ close(); if (done) done(); else doRender(); }}),
     forced ? h('button',{class:'linkb', style:'justify-self:center;min-height:44px', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair e fazer isto depois') : h('button',{class:'linkb', style:'justify-self:center;min-height:44px', onclick:later}, 'Agora não')));
   document.body.append(p); bg.forEach(x => { x.inert = true; }); document.body.style.overflow = 'hidden'; setTimeout(() => { const t = document.getElementById('passp-t'); if (t) t.focus(); }, 60);
@@ -1125,14 +1127,14 @@ function whoCard(){
   inp.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
   card.append(h('div',{class:'cmb'}, inp, h('span',{class:'cmb-ic', 'aria-hidden':'true'}, '⌕'), list));
   if (!sel){ const p = passField('Password', 'current-password'); p.inp.addEventListener('focus', () => { p.inp.blur(); toast('Escolhe primeiro o teu nome.'); inp.focus(); });
-    card.append(p, h('p',{class:'small muted', style:'margin:0'}, 'Ainda tens o PIN de 5 algarismos? Escreve-o aqui. O telemóvel fica a lembrar-se de ti.')); }
+    card.append(p, h('p',{class:'small muted', style:'margin:0'}, (pinFim() ? '' : 'Ainda tens o PIN de 5 algarismos? Escreve-o aqui. ') + 'O telemóvel fica a lembrar-se de ti.')); }
   if (sel){
     if (!S.whoSt){ S.whoSt = '…'; S.user.pinStatus(sel.id).then(v => { S.whoSt = v; doRender(); }).catch(() => { S.whoSt = 'erro'; doRender(); }); }
     const st = S.whoSt;
     if (st === 'definido'){
-      const pf = passField('Password', 'current-password', {hint:'Ainda tens o PIN de 5 algarismos? Escreve-o aqui.'}), err = h('p',{class:'perr', role:'alert', hidden:true}), bt = h('button',{type:'submit', class:'b t', style:'min-height:50px;width:100%'}, 'Entrar'), say = t => { err.textContent = t; err.hidden = !t; };
+      const pf = passField('Password', 'current-password', {hint:pinFim() ? null : 'Ainda tens o PIN de 5 algarismos? Escreve-o aqui. Funciona até 31 de janeiro.'}), err = h('p',{class:'perr', role:'alert', hidden:true}), bt = h('button',{type:'submit', class:'b t', style:'min-height:50px;width:100%'}, 'Entrar'), say = t => { err.textContent = t; err.hidden = !t; };
       card.append(h('form',{class:'stack pform', novalidate:true, onsubmit:async e=>{ e.preventDefault(); const v = pf.inp.value; if (!v) return say('Escreve a tua password.'); if (bt.disabled) return; bt.disabled = true; say('');
-          try { const k = await S.user.loginPass(sel.id, v); if (!k){ pf.inp.value = ''; pf.inp.focus(); return say('Password errada. Ao fim de 5 erros tens de esperar uma hora.'); }
+          try { const k = await S.user.loginPass(sel.id, v); if (!k){ pf.inp.value = ''; pf.inp.focus(); return say(pinFim() && /^\d{5}$/.test(v) ? 'O PIN acabou a 31 de janeiro. Pede uma password temporária à organização.' : 'Password errada. Ao fim de 5 erros tens de esperar uma hora.'); }
             const fim = () => { toast('Olá, ' + nm1(sel) + '!'); setTimeout(() => location.reload(), 400); };
             if (k === 'pin' || k === 'temp'){ S.passSt = k; passPop(v, sel.nome, fim); } else fim(); }
           catch(x){ say(errMsg(x, 'Não foi possível entrar.')); } finally { bt.disabled = false; } }},
@@ -2003,7 +2005,7 @@ function bellItems(){
   if (lm) out.push({k:'m', who:'Organização', ini:'G', txt:(lm.k === 'me' ? 'Tu: ' : '') + lm.b, at:lm.at, u:msgUnread() > 0, go:() => openChat('org')});
   for (const p of dmPeerIds()){ const L = dmMsgs(p), l = L[L.length - 1], a = peerOf(p); if (!l) continue;
     out.push({k:'m', who:a ? athName(a) : 'Atleta', ath:a, txt:(l.k === 'me' ? 'Tu: ' : '') + l.b, at:l.at, u:dmUnreadP(p) > 0, go:() => openChat(p)}); }
-  if (passTodo()) out.push({k:'n', nodes:[h('strong',{}, 'Troca o PIN por uma password.'), ' O PIN vai acabar.'], at:Date.now() / 1000, u:true, go:() => { S.bellOpen = false; bellRender(); passPop(); }});
+  if (passTodo()) out.push({k:'n', nodes:[h('strong',{}, 'Troca o PIN por uma password.'), pinFim() ? ' O PIN já acabou.' : ' O PIN acaba a 31 de janeiro.'], at:Date.now() / 1000, u:true, go:() => { S.bellOpen = false; bellRender(); passPop(); }});
   const seen = myRx().seen || 0;
   for (const n of myNotifs().slice(0, 15)) out.push({k:'n', ath:n.who, nodes:notifText(n), at:n.at, u:n.at > seen, go:() => { markSeen(); S.bellOpen = false; const s0 = n.s[0]; if (s0){ S.segSel = s0; S.segOpen = true; S.segKeep = true; goTab('seg'); } else { SEC.eu = 'not'; goTab('eu'); } }});
   return out.sort((x, y) => y.at - x.at);
@@ -2097,7 +2099,7 @@ function notifView(){
   for (const n of L){ if (!G.has(n.k)) G.set(n.k, []); G.get(n.k).push(n); }
   if (S.push == null){ S.push = '?'; pushCheck(); }
   if (S.push === 'off') out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:10px 14px'}, h('span',{class:'g'}, (()=>{ const s0 = navIcon(ICON_BELL); s0.setAttribute('class', 'sig'); return s0; })()), h('span',{class:'small', style:'flex:1'}, 'Recebe isto no telemóvel'), h('button',{class:'b t', disabled:!!S.pushBusy, onclick:pushOn}, S.pushBusy ? 'A ligar…' : 'Ligar')));
-  if (passTodo()) out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:12px 14px;border-color:var(--warn)'}, h('span',{class:'stack', style:'gap:0;flex:1'}, h('strong',{}, 'Troca o PIN por uma password'), h('span',{class:'small muted'}, 'O PIN de 5 algarismos vai acabar.')), h('button',{class:'b t', style:'flex:none', onclick:()=>passPop()}, 'Trocar')));
+  if (passTodo()) out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:12px 14px;border-color:var(--warn)'}, h('span',{class:'stack', style:'gap:0;flex:1'}, h('strong',{}, 'Troca o PIN por uma password'), h('span',{class:'small muted'}, pinFim() ? 'O PIN de 5 algarismos já acabou.' : 'O PIN só funciona até 31 de janeiro.')), h('button',{class:'b t', style:'flex:none', onclick:()=>passPop()}, 'Trocar')));
   if (!G.size){ out.push(h('div',{class:'card empty'}, 'Ainda sem notificações. Quando alguém reagir, comentar ou for buscar um bordão teu, aparece aqui.')); return out; }
   const lista = P => { const u = [...new Set(P)]; return u.length < 2 ? u[0] : u.length === 2 ? u.join(' e ') : u[0] + ', ' + u[1] + ' e mais ' + (u.length - 2); };
   out.push(h('div',{class:'stack', style:'gap:10px'}, ...[...G.values()].slice(0, N).map(A => {
@@ -2391,7 +2393,7 @@ function viewAtv(){
 /* ===== A minha área: alterar a password ===== */
 function passCard(aid){
   const a = athById(aid), st = S.passSt, on = S.open.passEdit, box = h('section',{class:'card stack', style:'gap:12px'});
-  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;flex-wrap:nowrap'}, h('div',{class:'stack', style:'gap:2px'}, h('h3',{style:'margin:0'}, 'Password'), h('span',{class:'small ' + (passTodo() ? 'am' : 'muted')}, st === 'pin' ? 'Ainda entras com o PIN de 5 algarismos.' : st === 'temp' ? 'Tens uma password temporária.' : 'É com ela que entras e carregas atividades.')),
+  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;flex-wrap:nowrap'}, h('div',{class:'stack', style:'gap:2px'}, h('h3',{style:'margin:0'}, 'Password'), h('span',{class:'small ' + (passTodo() ? 'am' : 'muted')}, st === 'pin' ? pinFim() ? 'O PIN de 5 algarismos já acabou.' : 'Ainda tens o PIN, que acaba a 31 de janeiro.' : st === 'temp' ? 'Tens uma password temporária.' : 'É com ela que entras e carregas atividades.')),
     st == null ? null : h('button',{class:'b ' + (on || !passTodo() ? 'o' : 't'), style:'min-height:44px;flex:none', onclick:()=>{ S.open.passEdit = !on; doRender(); }}, on ? 'Fechar' : st === 'pin' ? 'Trocar' : 'Alterar')));
   if (on && st != null) box.append(passForm({nome:a && a.nome, st, ok:()=>{ S.open.passEdit = false; doRender(); }}), h('p',{class:'small muted', style:'margin:0'}, 'Os outros aparelhos onde entraste vão pedir a password nova.'));
   return box;

@@ -1,6 +1,6 @@
 -- Guardiões da Gardunha — password por atleta (substitui o PIN de 5 algarismos)
 -- Cola no SQL Editor do Supabase e carrega em Run. Pode correr-se mais de uma vez.
--- Quem ainda tem PIN continua a entrar com ele; a app pede-lhe que escolha uma password.
+-- Quem ainda tem PIN entra com ele até 31 de janeiro de 2027; a app pede-lhe que escolha uma password.
 
 create schema if not exists extensions;
 create extension if not exists pgcrypto with schema extensions;
@@ -8,6 +8,10 @@ create extension if not exists pgcrypto with schema extensions;
 alter table public.member_pins alter column pin_hash drop not null;
 alter table public.member_pins add column if not exists pass_hash text;
 alter table public.member_pins add column if not exists temp boolean not null default false;   -- password dada pela organização: tem de ser trocada
+
+-- O PIN serve até ao fim do dia 31 de janeiro de 2027 (hora de Lisboa). Para mudar a data, muda aqui e volta a correr.
+create or replace function public._pin_acabou() returns boolean
+language sql stable as $$ select now() >= timestamp '2027-02-01 00:00' at time zone 'Europe/Lisbon'; $$;
 
 -- Regras (as mesmas que a app mostra): 10 a 128 caracteres, maiúsculas, minúsculas e números, sem o nome nem palavras óbvias
 create or replace function public._pass_ok(m uuid, p text) returns boolean
@@ -51,6 +55,7 @@ begin
     raise exception 'demasiadas_tentativas' using errcode = '54000';
   end if;
   if m is not null then r := public._pass_check(m, p_pass); end if;
+  if r = 'pin' and public._pin_acabou() then r := null; end if;
   if r is null then
     insert into public.attempts(auth_uid, kind) values (auth.uid(), k);   -- (sem erro, para a tentativa ficar registada)
     return null;
@@ -121,7 +126,7 @@ language plpgsql security definer set search_path = public as $$
 declare m uuid := public.current_member();
 begin
   if m is null then raise exception 'sem_sessao' using errcode = '28000'; end if;
-  if exists (select 1 from public.member_pins where member = m and pass_hash is not null) then raise exception 'usa_password' using errcode = '42501'; end if;
+  if exists (select 1 from public.member_pins where member = m and pass_hash is not null) or public._pin_acabou() then raise exception 'usa_password' using errcode = '42501'; end if;
   if coalesce(p_pin, '') !~ '^[0-9]{5}$' then raise exception 'pin_invalido' using errcode = '22023'; end if;
   if not exists (select 1 from public.docs where col = 'regs' and id = m::text and not deleted)
      and not exists (select 1 from public.docs where col = 'athletes' and not deleted and data->>'uid' = m::text) then
