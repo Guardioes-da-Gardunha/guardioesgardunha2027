@@ -973,7 +973,7 @@ return { nivelSub, ESCALOES, idadeEpoca, escalaoOf, escLabel, escOptLabel, trace
 <script>
 (function(){
 'use strict';
-const APP_V = '261225.0307';
+const APP_V = '261225.0314';
 const DEF = {open:true, periodOn:false, from:'2027-01-01', to:'2027-12-15', hide:false, R:25, podium:[8,5,3], checkin:1, checkinMax:3, halfAt:0, halfBonus:25, allAt:0, allBonus:75, treinoPts:8, treinoMax:40, stealMonth:3, stealSeason:5, stealLegend:8, podiumBy:'genero', mod:'c', maxRun:6.5};
 const S = {db:null, user:null, dl:null, uid:null, admin:false, ready:false,
   segs:[], ath:[], claims:{}, rx:{}, cm:{}, ib:{}, rp:{}, dm:{}, dmseen:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
@@ -1201,6 +1201,19 @@ function photo(sg, ht, kids, on, cls){ return h(on ? 'button' : 'div',{class:'ph
 const orgRev = () => effList().reduce((n, d) => n + d.all.filter(x => x.fl && !x.ap && !x.rj).length, 0);
 const orgPed = () => Object.values(S.regs).filter(r => r.estado === 'pendente').length;
 const orgTodo = () => S.admin ? orgPed() + orgUnread() + orgRev() : 0;
+/* terminar sessão: avisa quem ficaria sem forma de voltar a entrar */
+function logout(){
+  const aid = myAid(), sem = !!aid && S.passSt !== 'password' && S.passSt !== 'temp' && S.passSt !== 'pin', old = document.getElementById('passp'); if (old) old.remove();
+  const bg = ['main','side','bnav'].map(i => document.getElementById(i)).concat(document.querySelector('header')).filter(Boolean), close = () => { const p = document.getElementById('passp'); if (p) p.remove(); bg.forEach(x => { x.inert = false; }); document.body.style.overflow = ''; };
+  const go = async () => { if (aid || !S.admin) await S.user.signOut(); else await safe(()=>S.user.leaveAdmin()); location.reload(); }, podeCriar = sem && S.passSt === 'none' && passTodo();
+  document.body.append(h('div',{id:'passp', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'lo-t', onkeydown:e=>{ if (e.key === 'Escape') close(); }}, h('div',{class:'pbk', onclick:close}), h('div',{class:'psh stack'},
+    h('h2',{id:'lo-t', tabindex:-1}, 'Terminar sessão?'),
+    sem ? h('div',{class:'notice w'}, h('strong',{}, podeCriar ? 'Ainda não tens password. ' : 'Não consegui confirmar que tens password. '), 'Se saíres agora, podes não conseguir voltar a entrar sem a ajuda da organização.') : h('p',{class:'muted', style:'margin:0'}, aid ? 'Para voltares a entrar precisas do teu nome e da tua ' + (S.passSt === 'pin' ? 'password ou PIN.' : 'password.') : 'Este aparelho deixa de ter acesso à organização.'),
+    S.admin ? h('p',{class:'am', style:'margin:0'}, 'Também sais do acesso de organização. Para voltares, precisas da frase secreta.') : null,
+    podeCriar ? h('button',{class:'b t', style:'min-height:50px', onclick:()=>{ close(); passPop(); }}, 'Escolher password primeiro') : null,
+    h('div',{class:'g2b'}, h('button',{class:'b o', style:'min-height:50px', onclick:close}, 'Ficar'), h('button',{class:'b ' + (podeCriar ? 'o' : 'a'), style:'min-height:50px', onclick:go}, 'Terminar sessão')))));
+  bg.forEach(x => { x.inert = true; }); document.body.style.overflow = 'hidden'; setTimeout(() => { const t = document.getElementById('lo-t'); if (t) t.focus(); }, 60);
+}
 function toggleMenu(el){ if (S.menuOpen){ S.menuOpen = false; return menuRender(); } const r = el.getBoundingClientRect(); S.menuRect = {top:r.bottom, right:r.right}; S.menuOpen = true; menuRender(); }
 function menuRender(){
   const old = document.getElementById('menup'); if (old) old.remove(); if (!S.menuOpen) return;
@@ -1214,7 +1227,9 @@ function menuRender(){
       it('A Lenda', NAVI.lenda[1], ()=>goTab('lenda')), it('Como funciona', NAVI.como[1], ()=>goTab('como')),
       it('Regulamento', 'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7', ()=>{ goTab('reg'); setTimeout(openReg, 60); }),
       aid ? it('Falar com a organização', 'M4 5h16v11H9l-5 4z', ()=>openChat('org')) : null,
-      aid ? it('Definições', 'M4 7h10 M18 7h2 M16 5v4 M4 17h2 M10 17h10 M8 15v4', ()=>{ SEC.eu = 'def'; goTab('eu'); }) : it('Entrar como atleta', ICON_EU, ()=>goTab('eu')))));
+      aid ? it('Definições', 'M4 7h10 M18 7h2 M16 5v4 M4 17h2 M10 17h10 M8 15v4', ()=>{ SEC.eu = 'def'; goTab('eu'); }) : it('Entrar como atleta', ICON_EU, ()=>goTab('eu')),
+      aid ? it('Password', 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3', ()=>{ SEC.eu = 'def'; S.open.passEdit = true; goTab('eu'); }, passTodo() ? {n:'!'} : null) : null,
+      it('Terminar sessão', 'M14 4H5v16h9 M10 12h11 M17 8l4 4-4 4', logout))));
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.menuOpen){ S.menuOpen = false; menuRender(); } });
 
@@ -1516,17 +1531,17 @@ function passForm(o){
 /* último dia do PIN: 31 de janeiro de 2027, hora de Lisboa (o mesmo que em supabase/password.sql) */
 const PIN_FIM = Date.UTC(2027, 1, 1), pinFim = () => Date.now() >= PIN_FIM;
 /* quem ainda tem PIN, ou uma password temporária, é chamado a escolher uma password */
-const passTodo = () => !!myAid() && ['pin','temp'].includes(S.passSt);
-async function passCheck(){ if (!myAid() || !S.user || !S.user.passState) return; try { S.passSt = await S.user.passState(); } catch(e){ console.warn('password', e); return; }
-  let later = null; try { later = sessionStorage.getItem('g27passLater'); } catch(e){} if (passTodo() && !(S.passSt === 'pin' && later && !pinFim())) passPop(); render(); }
+const passTodo = () => { const a = athById(myAid()); return !!a && (['pin','temp'].includes(S.passSt) || (S.passSt === 'none' && a.uid === S.uid)); };
+async function passCheck(){ if (!myAid() || !S.user || !S.user.passState) return; try { S.passSt = await S.user.passState(); S.passErr = S.passSt == null ? 'sem_funcao' : null; } catch(e){ console.warn('password', e); S.passErr = (e && e.code) || 'erro'; render(); return; }
+  let later = null; try { later = sessionStorage.getItem('g27passLater'); } catch(e){} if (passTodo() && !(S.passSt === 'none' ? later : S.passSt === 'pin' && later && !pinFim())) passPop(); render(); }
 function passPop(cur, nome, done){ // cur: o que acabou de escrever para entrar (então não se volta a pedir)
   const old = document.getElementById('passp'); if (old) old.remove();
-  const st = S.passSt, a = athById(myAid()), forced = cur != null || st === 'temp' || pinFim(), bg = ['main','side','bnav'].map(i => document.getElementById(i)).concat(document.querySelector('header')).filter(Boolean);
+  const st = S.passSt, a = athById(myAid()), forced = cur != null || st === 'temp' || (st === 'pin' && pinFim()), bg = ['main','side','bnav'].map(i => document.getElementById(i)).concat(document.querySelector('header')).filter(Boolean);
   const close = () => { const p = document.getElementById('passp'); if (p) p.remove(); bg.forEach(x => { x.inert = false; }); document.body.style.overflow = ''; };
   const later = () => { try { sessionStorage.setItem('g27passLater', '1'); } catch(e){} close(); };
   const p = h('div',{id:'passp', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'passp-t', onkeydown:e=>{ if (e.key === 'Escape' && !forced) later(); }}, h('div',{class:'pbk'}), h('div',{class:'psh stack'},
     h('h2',{id:'passp-t', tabindex:-1}, 'Escolhe a tua password'),
-    h('p',{class:'muted', style:'margin:0'}, st === 'temp' ? 'A organização deu-te uma password temporária. Troca-a por uma que só tu saibas.' : pinFim() ? 'O PIN de 5 algarismos acabou a 31 de janeiro. Agora entras com uma password, mais segura.' : 'O PIN de 5 algarismos só funciona até 31 de janeiro. Depois entras com uma password, mais segura.'),
+    h('p',{class:'muted', style:'margin:0'}, st === 'temp' ? 'A organização deu-te uma password temporária. Troca-a por uma que só tu saibas.' : st === 'none' ? 'Ainda não tens password. Vais precisar dela para voltar a entrar quando terminares sessão ou mudares de telemóvel.' : pinFim() ? 'O PIN de 5 algarismos acabou a 31 de janeiro. Agora entras com uma password, mais segura.' : 'O PIN de 5 algarismos só funciona até 31 de janeiro. Depois entras com uma password, mais segura.'),
     passForm({nome:nome || (a && a.nome), st, cur, ok:()=>{ close(); if (done) done(); else doRender(); }}),
     forced ? h('button',{class:'linkb', style:'justify-self:center;min-height:44px', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair e fazer isto depois') : h('button',{class:'linkb', style:'justify-self:center;min-height:44px', onclick:later}, 'Agora não')));
   document.body.append(p); bg.forEach(x => { x.inert = true; }); document.body.style.overflow = 'hidden'; setTimeout(() => { const t = document.getElementById('passp-t'); if (t) t.focus(); }, 60);
@@ -1611,7 +1626,7 @@ function viewSub(){
     out.push(h('div',{class:'card stack'}, h('div',{class:'row'}, h('span',{class:'lbl'},'Organização · carregar para'), sel), h('p',{class:'small muted', style:'margin:0'}, 'Em nome de um atleta serve para quem não consegue carregar por si: os tempos ficam associados a essa inscrição.')));
   }
   const target = S.target === 'self' ? (aid ? {kind:'u', uid:S.uid, aid} : null) : {kind:'m', aid:S.target.slice(2)};
-  if (S.target === 'self' && aid) out.push(h('div',{class:'row small', style:'justify-content:space-between'}, h('span',{}, 'A carregar como ', h('strong',{}, athName(athById(aid)))), h('button',{class:'linkb', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Não és tu? Trocar')));
+  if (S.target === 'self' && aid) out.push(h('div',{class:'row small', style:'justify-content:space-between'}, h('span',{}, 'A carregar como ', h('strong',{}, athName(athById(aid)))), h('button',{class:'linkb', onclick:logout}, 'Não és tu? Trocar')));
   if (S.target === 'self' && aid && S.user.pinStatus){
     if (S.myPinSt === undefined){ S.myPinSt = null; S.user.pinStatus(aid).then(v => { S.myPinSt = v; doRender(); }).catch(() => { S.myPinSt = 'erro'; }); }
     if (S.myPinSt === 'criar'){ S.who = aid; S.whoSt = 'criar'; out.push(whoCard()); return out; }
@@ -2462,7 +2477,7 @@ function bellItems(){
   if (lm) out.push({k:'m', who:'Organização', ini:'G', txt:(lm.k === 'me' ? 'Tu: ' : '') + lm.b, at:lm.at, u:msgUnread() > 0, go:() => openChat('org')});
   for (const p of dmPeerIds()){ const L = dmMsgs(p), l = L[L.length - 1], a = peerOf(p); if (!l) continue;
     out.push({k:'m', who:a ? athName(a) : 'Atleta', ath:a, txt:(l.k === 'me' ? 'Tu: ' : '') + l.b, at:l.at, u:dmUnreadP(p) > 0, go:() => openChat(p)}); }
-  if (passTodo()) out.push({k:'n', nodes:[h('strong',{}, 'Troca o PIN por uma password.'), pinFim() ? ' O PIN já acabou.' : ' O PIN acaba a 31 de janeiro.'], at:Date.now() / 1000, u:true, go:() => { S.bellOpen = false; bellRender(); passPop(); }});
+  if (passTodo()) out.push({k:'n', nodes:S.passSt === 'pin' ? [h('strong',{}, 'Troca o PIN por uma password.'), pinFim() ? ' O PIN já acabou.' : ' O PIN acaba a 31 de janeiro.'] : [h('strong',{}, 'Escolhe a tua password.'), ' Vais precisar dela para voltar a entrar.'], at:Date.now() / 1000, u:true, go:() => { S.bellOpen = false; bellRender(); passPop(); }});
   const seen = myRx().seen || 0;
   for (const n of myNotifs().slice(0, 15)) out.push({k:'n', ath:n.who, nodes:notifText(n), at:n.at, u:n.at > seen, go:() => { markSeen(); S.bellOpen = false; const s0 = n.s[0]; if (s0){ S.segSel = s0; S.segOpen = true; S.segKeep = true; goTab('seg'); } else { SEC.eu = 'not'; goTab('eu'); } }});
   return out.sort((x, y) => y.at - x.at);
@@ -2568,7 +2583,7 @@ function notifView(){
   for (const n of L){ if (!G.has(n.k)) G.set(n.k, []); G.get(n.k).push(n); }
   if (S.push == null){ S.push = '?'; pushCheck(); }
   if (S.push === 'off') out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:10px 14px'}, h('span',{class:'g'}, (()=>{ const s0 = navIcon(ICON_BELL); s0.setAttribute('class', 'sig'); return s0; })()), h('span',{class:'small', style:'flex:1'}, 'Recebe isto no telemóvel'), h('button',{class:'b t', disabled:!!S.pushBusy, onclick:pushOn}, S.pushBusy ? 'A ligar…' : 'Ligar')));
-  if (passTodo()) out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:12px 14px;border-color:var(--warn)'}, h('span',{class:'stack', style:'gap:0;flex:1'}, h('strong',{}, 'Troca o PIN por uma password'), h('span',{class:'small muted'}, pinFim() ? 'O PIN de 5 algarismos já acabou.' : 'O PIN só funciona até 31 de janeiro.')), h('button',{class:'b t', style:'flex:none', onclick:()=>passPop()}, 'Trocar')));
+  if (passTodo()) out.push(h('div',{class:'card row', style:'flex-wrap:nowrap;padding:12px 14px;border-color:var(--warn)'}, h('span',{class:'stack', style:'gap:0;flex:1'}, h('strong',{}, S.passSt === 'pin' ? 'Troca o PIN por uma password' : 'Escolhe a tua password'), h('span',{class:'small muted'}, S.passSt !== 'pin' ? 'Vais precisar dela para voltar a entrar.' : pinFim() ? 'O PIN de 5 algarismos já acabou.' : 'O PIN só funciona até 31 de janeiro.')), h('button',{class:'b t', style:'flex:none', onclick:()=>passPop()}, S.passSt === 'pin' ? 'Trocar' : 'Escolher')));
   const aid = myAid(), al = cfg().hide && !S.admin ? [] : alertas(aid);
   if (al.length) out.push(h('section',{class:'stack', style:'gap:8px'}, h('h3',{class:'am'}, al.some(x => x.k === 'quer') ? 'Querem o teu bordão' : 'Bordões roubados'), h('div',{class:'wbox'}, h('div',{class:'fl'}, al.map(x => h('div',{class:'flr'}, avatar(x.who || null, 'sm'),
     h('span',{class:'f'}, h('strong',{}, (x.who ? nm1(x.who) : 'Alguém') + (x.k === 'quer' ? ' quer o ' : ' roubou-te o ') + pad2(x.s)), h('small',{}, x.t)), h('button',{class:'b a s', style:'min-height:44px;flex:none', onclick:()=>openSeg(x.s)}, x.k === 'quer' ? 'Defender' : 'Recuperar')))))));
@@ -2865,8 +2880,9 @@ function viewAtv(){
 /* ===== A minha área: alterar a password ===== */
 function passCard(aid){
   const a = athById(aid), st = S.passSt, on = S.open.passEdit, box = h('section',{class:'card stack', style:'gap:12px'});
-  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;flex-wrap:nowrap'}, h('div',{class:'stack', style:'gap:2px'}, h('h3',{style:'margin:0'}, 'Password'), h('span',{class:'small ' + (passTodo() ? 'am' : 'muted')}, st === 'pin' ? pinFim() ? 'O PIN de 5 algarismos já acabou.' : 'Ainda tens o PIN, que acaba a 31 de janeiro.' : st === 'temp' ? 'Tens uma password temporária.' : 'É com ela que entras e carregas atividades.')),
-    st == null ? null : h('button',{class:'b ' + (on || !passTodo() ? 'o' : 't'), style:'min-height:44px;flex:none', onclick:()=>{ S.open.passEdit = !on; doRender(); }}, on ? 'Fechar' : st === 'pin' ? 'Trocar' : 'Alterar')));
+  box.append(h('div',{class:'row', style:'justify-content:space-between;align-items:center;flex-wrap:nowrap'}, h('div',{class:'stack', style:'gap:2px'}, h('h3',{style:'margin:0'}, 'Password'), h('span',{class:'small ' + (passTodo() ? 'am' : 'muted')}, st === 'pin' ? pinFim() ? 'O PIN de 5 algarismos já acabou.' : 'Ainda tens o PIN, que acaba a 31 de janeiro.' : st === 'temp' ? 'Tens uma password temporária.' : st === 'none' ? 'Ainda não escolheste uma password.' : S.passErr ? 'Não consegui ver a tua password.' : 'É com ela que entras e carregas atividades.')),
+    st == null ? null : h('button',{class:'b ' + (on || !passTodo() ? 'o' : 't'), style:'min-height:44px;flex:none', onclick:()=>{ S.open.passEdit = !on; doRender(); }}, on ? 'Fechar' : st === 'pin' ? 'Trocar' : st === 'none' ? 'Escolher' : 'Alterar')));
+  if (S.passErr) box.append(h('div',{class:'notice w stack', style:'gap:8px'}, h('span',{}, S.passErr === 'sem_funcao' ? 'As passwords ainda não estão ligadas na base de dados. Avisa a organização.' : 'Verifica a ligação à internet e tenta outra vez.'), h('small',{class:'muted'}, 'Código: ' + S.passErr), h('button',{class:'b o', style:'min-height:44px;justify-self:start', onclick:()=>{ S.passErr = null; passCheck(); }}, 'Tentar outra vez')));
   if (on && st != null) box.append(passForm({nome:a && a.nome, st, ok:()=>{ S.open.passEdit = false; doRender(); }}), h('p',{class:'small muted', style:'margin:0'}, 'Os outros aparelhos onde entraste vão pedir a password nova.'));
   return box;
 }
@@ -2891,7 +2907,7 @@ function viewEu(){
   if (cur !== 'res') bar.prepend(h('button',{class:'bk2', 'aria-label':'Voltar ao Resumo', onclick:()=>setEu('res')}, navIcon('M15 18l-6-6 6-6')));
   out.push(bar);
   if (cur === 'def') out.push(passCard(aid), pushCard(),
-      h('div',{class:'row', style:'padding:8px 0 4px'}, h('button',{class:'b o', style:'min-height:46px', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair desta conta'), h('span',{class:'small muted'}, 'Para voltar a entrar precisas do nome e da password.')));
+      h('div',{class:'row', style:'padding:8px 0 4px'}, h('button',{class:'b o', style:'min-height:46px', onclick:logout}, 'Terminar sessão'), h('span',{class:'small muted'}, 'Para voltar a entrar precisas do nome e da password.')));
   else if (cur === 'res') out.push(...resumo(a, aid, blind));
   else if (cur === 'not') out.push(...notifView());
   else if (cur === 'cx') out.push(...inboxView());
@@ -3111,7 +3127,7 @@ function viewIns(){
 }
 function defAdminCard(){
   const aid = myAid(), box = h('div',{class:'stack'});
-  if (aid){ box.append(passCard(aid), pushCard(), h('div',{}, h('button',{class:'b o', onclick:async()=>{ await S.user.signOut(); location.reload(); }}, 'Sair desta conta'))); }
+  if (aid){ box.append(passCard(aid), pushCard(), h('div',{}, h('button',{class:'b o', onclick:logout}, 'Terminar sessão'))); }
   else box.append(h('div',{class:'card notice'}, 'A password é a dos atletas. Para a alterares, entra primeiro na tua área de atleta.'));
   return box;
 }
