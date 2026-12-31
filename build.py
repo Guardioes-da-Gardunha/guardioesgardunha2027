@@ -54,9 +54,10 @@ src = src.replace('<header>', '</head>\n<body>\n<header>', 1)
 src = src.replace('<script>\n', '<script src="config.js"></script>\n<script src="adapter.js"></script>\n<script>\n', 1)
 open('public/index.html', 'w', encoding='utf-8').write(head + src + '\n</body>\n</html>\n')
 shutil.copy('src/adapter.js', 'public/adapter.js')
+shutil.copy('src/rotas.json', 'public/rotas.json')  # percursos que juntam vários caminhos (menu Rotas)
 # cópia em docs/ para o GitHub Pages (que só publica a raiz ou a pasta docs/)
 import os
-PUBFILES = [f for f in ('index.html', 'adapter.js', 'config.js', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png') if os.path.exists('public/' + f)]
+PUBFILES = [f for f in ('index.html', 'adapter.js', 'config.js', 'rotas.json', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png') if os.path.exists('public/' + f)]
 os.makedirs('docs', exist_ok=True)
 for f in PUBFILES: shutil.copy('public/' + f, 'docs/' + f)
 open('docs/.nojekyll', 'w').close()
