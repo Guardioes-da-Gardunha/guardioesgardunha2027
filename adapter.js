@@ -84,7 +84,7 @@
   }
 
   /* ───────── cache local + polling ───────── */
-  var CACHE_KEY = 'g27-cache-v1', cache = { cols: {}, cur: null, uid: null }, loaded = false;
+  var CACHE_KEY = 'g27-cache-v2', cache = { cols: {}, cur: null, uid: null }, loaded = false; lsDel('g27-cache-v1'); // a cópia v1 podia ter ficado parada
   var listeners = {};            // col -> [{fn, id}]
   var watched = {};              // col -> true
   var pollTimer = null, polling = false;
@@ -115,11 +115,11 @@
     if (polling) return; polling = true;
     try {
       cache._ok = cache._ok || {};
-      var cols = Object.keys(watched), fresh = cols.filter(function (c) { return !cache._ok[c]; }), changed = {};
+      var since0 = maxTs, cols = Object.keys(watched), fresh = cols.filter(function (c) { return !cache._ok[c]; }), changed = {};
       if (!maxTs && fresh.length) { var st = await rest('POST', 'rpc/server_time', { body: {} }); if (st) bump(new Date(st).toISOString()); }
       for (var i = 0; i < fresh.length; i++) { var c = fresh[i]; cache.cols[c] = await fetchAll(c); cache._ok[c] = true; changed[c] = true; }
-      if (maxTs && cols.length > fresh.length) {
-        var since = new Date(new Date(maxTs).getTime() - OVERLAP_MS).toISOString(), off = 0;
+      if (since0 && cols.length > fresh.length) { // data de antes das coleções novas, que avançam maxTs
+        var since = new Date(new Date(since0).getTime() - OVERLAP_MS).toISOString(), off = 0;
         for (;;) {
           var rows = await rest('GET', 'docs?select=col,id,data,deleted,updated_at&updated_at=gt.' + encodeURIComponent(since) + '&order=updated_at.asc&limit=' + PAGE + '&offset=' + off);
           rows.forEach(function (r) {
