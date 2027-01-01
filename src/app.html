@@ -1500,7 +1500,7 @@ function rotLoad(){
 }
 const segSw = () => h('div',{class:'rsw', role:'group', 'aria-label':'Caminhos ou rotas'}, ...[['cam','Caminhos'],['rot','Rotas']].map(([k, l]) => h('button',{'aria-pressed':String((S.segMode || 'cam') === k), onclick:()=>{ S.segMode = k; S.rotOpen = null; S.segFromR = null; doRender(); window.scrollTo(0, 0); }}, l)));
 const rotFeito = n => { const a = myAid(); return !!a && !!segStand(n, a, gOf(athById(a))).me; };
-const rotNome = r => r.nome || r.p + ', ' + r.t.toLowerCase();
+const rotNome = r => r.p + ', ' + r.t.toLowerCase();
 const rotKm = m => (m / 1000).toLocaleString('pt-PT', {minimumFractionDigits:1, maximumFractionDigits:1}) + ' km';
 const rotM = m => String(Math.round(m)).replace(/(\d)(?=(\d{3})+$)/g, '$1\u00a0') + ' m a subir';
 const rotOpen = id => { S.segMode = 'rot'; S.rotOpen = id; S.segOpen = false; S.segFromR = null; doRender(); window.scrollTo(0, 0); };
@@ -1523,7 +1523,7 @@ function viewRotas(){
   if (!ROT.d) return [segSw(), h('div',{class:'card empty', role:'status'}, ROT.st === 'erro' ? 'Não foi possível carregar as rotas.' : 'A carregar as rotas…', ROT.st === 'erro' ? h('div',{style:'margin-top:10px'}, h('button',{class:'b o', onclick:()=>{ ROT.st = ''; doRender(); }}, 'Tentar de novo')) : null)];
   const R = ROT.d.rotas, op = S.rotOpen && R.find(r => r.id === S.rotOpen); if (op) return rotDetail(op);
   const terras = [...new Set(R.map(r => r.p))]; if (!terras.includes(S.rotP)) S.rotP = terras[0];
-  const L = R.filter(r => r.p === S.rotP); let r = L.find(x => x.t === S.rotT); if (!r) r = L[0];
+  const L = R.filter(r => r.p === S.rotP); const cat = t => String(t || '').split(' ')[0], r = L.find(x => x.t === S.rotT) || L.find(x => cat(x.t) === cat(S.rotT)) || L[0];
   const nF = r.got.filter(g => rotFeito(g[0])).length, falta = r.got.length - nF;
   return [segSw(), h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'De onde sais?'), h('div',{class:'rch', role:'group', 'aria-label':'Partida'}, terras.map(t => h('button',{'aria-pressed':String(t === S.rotP), onclick:()=>{ S.rotP = t; doRender(); }}, t)))),
     h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Quanto queres correr?'), h('div',{class:'rds' + (L.length > 3 ? ' m' : ''), role:'group', 'aria-label':'Distância'}, L.map(x => h('button',{'aria-pressed':String(x === r), onclick:()=>{ S.rotT = x.t; doRender(); }}, h('b',{}, x.t), h('small',{class:'num'}, rotKm(x.dist)))))),
