@@ -538,10 +538,8 @@ body.chat .bnav,body.chat .site-foot{display:none} body.chat main.wrap{padding-b
 /*ANIMCSS*/
 /* rotas */
 .rsw{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:4px;max-width:440px;width:100%} .rsw button{border:0;border-radius:9px;background:none;color:var(--muted);font:700 1rem/1 var(--body);min-height:44px;cursor:pointer} .rsw button[aria-pressed="true"]{background:var(--light);color:var(--on-light)}
-.rch{display:flex;flex-wrap:wrap;gap:8px} .rch button{border:1px solid var(--line2);border-radius:99px;background:var(--surface);color:var(--ink);font:600 .94rem/1 var(--body);padding:0 16px;min-height:44px;cursor:pointer} .rds{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;max-width:560px} .rds button{border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;line-height:1.3;padding:9px 4px;display:grid;justify-items:center;cursor:pointer} .rds.m{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)} .rds small{color:var(--muted);font-size:.88rem}
-.rch button[aria-pressed="true"],.rds button[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:var(--on-terra)} .rds button[aria-pressed="true"] small{color:var(--on-terra)}
-.rsw button:focus-visible,.rch button:focus-visible,.rds button:focus-visible,.rst:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
-.rcard{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--surface);max-width:560px} .rprof{width:100%;max-width:560px;justify-self:start;height:auto;display:block} .rprof .f{fill:var(--surface2)} .rprof .g{fill:var(--terra);fill-opacity:.32} .rprof .l{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round} .rprof .c{fill:none;stroke:var(--terra);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.rsw button:focus-visible,.rst:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.rprof{width:100%;max-width:560px;justify-self:start;height:auto;display:block} .rprof .f{fill:var(--surface2)} .rprof .g{fill:var(--terra);fill-opacity:.32} .rprof .l{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round} .rprof .c{fill:none;stroke:var(--terra);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
 .rpc{fill:var(--light);stroke:var(--bg);stroke-width:2} .rpc.on{fill:var(--terra)} .rpt{font:800 11.5px var(--body);fill:#121511} .rtk{stroke:#141614;stroke-width:1.5} .tmap .line.lig{stroke:#141614;stroke-width:3;stroke-dasharray:1 7}
 .rtl{list-style:none;margin:0;padding:0;position:relative} .rtl::before{content:'';position:absolute;left:18px;top:16px;bottom:16px;width:2px;background:var(--line2)} .rlk{position:relative;padding:5px 0 5px 50px;color:var(--muted);font-size:.88rem} .rlk::before{content:'';position:absolute;left:13px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)} .rlk.p{color:var(--warn);font-weight:700} .rlk.p::before{border-color:var(--warn)}
 .rst{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;position:relative} .rst .nb:not(.g){background:var(--surface2)} .rst .f{flex:1;min-width:0;display:grid} .rst strong{line-height:1.25} .rst small{color:var(--muted);font-size:.86rem} .rst .e{color:var(--muted)} .rdc summary{cursor:pointer;font-weight:700;min-height:28px}
@@ -995,7 +993,7 @@ function howToScore(){
 /* histórico de navegação: deslizar para a direita volta, para a esquerda avança (e o botão Voltar do telemóvel faz o mesmo) */
 /* guarda onde o utilizador está, para o refresh ficar na mesma página */
 const NAVY = {y:0, t:0};
-function navSave(){ try { sessionStorage.setItem('g27nav', JSON.stringify({tab:S.tab, segOpen:!!S.segOpen, segSel:S.segSel || null, rot:[S.segMode || 'cam', S.rotOpen || null, S.rotP || null, S.rotT || null, S.segFromR || null], sec:SEC, y:NAVY.y || Math.round(window.scrollY || 0)})); } catch(e){} }
+function navSave(){ try { sessionStorage.setItem('g27nav', JSON.stringify({tab:S.tab, segOpen:!!S.segOpen, segSel:S.segSel || null, rot:[S.segMode || 'cam', S.rotOpen || null, S.rotP || null, S.rotO || null, S.segFromR || null], sec:SEC, y:NAVY.y || Math.round(window.scrollY || 0)})); } catch(e){} }
 let navTm = 0; addEventListener('scroll', () => { if (NAVY.y && Date.now() - NAVY.t < 4000) return; clearTimeout(navTm); navTm = setTimeout(navSave, 250); }, {passive:true});
 addEventListener('pagehide', navSave);
 function navRestoreY(){ if (!NAVY.y) return; const go = () => { if (Date.now() - NAVY.t > 4000){ NAVY.y = 0; return; } window.scrollTo(0, NAVY.y); if (Math.abs((window.scrollY || 0) - NAVY.y) > 4) setTimeout(go, 250); else setTimeout(() => { NAVY.y = 0; }, 600); }; setTimeout(go, 50); }
@@ -1522,13 +1520,20 @@ function viewRotas(){
   rotLoad();
   if (!ROT.d) return [segSw(), h('div',{class:'card empty', role:'status'}, ROT.st === 'erro' ? 'Não foi possível carregar as rotas.' : 'A carregar as rotas…', ROT.st === 'erro' ? h('div',{style:'margin-top:10px'}, h('button',{class:'b o', onclick:()=>{ ROT.st = ''; doRender(); }}, 'Tentar de novo')) : null)];
   const R = ROT.d.rotas, op = S.rotOpen && R.find(r => r.id === S.rotOpen); if (op) return rotDetail(op);
-  const terras = [...new Set(R.map(r => r.p))]; if (!terras.includes(S.rotP)) S.rotP = terras[0];
-  const L = R.filter(r => r.p === S.rotP); const cat = t => String(t || '').split(' ')[0], r = L.find(x => x.t === S.rotT) || L.find(x => cat(x.t) === cat(S.rotT)) || L[0];
-  const nF = r.got.filter(g => rotFeito(g[0])).length, falta = r.got.length - nF;
-  return [segSw(), h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'De onde sais?'), h('div',{class:'rch', role:'group', 'aria-label':'Partida'}, terras.map(t => h('button',{'aria-pressed':String(t === S.rotP), onclick:()=>{ S.rotP = t; doRender(); }}, t)))),
-    h('section',{class:'stack', style:'gap:10px'}, h('h3',{}, 'Quanto queres correr?'), h('div',{class:'rds' + (L.length > 3 ? ' m' : ''), role:'group', 'aria-label':'Distância'}, L.map(x => h('button',{'aria-pressed':String(x === r), onclick:()=>{ S.rotT = x.t; doRender(); }}, h('b',{}, x.t), h('small',{class:'num'}, rotKm(x.dist)))))),
-    h('section',{class:'rcard'}, h('div',{style:'padding:16px 16px 4px;display:grid;gap:6px'}, h('h2',{style:'font-size:2rem'}, plural(r.got.length, 'caminho', 'caminhos') + ' em ' + rotKm(r.dist)), h('p',{class:'muted', style:'margin:0'}, rotM(r.desn) + '.' + (myAid() ? (falta ? ' Já fizeste ' + nF + (falta === 1 ? ', falta-te 1.' : ', faltam-te ' + falta + '.') : ' Já os fizeste todos.') : ''))), rotPerfil(r, 140),
-      h('div',{style:'padding:12px 16px 16px'}, h('button',{class:'b t', style:'width:100%;justify-content:center;min-height:48px', onclick:()=>rotOpen(r.id)}, 'Ver a rota'))), rotCred(r)];
+  const terras = [...new Set(R.map(r => r.p))]; if (S.rotP && !terras.includes(S.rotP)) S.rotP = null; if (!ROTO.some(o => o[0] === S.rotO)) S.rotO = 'kmA';
+  const k = S.rotO.slice(0, 2) === 'km' ? 'dist' : 'desn', sg = S.rotO[2] === 'A' ? 1 : -1, eu = myAid(), L = R.filter(r => !S.rotP || r.p === S.rotP).sort((a, b) => sg * (a[k] - b[k]));
+  const ch = f => e => { S[f] = e.target.value || null; doRender(); };
+  return [h('div',{class:'stack', style:'gap:12px'}, segSw(), pick('De onde sais?', h('select',{onchange:ch('rotP')}, h('option',{value:'', selected:!S.rotP}, 'Todas as partidas'), terras.map(t => h('option',{value:t, selected:t === S.rotP}, t)))),
+      h('div',{class:'row', style:'justify-content:space-between;flex-wrap:nowrap'}, h('span',{class:'muted', role:'status'}, plural(L.length, 'rota', 'rotas')), h('select',{class:'osel', 'aria-label':'Ordenar', onchange:ch('rotO')}, ROTO.map(([v, l]) => h('option',{value:v, selected:v === S.rotO}, l))))),
+    h('div',{class:'dl', role:'list'}, L.map(r => { const n = r.got.filter(g => rotFeito(g[0])).length, T = r.got.length, tt = eu ? n + ' de ' + T : plural(T, 'caminho', 'caminhos');
+      return h('button',{class:'flr dlr', role:'listitem', 'aria-label':'Abrir a rota ' + rotNome(r) + ', ' + rotKm(r.dist) + ', ' + rotM(r.desn) + '. ' + (eu ? n + ' de ' + plural(T, 'caminho feito', 'caminhos feitos') : tt), onclick:()=>{ S.rotY = Math.round(window.scrollY || 0); rotOpen(r.id); }},
+        h('span',{class:'f'}, h('strong',{}, S.rotP ? r.t : rotNome(r)), h('small',{class:'num'}, rotKm(r.dist) + ', ' + rotM(r.desn) + (eu ? '' : ', ' + tt))), rotMini(r), eu ? h('span',{class:'dls num' + (n ? ' g' : '')}, tt) : null); }))];
+}
+const ROTO = [['kmA','Mais curtas'],['kmD','Mais longas'],['upD','Mais subida'],['upA','Menos subida']];
+function rotMini(r){
+  const c = rotCum(r), T = c[c.length-1], lo = Math.min(...r.ele), hi = Math.max(...r.ele), pt = []; let i = 0;
+  for (let k = 0; k <= 60; k++){ while (i < c.length - 1 && c[i] < T * k / 60) i++; pt.push((k * 1.1).toFixed(1) + ',' + (25 - (r.ele[i] - lo) / Math.max(1, hi - lo) * 22).toFixed(1)); }
+  const s = sv('svg',{viewBox:'0 0 66 27', width:'66', height:'27', 'aria-hidden':'true', style:'flex:none'}); s.append(sv('path',{d:'M0,27L' + pt.join('L') + 'L66,27Z', fill:'var(--terra)', 'fill-opacity':'.22'}), sv('path',{d:'M' + pt.join('L'), fill:'none', stroke:'var(--terra)', 'stroke-width':'1.6', 'stroke-linejoin':'round'})); return s;
 }
 function rotDetail(r){
   const c = rotCum(r), f = r.dist / c[c.length-1], out = []; let pos = 0;
@@ -1537,7 +1542,7 @@ function rotDetail(r){
     const fe = rotFeito(n), tx = h('span',{class:'f'}, h('strong',{}, sg ? sg.nome : 'Caminho ' + n), h('small',{class:'num'}, 'Começa ao km ' + (A / 1000).toLocaleString('pt-PT', {minimumFractionDigits:1, maximumFractionDigits:1}) + (fe ? ', já feito' : '')));
     st.push(h('li',{}, h('button',{class:'rst', disabled:!sg, 'aria-label':'Abrir o caminho ' + n + (sg ? ', ' + sg.nome : ''), onclick:()=>{ S.segSel = n; S.segOpen = true; S.segFromR = r.id; doRender(); window.scrollTo(0, 0); }}, h('span',{class:'nb' + (fe ? ' g' : '')}, pad2(n)), tx, h('span',{class:'e', 'aria-hidden':'true'}, '›')))); pos = Math.max(pos, B); }
   if (c[c.length-1] * f - pos > 350) st.push(lk(rotKm(c[c.length-1] * f - pos) + ' de ligação')); st.push(lk('Chegada: ' + (r.de || r.p), 'p'));
-  out.push(h('div',{class:'stack', style:'gap:12px'}, h('div',{}, h('button',{class:'b o', style:'min-height:44px', onclick:()=>{ S.rotOpen = null; doRender(); window.scrollTo(0, 0); }}, '← Rotas')), tileMap({nome:rotNome(r), trace:r.trace, got:r.got})),
+  out.push(h('div',{class:'stack', style:'gap:12px'}, h('div',{}, h('button',{class:'b o', style:'min-height:44px', onclick:()=>{ S.rotOpen = null; doRender(); window.scrollTo(0, S.rotY || 0); }}, '← Rotas')), tileMap({nome:rotNome(r), trace:r.trace, got:r.got})),
     h('div',{class:'stack', style:'gap:6px'}, h('h2',{style:'font-size:2.4rem'}, rotNome(r)), h('p',{class:'muted', style:'margin:0'}, rotKm(r.dist) + ', ' + rotM(r.desn) + ', ' + plural(r.got.length, 'caminho', 'caminhos'))),
     rotPerfil(r, 160), h('ol',{class:'rtl'}, st),
     h('div',{class:'card notice w small'}, 'As ligações entre caminhos foram traçadas no mapa e podem não estar transitáveis. Confirma o terreno antes de ires.'), rotCred(r),
@@ -3135,7 +3140,7 @@ function dataCard(){
 /* ---------- arranque ---------- */
 try { const t = localStorage.getItem('g27tab'); if (t) S.tab = t; } catch(e){}
 if (S.tab === 'ins') S.tab = 'adm';
-try { const n = JSON.parse(sessionStorage.getItem('g27nav') || 'null'); if (n && n.tab){ S.tab = n.tab; if (n.segOpen) S.segOpen = true; if (n.segSel) S.segSel = n.segSel; if (Array.isArray(n.rot)) [S.segMode, S.rotOpen, S.rotP, S.rotT, S.segFromR] = n.rot; Object.assign(SEC, n.sec || {}); NAVY.y = n.y || 0; NAVY.t = Date.now(); } } catch(e){}
+try { const n = JSON.parse(sessionStorage.getItem('g27nav') || 'null'); if (n && n.tab){ S.tab = n.tab; if (n.segOpen) S.segOpen = true; if (n.segSel) S.segSel = n.segSel; if (Array.isArray(n.rot)) [S.segMode, S.rotOpen, S.rotP, S.rotO, S.segFromR] = n.rot; Object.assign(SEC, n.sec || {}); NAVY.y = n.y || 0; NAVY.t = Date.now(); } } catch(e){}
 doRender(); navRestoreY();
 (async function boot(){
   if (!window.claude || !window.claude.use) { S.booted = true; doRender(); return; }
