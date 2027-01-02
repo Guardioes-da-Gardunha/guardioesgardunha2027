@@ -520,7 +520,7 @@ button.b,label.b{justify-content:center;text-align:center} .tw{position:relative
 /* caminhos */
 .cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))} .ck{all:unset;box-sizing:border-box;display:block;cursor:pointer;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);min-width:0} .ck:hover{border-color:var(--accent-line)} .ck:focus-visible{outline:3px solid var(--terra);outline-offset:2px} .ck .pht{border-radius:0;height:118px} .ck .pht-t{font-size:1.3rem} .ck-b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;font-size:.88rem;color:var(--muted)} .ck-b .tag2{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 .duel{display:grid;gap:0;border:1px solid var(--terra);border-radius:16px;padding:4px 14px;background:var(--glass)} .duo{display:flex;justify-content:space-between;gap:12px} .duo .dsp{font-size:1.7rem}
-.shb{min-height:44px} .shb.cam{margin-left:auto;background:rgba(20,22,20,.8)} @media (max-width:560px){.shb.cam{width:44px;padding:0;justify-content:center} .shb.cam span{display:none}}
+.shb{min-height:44px} button.b.o.shb.cam{margin-left:auto;background:rgba(20,22,20,.8)} @media (max-width:560px){.shb.cam{width:44px;padding:0;justify-content:center} .shb.cam span{display:none}}
 .actbar{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:10px;background:var(--bg);padding:10px 20px;margin-inline:-20px;border-top:1px solid var(--line)} .actbar .b{min-height:48px} .actbar .b.t{flex:1} @media (min-width:1000px){.actbar{position:static;border:0;padding:0;margin:0} .actbar .b.t{flex:0 1 auto;padding-inline:28px}} @media (max-width:560px){.actbar{margin-inline:-16px;padding-inline:16px}}
 @media (max-width:640px){ .t10 .dk{display:none} } @media (min-width:641px){ .t10 .mbd{display:none} }
 /* lista densa */
@@ -981,7 +981,7 @@ return { nivelSub, ESCALOES, idadeEpoca, escalaoOf, escLabel, escOptLabel, trace
 <script>
 (function(){
 'use strict';
-const APP_V = '270102.1510';
+const APP_V = '270102.1513';
 const DEF = {open:true, periodOn:false, from:'2027-01-01', to:'2027-12-15', hide:false, R:25, podium:[8,5,3], checkin:1, checkinMax:3, halfAt:0, halfBonus:25, allAt:0, allBonus:75, treinoPts:8, treinoMax:40, stealMonth:3, stealSeason:5, stealLegend:8, podiumBy:'genero', mod:'c', maxRun:6.5};
 const S = {db:null, user:null, dl:null, uid:null, admin:false, ready:false,
   segs:[], ath:[], claims:{}, rx:{}, cm:{}, ib:{}, rp:{}, dm:{}, dmseen:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
@@ -1908,7 +1908,7 @@ async function downloadGpx(sg){
 const ROT = {d:null, st:''};
 function rotLoad(){
   if (ROT.st === 'a' || ROT.d) return; ROT.st = 'a';
-  fetch('rotas.json?v=270102.1510').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { ROT.d = j; ROT.st = 'ok'; if (S.tab === 'seg') render(); }).catch(e => { console.warn('rotas', e); ROT.st = 'erro'; if (S.tab === 'seg') render(); });
+  fetch('rotas.json?v=270102.1513').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { ROT.d = j; ROT.st = 'ok'; if (S.tab === 'seg') render(); }).catch(e => { console.warn('rotas', e); ROT.st = 'erro'; if (S.tab === 'seg') render(); });
 }
 const segSw = () => h('div',{class:'rsw', role:'group', 'aria-label':'Caminhos ou rotas'}, ...[['cam','Caminhos'],['rot','Rotas']].map(([k, l]) => h('button',{'aria-pressed':String((S.segMode || 'cam') === k), onclick:()=>{ S.segMode = k; S.rotOpen = null; S.segFromR = null; doRender(); window.scrollTo(0, 0); }}, l)));
 const rotFeito = n => { const a = myAid(); return !!a && !!segStand(n, a, gOf(athById(a))).me; };
