@@ -520,6 +520,7 @@ button.b,label.b{justify-content:center;text-align:center} .tw{position:relative
 /* caminhos */
 .cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))} .ck{all:unset;box-sizing:border-box;display:block;cursor:pointer;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);min-width:0} .ck:hover{border-color:var(--accent-line)} .ck:focus-visible{outline:3px solid var(--terra);outline-offset:2px} .ck .pht{border-radius:0;height:118px} .ck .pht-t{font-size:1.3rem} .ck-b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;font-size:.88rem;color:var(--muted)} .ck-b .tag2{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 .duel{display:grid;gap:0;border:1px solid var(--terra);border-radius:16px;padding:4px 14px;background:var(--glass)} .duo{display:flex;justify-content:space-between;gap:12px} .duo .dsp{font-size:1.7rem}
+.shb{min-height:44px} .shb.cam{margin-left:auto;background:rgba(20,22,20,.8)} @media (max-width:560px){.shb.cam{width:44px;padding:0;justify-content:center} .shb.cam span{display:none}}
 .actbar{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:10px;background:var(--bg);padding:10px 20px;margin-inline:-20px;border-top:1px solid var(--line)} .actbar .b{min-height:48px} .actbar .b.t{flex:1} @media (min-width:1000px){.actbar{position:static;border:0;padding:0;margin:0} .actbar .b.t{flex:0 1 auto;padding-inline:28px}} @media (max-width:560px){.actbar{margin-inline:-16px;padding-inline:16px}}
 @media (max-width:640px){ .t10 .dk{display:none} } @media (min-width:641px){ .t10 .mbd{display:none} }
 /* lista densa */
@@ -980,7 +981,7 @@ return { nivelSub, ESCALOES, idadeEpoca, escalaoOf, escLabel, escOptLabel, trace
 <script>
 (function(){
 'use strict';
-const APP_V = '270101.2306';
+const APP_V = '270102.1510';
 const DEF = {open:true, periodOn:false, from:'2027-01-01', to:'2027-12-15', hide:false, R:25, podium:[8,5,3], checkin:1, checkinMax:3, halfAt:0, halfBonus:25, allAt:0, allBonus:75, treinoPts:8, treinoMax:40, stealMonth:3, stealSeason:5, stealLegend:8, podiumBy:'genero', mod:'c', maxRun:6.5};
 const S = {db:null, user:null, dl:null, uid:null, admin:false, ready:false,
   segs:[], ath:[], claims:{}, rx:{}, cm:{}, ib:{}, rp:{}, dm:{}, dmseen:{}, eff:{}, man:{}, cfg:Object.assign({}, DEF), rev:{ok:{}, no:{}},
@@ -1907,7 +1908,7 @@ async function downloadGpx(sg){
 const ROT = {d:null, st:''};
 function rotLoad(){
   if (ROT.st === 'a' || ROT.d) return; ROT.st = 'a';
-  fetch('rotas.json?v=270101.2306').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { ROT.d = j; ROT.st = 'ok'; if (S.tab === 'seg') render(); }).catch(e => { console.warn('rotas', e); ROT.st = 'erro'; if (S.tab === 'seg') render(); });
+  fetch('rotas.json?v=270102.1510').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { ROT.d = j; ROT.st = 'ok'; if (S.tab === 'seg') render(); }).catch(e => { console.warn('rotas', e); ROT.st = 'erro'; if (S.tab === 'seg') render(); });
 }
 const segSw = () => h('div',{class:'rsw', role:'group', 'aria-label':'Caminhos ou rotas'}, ...[['cam','Caminhos'],['rot','Rotas']].map(([k, l]) => h('button',{'aria-pressed':String((S.segMode || 'cam') === k), onclick:()=>{ S.segMode = k; S.rotOpen = null; S.segFromR = null; doRender(); window.scrollTo(0, 0); }}, l)));
 const rotFeito = n => { const a = myAid(); return !!a && !!segStand(n, a, gOf(athById(a))).me; };
@@ -1915,6 +1916,15 @@ const rotNome = r => r.p + ', ' + r.t.toLowerCase();
 const rotKm = m => (m / 1000).toLocaleString('pt-PT', {minimumFractionDigits:1, maximumFractionDigits:1}) + ' km';
 const rotM = m => String(Math.round(m)).replace(/(\d)(?=(\d{3})+$)/g, '$1\u00a0') + ' m a subir';
 const rotOpen = id => { S.segMode = 'rot'; S.rotOpen = id; S.segOpen = false; S.segFromR = null; doRender(); window.scrollTo(0, 0); };
+/* ---------- Partilhar: link direto (?rota=ID ou ?caminho=N); menu do telemóvel ou, sem ele, copia o link ---------- */
+async function partilhar(q, titulo, texto){
+  const url = location.origin + location.pathname + '?' + q;
+  if (navigator.share){ try { await navigator.share({title:titulo, text:texto, url}); return; } catch(e){ if (e && e.name === 'AbortError') return; } }
+  copyText(url, 'Link copiado.');
+}
+function shareBtn(rot, fn){ const ic = navIcon('M12 15V4 M8 8l4-4 4 4 M5 12v7h14v-7'); ic.setAttribute('class', 'sig'); ic.style.cssText = 'width:20px;height:20px'; return h('button',{class:'b o shb' + (rot ? '' : ' cam'), 'aria-label':rot ? 'Partilhar esta rota' : 'Partilhar este caminho', onclick:fn}, ic, h('span',{}, 'Partilhar')); }
+const rotShare = r => partilhar('rota=' + encodeURIComponent(r.id), rotNome(r), 'Rota ' + rotNome(r) + ': ' + rotKm(r.dist) + ', ' + rotM(r.desn) + '. Guardiões da Gardunha 2027');
+const segShare = sg => partilhar('caminho=' + sg.n, sg.nome, 'Caminho ' + pad2(sg.n) + ', ' + sg.nome + ': ' + km(sg.dist) + ', ' + Math.round(sg.desn || 0) + ' m a ' + (sg.tipo === 'Descida' ? 'descer' : 'subir') + '. Guardiões da Gardunha 2027');
 const rotCred = r => r.proprio ? null : h('p',{class:'small muted', style:'margin:0'}, 'Rotas criadas por ', h('strong',{style:'color:var(--ink)'}, ROT.d.autor), ', do projeto ', h('a',{href:ROT.d.url, target:'_blank', rel:'noopener noreferrer'}, ROT.d.projeto), '.');
 function rotCum(r){ if (r.cum) return r.cum; const p = C.tracePoly(r.trace), c = [0]; for (let i = 1; i < p.length; i++) c.push(c[i-1] + Math.hypot(p[i][0] - p[i-1][0], p[i][1] - p[i-1][1])); return r.cum = c; }
 function rotPerfil(r, H){
@@ -1955,7 +1965,7 @@ function rotDetail(r){
     const fe = rotFeito(n), tx = h('span',{class:'f'}, h('strong',{}, sg ? sg.nome : 'Caminho ' + n), h('small',{class:'num'}, 'Começa ao km ' + (A / 1000).toLocaleString('pt-PT', {minimumFractionDigits:1, maximumFractionDigits:1}) + (fe ? ', já feito' : '')));
     st.push(h('li',{}, h('button',{class:'rst', disabled:!sg, 'aria-label':'Abrir o caminho ' + n + (sg ? ', ' + sg.nome : ''), onclick:()=>{ S.segSel = n; S.segOpen = true; S.segFromR = r.id; doRender(); window.scrollTo(0, 0); }}, h('span',{class:'nb' + (fe ? ' g' : '')}, pad2(n)), tx, h('span',{class:'e', 'aria-hidden':'true'}, '›')))); pos = Math.max(pos, B); }
   if (c[c.length-1] * f - pos > 350) st.push(lk(rotKm(c[c.length-1] * f - pos) + ' de ligação')); st.push(lk('Chegada: ' + (r.de || r.p), 'p'));
-  out.push(h('div',{class:'stack', style:'gap:12px'}, h('div',{}, h('button',{class:'b o', style:'min-height:44px', onclick:()=>{ S.rotOpen = null; doRender(); window.scrollTo(0, S.rotY || 0); }}, '← Rotas')), tileMap({nome:rotNome(r), trace:r.trace, got:r.got})),
+  out.push(h('div',{class:'stack', style:'gap:12px'}, h('div',{class:'row', style:'justify-content:space-between'}, h('button',{class:'b o', style:'min-height:44px', onclick:()=>{ S.rotOpen = null; doRender(); window.scrollTo(0, S.rotY || 0); }}, '← Rotas'), shareBtn(true, ()=>rotShare(r))), tileMap({nome:rotNome(r), trace:r.trace, got:r.got})),
     h('div',{class:'stack', style:'gap:6px'}, h('h2',{style:'font-size:2.4rem'}, rotNome(r)), h('p',{class:'muted', style:'margin:0'}, rotKm(r.dist) + ', ' + rotM(r.desn) + ', ' + plural(r.got.length, 'caminho', 'caminhos'))),
     rotPerfil(r, 160), h('ol',{class:'rtl'}, st),
     h('div',{class:'card notice w small'}, 'As ligações entre caminhos foram traçadas no mapa e podem não estar transitáveis. Confirma o terreno antes de ires.'), rotCred(r),
@@ -1979,8 +1989,8 @@ function viewSeg(){
   if (S.segOpen && segByN(S.segSel)){
     const sg = segByN(S.segSel), i = S.segs.findIndex(x => x.n === sg.n), pv = S.segs[i - 1], nx = S.segs[i + 1];
     const go = x => { S.segSel = x.n; doRender(); window.scrollTo(0, 0); };
-    const nav = h('div',{style:'position:relative;z-index:3;display:flex;gap:8px;align-items:center;width:100%;margin-bottom:auto'}, h('button',{class:'b o', style:'background:rgba(20,22,20,.8);min-height:44px', onclick:()=>{ if (S.segFromR) return rotOpen(S.segFromR); S.segOpen = false; doRender(); window.scrollTo(0, 0); }}, S.segFromR ? '← Rota' : '← Caminhos'),
-      ...[[pv, '‹', 'Caminho anterior', 'margin-left:auto;'], [nx, '›', 'Caminho seguinte', '']].map(([x, t, l, st]) => h('button',{class:'icb', style:st + 'background:rgba(20,22,20,.8);font-size:1.5rem;line-height:1', disabled:!x, 'aria-label':l, onclick:()=>x && go(x)}, t)));
+    const nav = h('div',{style:'position:relative;z-index:3;display:flex;gap:8px;align-items:center;width:100%;margin-bottom:auto'}, h('button',{class:'b o', style:'background:rgba(20,22,20,.8);min-height:44px', onclick:()=>{ if (S.segFromR) return rotOpen(S.segFromR); S.segOpen = false; doRender(); window.scrollTo(0, 0); }}, S.segFromR ? '← Rota' : '← Caminhos'), shareBtn(false, ()=>segShare(sg)),
+      ...[[pv, '‹', 'Caminho anterior', ''], [nx, '›', 'Caminho seguinte', '']].map(([x, t, l, st]) => h('button',{class:'icb', style:st + 'background:rgba(20,22,20,.8);font-size:1.5rem;line-height:1', disabled:!x, 'aria-label':l, onclick:()=>x && go(x)}, t)));
     return [h('div',{id:'segdet', class:'stack', style:'gap:20px'}, ...segDetail(sg, nav))];
   }
   if (S.segMode === 'rot') return viewRotas();
@@ -3554,6 +3564,9 @@ function dataCard(){
 try { const t = localStorage.getItem('g27tab'); if (t) S.tab = t; } catch(e){}
 if (S.tab === 'ins') S.tab = 'adm';
 try { const n = JSON.parse(sessionStorage.getItem('g27nav') || 'null'); if (n && n.tab){ S.tab = n.tab; if (n.segOpen) S.segOpen = true; if (n.segSel) S.segSel = n.segSel; if (Array.isArray(n.rot)) [S.segMode, S.rotOpen, S.rotP, S.rotO, S.segFromR] = n.rot; Object.assign(SEC, n.sec || {}); NAVY.y = n.y || 0; NAVY.t = Date.now(); } } catch(e){}
+// link partilhado: abre logo a rota ou o caminho, e limpa o endereço para o refresh não voltar aqui
+try { const q = new URLSearchParams(location.search), rt = q.get('rota'), cm = q.get('caminho');
+  if (rt || /^\d{1,3}$/.test(cm || '')){ S.tab = 'seg'; S.segFromR = null; NAVY.y = 0; if (rt){ S.segMode = 'rot'; S.rotOpen = rt; S.segOpen = false; } else { S.segMode = 'cam'; S.segSel = +cm; S.segOpen = true; S.rotOpen = null; } history.replaceState(null, '', location.pathname); } } catch(e){}
 doRender(); navRestoreY();
 (async function boot(){
   if (!window.claude || !window.claude.use) { S.booted = true; doRender(); return; }
